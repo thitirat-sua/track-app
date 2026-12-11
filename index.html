@@ -9,42 +9,47 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-main: #fcfbf9;
+      /* Retro of 80s Palette (Teal, Pink & Indigo — No Yellow) */
+      --retro-teal: #00BF9C;
+      --retro-pink: #FA4E93;
+      --retro-indigo: #3B46A4;
+
+      --bg-main: #f4f7fb;
       --card-bg: #ffffff;
-      --text-main: #3e3832;
-      --text-muted: #9c9488;
-      --border: #f4efe6;
-      --border-card: #eee8de;
+      --text-main: #1b2259;
+      --text-muted: #5a6294;
+      --border: #e2e7f5;
+      --border-card: #cfd7ee;
 
-      --milk-sage: #e8f3ea;
-      --milk-sage-border: #d4e8d8;
-      --milk-sage-text: #4e7355;
+      --milk-sage: #dffbf4;
+      --milk-sage-border: #00BF9C;
+      --milk-sage-text: #007d66;
 
-      --milk-rose: #faeaec;
-      --milk-rose-border: #f3d4d7;
-      --milk-rose-text: #94535b;
+      --milk-rose: #ffe4ef;
+      --milk-rose-border: #FA4E93;
+      --milk-rose-text: #b81d5d;
 
-      --milk-blue: #eaf1f8;
-      --milk-blue-border: #d2e2f1;
-      --milk-blue-text: #496b8c;
+      --milk-blue: #e4e8fa;
+      --milk-blue-border: #3B46A4;
+      --milk-blue-text: #3B46A4;
 
-      --milk-lavender: #f2eefa;
-      --milk-lavender-border: #ded5f2;
-      --milk-lavender-text: #6d5b8e;
+      --milk-lavender: #3B46A4;
+      --milk-lavender-border: #2a3380;
+      --milk-lavender-text: #ffffff;
 
-      --milk-butter: #fdf6e7;
-      --milk-butter-border: #fae9c4;
-      --milk-butter-text: #8c7137;
+      --milk-butter: #e4e8fa;
+      --milk-butter-border: #00BF9C;
+      --milk-butter-text: #1b2259;
 
-      --milk-peach: #faeee7;
-      --milk-peach-border: #f5dad0;
-      --milk-peach-text: #96604a;
+      --milk-peach: #ffe8f2;
+      --milk-peach-border: #FA4E93;
+      --milk-peach-text: #c22164;
 
-      --tab-inactive: #b5ada2;
+      --tab-inactive: #7c84b8;
       --radius: 14px;
       --app-font: 'Bai Jamjuree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -53,12 +58,12 @@
     body { background-color: var(--bg-main); color: var(--text-main); padding-bottom: calc(85px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; min-height: 100vh; }
     
     header { 
-      background: #ffffff; 
+      background: var(--retro-indigo); 
       padding-top: max(14px, env(safe-area-inset-top)); 
       padding-bottom: 12px;
       padding-left: max(16px, env(safe-area-inset-left));
       padding-right: max(16px, env(safe-area-inset-right));
-      border-bottom: 1px solid var(--border-card); 
+      border-bottom: 3px solid var(--retro-pink); 
       position: sticky; 
       top: 0; 
       z-index: 30;
@@ -66,20 +71,20 @@
       justify-content: space-between;
       align-items: center;
     }
-    header h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; color: #4e473f; }
+    header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.2px; color: #ffffff; }
     .header-actions { display: flex; gap: 8px; align-items: center; }
-    .btn-backup { font-size: 0.76rem; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border-card); background: #ffffff; cursor: pointer; color: var(--text-main); transition: all 0.15s; font-weight: 500; }
-    .btn-backup:hover { background: #faf8f5; }
+    .btn-backup { font-size: 0.76rem; padding: 6px 12px; border-radius: 9px; border: 1.5px solid var(--retro-teal); background: rgba(255, 255, 255, 0.12); cursor: pointer; color: #ffffff; transition: all 0.15s; font-weight: 600; }
+    .btn-backup:hover { background: var(--retro-teal); color: #ffffff; }
 
     .nav-bar { 
       display: flex; 
       background: #ffffff; 
-      border-bottom: 1px solid var(--border-card); 
+      border-bottom: 1.5px solid var(--border-card); 
       justify-content: space-around;
       padding: 4px 6px;
       overflow-x: auto;
       position: sticky;
-      top: calc(47px + env(safe-area-inset-top));
+      top: calc(49px + env(safe-area-inset-top));
       z-index: 25;
     }
     .nav-tab { 
@@ -90,116 +95,222 @@
       align-items: center;
       padding: 10px 0; 
       cursor: pointer; 
-      border-bottom: 2.5px solid transparent; 
+      border-bottom: 3px solid transparent; 
       transition: all 0.15s ease;
       color: var(--tab-inactive);
     }
-    .nav-tab svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-tab svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .nav-tab.active { 
-      color: var(--milk-lavender-text); 
-      border-bottom-color: var(--milk-lavender-text); 
-      background: #faf8fd;
+      color: var(--retro-pink); 
+      border-bottom-color: var(--retro-pink); 
+      background: #fff5f9;
     }
 
     .sub-tabs { display: flex; gap: 8px; margin: 12px 16px 8px 16px; }
-    .sub-tab { flex: 1; padding: 9px 12px; text-align: center; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: #f3efe8; color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
-    .sub-tab.active { background: var(--milk-lavender); color: var(--milk-lavender-text); border: 1px solid var(--milk-lavender-border); }
+    .sub-tab { flex: 1; padding: 9px 12px; text-align: center; border-radius: 20px; font-size: 0.82rem; font-weight: 700; background: #e6ebf8; color: var(--retro-indigo); cursor: pointer; transition: all 0.15s; border: 1.5px solid transparent; }
+    .sub-tab.active { background: var(--retro-indigo); color: #ffffff; border-color: var(--retro-indigo); box-shadow: 0 3px 0 var(--retro-teal); }
 
     .shelf-filters { display: flex; gap: 6px; margin: 4px 16px 8px 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .shelf-filters::-webkit-scrollbar { display: none; }
-    .shelf-pill { padding: 6px 13px; border-radius: 16px; font-size: 0.76rem; font-weight: 500; background: #ffffff; border: 1px solid var(--border-card); color: var(--text-muted); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
-    .shelf-pill.active { background: var(--milk-blue); color: var(--milk-blue-text); border-color: var(--milk-blue-border); font-weight: 600; }
+    .shelf-pill { padding: 6px 13px; border-radius: 16px; font-size: 0.76rem; font-weight: 600; background: #ffffff; border: 1.5px solid var(--border-card); color: var(--text-muted); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+    .shelf-pill.active { background: var(--retro-teal); color: #ffffff; border-color: #009c80; font-weight: 700; }
 
     .search-wrapper { padding: 8px 16px 4px 16px; }
-    .search-input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-card); font-size: 16px; background: #ffffff; color: var(--text-main); outline: none; }
-    .search-input:focus { border-color: #d6cbbf; }
+    .search-input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border-card); font-size: 16px; background: #ffffff; color: var(--text-main); outline: none; }
+    .search-input:focus { border-color: var(--retro-teal); box-shadow: 0 0 0 3px rgba(0, 191, 156, 0.15); }
 
     .content-area { padding: 8px 16px 20px 16px; }
 
     .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .metric-box { background: #ffffff; border: 1px solid var(--border-card); border-radius: var(--radius); padding: 14px; }
-    .metric-box.highlight-lavender { background: var(--milk-lavender); border-color: var(--milk-lavender-border); }
-    .metric-box.highlight-blue { background: var(--milk-blue); border-color: var(--milk-blue-border); }
-    .metric-label { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
-    .metric-val { font-size: 1.25rem; font-weight: 700; color: #433e38; }
+    .metric-box { background: #ffffff; border: 1.5px solid var(--border-card); border-radius: var(--radius); padding: 14px; }
+    .metric-box.highlight-lavender { background: var(--retro-indigo); border-color: var(--retro-indigo); }
+    .metric-box.highlight-lavender .metric-label { color: #c7cef5; }
+    .metric-box.highlight-lavender .metric-val { color: #ffffff; }
+    .metric-box.highlight-blue { background: var(--retro-teal); border-color: #009c80; }
+    .metric-box.highlight-blue .metric-label { color: #dffbf4; }
+    .metric-box.highlight-blue .metric-val { color: #ffffff; }
+    .metric-label { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+    .metric-val { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
 
-    .chart-card { background: #ffffff; border: 1px solid var(--border-card); border-radius: var(--radius); padding: 15px; margin-bottom: 14px; }
+    .chart-card { background: #ffffff; border: 1.5px solid var(--border-card); border-radius: var(--radius); padding: 15px; margin-bottom: 14px; }
     .chart-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .chart-title { font-size: 0.88rem; font-weight: 700; color: #4e473f; }
-    .year-select { font-size: 16px; font-weight: 600; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-card); background: #fcfbf9; color: var(--text-main); outline: none; }
+    .chart-title { font-size: 0.9rem; font-weight: 700; color: var(--retro-indigo); }
+    .year-select { font-size: 16px; font-weight: 700; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--retro-indigo); background: #eef2fc; color: var(--retro-indigo); outline: none; }
     
-    .bar-chart-container { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding-top: 24px; border-bottom: 1px solid var(--border-card); overflow-x: auto; }
+    .bar-chart-container { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding-top: 24px; border-bottom: 2px solid var(--retro-indigo); overflow-x: auto; }
     .chart-column { min-width: 24px; flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
     .chart-bar { width: 100%; max-width: 22px; border-radius: 6px 6px 0 0; min-height: 2px; position: relative; transition: height 0.25s ease; }
-    .chart-bar-label { position: absolute; top: -17px; width: 100%; text-align: center; font-size: 0.65rem; font-weight: 700; color: #70685e; }
-    .chart-x-axis { font-size: 0.68rem; color: var(--text-muted); margin-top: 6px; text-align: center; }
+    .chart-bar-label { position: absolute; top: -18px; width: 100%; text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--retro-indigo); }
+    .chart-x-axis { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); margin-top: 6px; text-align: center; }
 
     .sales-summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .sales-month-cell { background: #ffffff; border: 1px solid var(--border-card); border-radius: 10px; padding: 9px 11px; font-size: 0.76rem; }
-    .sales-month-cell.has-fest { background: var(--milk-butter); border-color: var(--milk-butter-border); }
-    .sales-month-name { font-weight: 700; color: var(--text-main); margin-bottom: 2px; }
+    .sales-month-cell { background: #ffffff; border: 1.5px solid var(--border-card); border-radius: 10px; padding: 9px 11px; font-size: 0.76rem; }
+    .sales-month-cell.has-fest { background: #dffbf4; border-color: var(--retro-teal); }
+    .sales-month-name { font-weight: 700; color: var(--retro-indigo); margin-bottom: 2px; }
 
-    .year-group-box { margin-bottom: 12px; border: 1px solid var(--border-card); border-radius: 11px; overflow: hidden; background: #ffffff; }
-    .year-group-header { background: #faf7f2; padding: 10px 14px; font-size: 0.84rem; font-weight: 700; color: #4e473f; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-card); }
-    .month-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid #fcfbf9; font-size: 0.8rem; }
+    .year-group-box { margin-bottom: 12px; border: 1.5px solid var(--border-card); border-radius: 11px; overflow: hidden; background: #ffffff; }
+    .year-group-header { background: #eef2fc; padding: 10px 14px; font-size: 0.84rem; font-weight: 700; color: var(--retro-indigo); display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--border-card); }
+    .month-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
     .month-row:last-child { border-bottom: none; }
 
-    .form-card { background: var(--card-bg); border-radius: var(--radius); padding: 15px; border: 1px solid var(--border-card); margin-bottom: 14px; }
-    .form-card h2 { font-size: 0.9rem; margin-bottom: 12px; font-weight: 600; color: #4e473f; }
+    .form-card { background: var(--card-bg); border-radius: var(--radius); padding: 15px; border: 1.5px solid var(--border-card); border-top: 3.5px solid var(--retro-teal); margin-bottom: 14px; }
+    .form-card h2 { font-size: 0.92rem; margin-bottom: 12px; font-weight: 700; color: var(--retro-indigo); }
     .input-group { margin-bottom: 11px; }
-    .input-group label { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
-    .input-group input, .input-group select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-card); font-size: 16px; outline: none; background: #fdfdfc; color: var(--text-main); }
-    .input-group input:focus, .input-group select:focus { border-color: #d6cbbf; background: #fff; }
+    .input-group label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .input-group input, .input-group select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1.5px solid var(--border-card); font-size: 16px; outline: none; background: #fcfdff; color: var(--text-main); }
+    .input-group input:focus, .input-group select:focus { border-color: var(--retro-indigo); background: #fff; }
     
     .row { display: flex; gap: 8px; }
     .row .input-group { flex: 1; }
-    .btn-submit { width: 100%; padding: 12px; background: var(--milk-lavender); color: var(--milk-lavender-text); font-weight: 600; border-radius: 10px; border: 1px solid var(--milk-lavender-border); cursor: pointer; font-size: 0.88rem; margin-top: 4px; }
+    .btn-submit { width: 100%; padding: 12px; background: var(--retro-pink); color: #ffffff; font-weight: 700; border-radius: 10px; border: 1.5px solid #d43575; cursor: pointer; font-size: 0.9rem; margin-top: 4px; box-shadow: 0 3px 0 var(--retro-indigo); transition: transform 0.1s; }
+    .btn-submit:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--retro-indigo); }
 
-    .item-card { background: var(--card-bg); border-radius: var(--radius); padding: 14px; border: 1px solid var(--border-card); margin-bottom: 11px; }
+    .item-card { background: var(--card-bg); border-radius: var(--radius); padding: 14px; border: 1.5px solid var(--border-card); margin-bottom: 11px; }
     .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; gap: 8px; }
-    .item-title { font-weight: 600; font-size: 0.94rem; line-height: 1.35; color: #35302a; }
-    .item-author { font-size: 0.8rem; color: #877f74; margin-top: 1px; font-weight: 400; }
+    .item-title { font-weight: 700; font-size: 0.95rem; line-height: 1.35; color: var(--text-main); }
+    .item-author { font-size: 0.8rem; color: var(--text-muted); margin-top: 1px; font-weight: 500; }
 
-    .badge { font-size: 0.72rem; font-weight: 600; padding: 4px 9px; border-radius: 8px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; border: 1px solid transparent; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid transparent; }
     .badge-rose { background: var(--milk-rose); color: var(--milk-rose-text); border-color: var(--milk-rose-border); }
     .badge-sage { background: var(--milk-sage); color: var(--milk-sage-text); border-color: var(--milk-sage-border); }
     .badge-blue { background: var(--milk-blue); color: var(--milk-blue-text); border-color: var(--milk-blue-border); }
-    .badge-lavender { background: var(--milk-lavender); color: var(--milk-lavender-text); border-color: var(--milk-lavender-border); }
-    .badge-butter { background: var(--milk-butter); color: var(--milk-butter-text); border-color: var(--milk-butter-border); }
-    .badge-peach { background: var(--milk-peach); color: var(--milk-peach-text); border-color: var(--milk-peach-border); }
-    .badge-gray { background: #f5f2eb; color: #756d61; border-color: #eae5dc; }
+    .badge-lavender { background: var(--retro-indigo); color: #ffffff; border-color: var(--retro-indigo); }
+    .badge-butter { background: #e4e8fa; color: var(--retro-indigo); border-color: var(--retro-teal); }
+    .badge-peach { background: var(--retro-pink); color: #ffffff; border-color: #d63676; }
+    .badge-gray { background: #eef1fa; color: var(--retro-indigo); border-color: var(--border-card); }
 
-    .volumes-container { background: #faf8f5; border: 1px solid var(--border-card); border-radius: 10px; padding: 10px 12px; margin: 9px 0 5px 0; }
-    .volumes-header { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
+    .volumes-container { background: #f6f8fe; border: 1.5px solid var(--border-card); border-radius: 10px; padding: 10px 12px; margin: 9px 0 5px 0; }
+    .volumes-header { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: var(--retro-indigo); margin-bottom: 7px; }
     .volume-chips-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .vol-chip { padding: 5px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--border-card); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
-    .vol-chip.vol-notowned { background: #ffffff; color: #b0a89d; border-style: dashed; border-color: #d8d0c4; }
-    .vol-chip.vol-unread { background: #ffffff; color: #7a7266; border-color: #ddd5c9; }
-    .vol-chip.vol-reading { background: var(--milk-blue); color: var(--milk-blue-text); border-color: var(--milk-blue-border); }
-    .vol-chip.vol-rereading { background: var(--milk-peach); color: var(--milk-peach-text); border-color: var(--milk-peach-border); }
-    .vol-chip.vol-finished { background: var(--milk-sage); color: var(--milk-sage-text); border-color: var(--milk-sage-border); }
+    .vol-chip { padding: 5px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; border: 1.5px solid var(--border-card); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .vol-chip.vol-notowned { background: #ffffff; color: #8c93bf; border-style: dashed; border-color: #b7c0e3; }
+    .vol-chip.vol-unread { background: #ffffff; color: var(--retro-indigo); border-color: #b7c0e3; }
+    .vol-chip.vol-reading { background: var(--retro-indigo); color: #ffffff; border-color: #28317d; }
+    .vol-chip.vol-rereading { background: var(--retro-pink); color: #ffffff; border-color: #cc316f; }
+    .vol-chip.vol-finished { background: var(--retro-teal); color: #ffffff; border-color: #009c80; }
 
-    .item-notes { font-size: 0.8rem; background: #faf8f5; padding: 7px 10px; border-radius: 8px; border-left: 2.5px solid #d4cdc3; margin-top: 6px; color: #575047; }
+    .item-notes { font-size: 0.8rem; background: #f3f6fd; padding: 7px 10px; border-radius: 8px; border-left: 3.5px solid var(--retro-pink); margin-top: 6px; color: var(--text-main); }
     
     .card-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .btn-action { font-size: 0.76rem; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-card); background: #ffffff; cursor: pointer; color: var(--text-main); font-weight: 500; transition: all 0.1s; }
-    .btn-action:hover { background: #faf8f5; }
-    .btn-own { background: var(--milk-sage); border-color: var(--milk-sage-border); color: var(--milk-sage-text); font-weight: 600; }
-    .btn-edit { background: #ffffff; border-color: #e5dfd5; color: #575047; }
-    .btn-delete { color: #a34848; border-color: #f7dcdb; background: #fffdfd; }
-    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 0.86rem; }
+    .btn-action { font-size: 0.76rem; padding: 6px 11px; border-radius: 8px; border: 1.5px solid var(--border-card); background: #ffffff; cursor: pointer; color: var(--text-main); font-weight: 600; transition: all 0.1s; }
+    .btn-action:hover { background: #f2f5fc; }
+    .btn-own { background: var(--retro-teal); border-color: #009c80; color: #ffffff; font-weight: 700; }
+    .btn-edit { background: #ffffff; border-color: var(--retro-indigo); color: var(--retro-indigo); }
+    .btn-delete { color: #ffffff; border-color: #d63676; background: var(--retro-pink); }
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 0.86rem; font-weight: 500; }
 
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(50,45,40,0.3); display: flex; align-items: flex-end; justify-content: center; z-index: 100; backdrop-filter: blur(2px); }
+    /* iPhone Notes Style Wishlist Checklist */
+    .notes-checklist-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-card);
+      border-top: 3.5px solid var(--retro-indigo);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .notes-checklist-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease, opacity 0.28s ease, transform 0.28s ease;
+    }
+    .notes-checklist-row:last-child {
+      border-bottom: none;
+    }
+    .notes-checklist-row:hover {
+      background: #f6f8fe;
+    }
+    .notes-checklist-row.checking-off {
+      opacity: 0.45;
+      transform: translateX(6px);
+    }
+    .notes-bullet-btn {
+      width: 23px;
+      height: 23px;
+      min-width: 23px;
+      border-radius: 50%;
+      border: 2px solid var(--retro-indigo);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      color: transparent;
+    }
+    .notes-bullet-btn:hover {
+      border-color: var(--retro-teal);
+      background: #dffbf4;
+    }
+    .notes-bullet-btn.checked {
+      background: var(--retro-teal);
+      border-color: var(--retro-teal);
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+    .notes-bullet-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .notes-row-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .notes-row-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .notes-row-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.35;
+      word-break: break-word;
+      transition: color 0.18s ease;
+    }
+    .notes-checklist-row.checking-off .notes-row-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .notes-row-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notes-row-chevron {
+      color: var(--retro-pink);
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(27, 34, 89, 0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 100; backdrop-filter: blur(2px); }
     @media (min-width: 500px) { .modal-overlay { align-items: center; padding: 16px; } }
-    .modal-box { background: #ffffff; border-radius: 20px 20px 0 0; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 18px 18px calc(20px + env(safe-area-inset-bottom)) 18px; border: 1px solid var(--border-card); box-shadow: 0 -5px 25px rgba(0,0,0,0.06); }
+    .modal-box { background: #ffffff; border-radius: 20px 20px 0 0; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 18px 18px calc(20px + env(safe-area-inset-bottom)) 18px; border: 2px solid var(--retro-indigo); border-top: 5px solid var(--retro-pink); box-shadow: 0 -5px 25px rgba(27, 34, 89, 0.18); }
     @media (min-width: 500px) { .modal-box { border-radius: var(--radius); padding: 18px; } }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-title { font-size: 1rem; font-weight: 700; color: #433e38; }
-    .modal-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted); padding: 4px; }
+    .modal-title { font-size: 1.02rem; font-weight: 700; color: var(--retro-indigo); }
+    .modal-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--retro-pink); font-weight: 700; padding: 4px; }
 
     .vol-edit-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.78rem; }
     .vol-edit-table th, .vol-edit-table td { border: 1px solid var(--border-card); padding: 6px; text-align: left; }
-    .vol-edit-table th { background: #faf7f2; font-weight: 600; color: var(--text-muted); }
+    .vol-edit-table th { background: #eef2fc; font-weight: 700; color: var(--retro-indigo); }
     .vol-edit-table input, .vol-edit-table select { width: 100%; padding: 5px; font-size: 16px; border: 1px solid var(--border-card); border-radius: 4px; background: #fff; }
 
     .btn-scroll-top {
@@ -207,25 +318,202 @@
       bottom: calc(20px + env(safe-area-inset-bottom));
       right: max(18px, env(safe-area-inset-right));
       z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border-card);
-      color: var(--text-main);
+      background: var(--retro-indigo);
+      border: 1.5px solid var(--retro-teal);
+      color: #ffffff;
       padding: 8px 15px;
       border-radius: 20px;
       font-size: 0.78rem;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(59, 70, 164, 0.25);
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
-      backdrop-filter: blur(10px);
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       opacity: 0;
       visibility: hidden;
       transform: translateY(8px);
     }
     .btn-scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    /* Collapsible Form Header */
+    .form-toggle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .form-toggle-header h2 { margin-bottom: 0; }
+    .form-toggle-icon {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--retro-indigo);
+      background: #eef2fc;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+    }
+    .form-card.collapsed { padding-bottom: 13px; }
+    .form-card.collapsed .form-body-collapsible { display: none; }
+    .form-card:not(.collapsed) .form-toggle-header { margin-bottom: 12px; }
+
+    /* Wishlist Budget Strip */
+    .wishlist-budget-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .budget-pill-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .budget-pill-box.fest-budget {
+      border-color: var(--retro-pink);
+      background: #fff6fa;
+    }
+    .budget-pill-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .budget-pill-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--retro-indigo);
+      margin-top: 2px;
+    }
+    .budget-pill-box.fest-budget .budget-pill-val {
+      color: var(--retro-pink);
+    }
+
+    /* Randomizer Banner */
+    .tbr-picker-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-tbr-random {
+      background: var(--retro-indigo);
+      color: #ffffff;
+      border: 1.5px solid var(--retro-teal);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 var(--retro-teal);
+    }
+    .btn-tbr-random:active { transform: translateY(1px); }
+
+    /* Undo Toast */
+    .undo-toast {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--retro-indigo);
+      color: #ffffff;
+      border: 2px solid var(--retro-teal);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(27, 34, 89, 0.32);
+      z-index: 120;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: calc(100vw - 32px);
+    }
+    .undo-toast.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .btn-undo-action {
+      background: var(--retro-pink);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Quick +1 Ep button */
+    .btn-plus-ep {
+      background: var(--retro-teal);
+      color: #ffffff;
+      border: 1.5px solid #009c80;
+      font-weight: 700;
+    }
+
+    /* Origin Breakdown Bars in Stats */
+    .origin-stat-row {
+      margin-bottom: 10px;
+    }
+    .origin-stat-row:last-child { margin-bottom: 0; }
+    .origin-stat-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .origin-stat-track {
+      height: 9px;
+      background: #eef2fc;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-card);
+    }
+    .origin-stat-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+    .backup-status-tag {
+      font-size: 0.68rem;
+      color: #c7cef5;
+      margin-right: 4px;
+      display: none;
+    }
+    @media (min-width: 420px) { .backup-status-tag { display: inline; } }
+    .btn-sync-cloud {
+      background: var(--retro-pink);
+      border-color: #ff85b5;
+      color: #ffffff;
+    }
+    .btn-sync-cloud:hover { background: #e03b7e; }
+    .sync-status-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #eef2fc;
+      color: var(--retro-indigo);
+      border: 1px solid var(--border-card);
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
@@ -233,6 +521,8 @@
   <header>
     <h1>TrackApp — Books</h1>
     <div class="header-actions">
+      <span id="backupStatusText" class="backup-status-tag"></span>
+      <button class="btn-backup btn-sync-cloud" onclick="openSyncModal()">☁️ Sync</button>
       <button class="btn-backup" onclick="exportData()">Backup</button>
       <button class="btn-backup" onclick="document.getElementById('importFileInput').click()">Restore</button>
       <input type="file" id="importFileInput" style="display:none;" onchange="importData(event)" accept=".json" />
@@ -261,8 +551,8 @@
   <!-- 1. EBOOKS SECTION -->
   <section id="sectionBooks">
     <div class="sub-tabs">
-      <div class="sub-tab" id="subTabBuy" onclick="switchBookSubTab('buy')">Wishlist</div>
-      <div class="sub-tab active" id="subTabRead" onclick="switchBookSubTab('read')">Owned Shelf</div>
+      <div class="sub-tab active" id="subTabBuy" onclick="switchBookSubTab('buy')">Wishlist</div>
+      <div class="sub-tab" id="subTabRead" onclick="switchBookSubTab('read')">Owned Shelf</div>
     </div>
 
     <div class="shelf-filters">
@@ -273,7 +563,15 @@
       <div class="shelf-pill" id="filterOriginOther" onclick="filterOriginGenre('Other')">Other</div>
     </div>
 
-    <div id="ownedShelfFilters" class="shelf-filters">
+    <div id="wishlistDecisionFilters" class="shelf-filters">
+      <div class="shelf-pill active" id="filterWishAll" onclick="filterWishlistDecision('All')">All Decisions</div>
+      <div class="shelf-pill" id="filterWishDecided" onclick="filterWishlistDecision('Decided to Buy')">🎯 Decided to Buy</div>
+      <div class="shelf-pill" id="filterWishFest" onclick="filterWishlistDecision('Wait for Fest')">🏷️ Wait for Fest</div>
+      <div class="shelf-pill" id="filterWishAvailable" onclick="filterWishlistDecision('Available')">✓ Available Now</div>
+      <div class="shelf-pill" id="filterWishTBA" onclick="filterWishlistDecision('TBA')">⏳ TBA / Upcoming</div>
+    </div>
+
+    <div id="ownedShelfFilters" class="shelf-filters" style="display: none;">
       <div class="shelf-pill active" id="filterOwnedAll" onclick="filterOwnedBooks('All')">All Statuses</div>
       <div class="shelf-pill" id="filterOwnedReading" onclick="filterOwnedBooks('Reading')">📖 Reading Now</div>
       <div class="shelf-pill" id="filterOwnedUnread" onclick="filterOwnedBooks('Unread')">⏳ Unread</div>
@@ -281,88 +579,100 @@
     </div>
 
     <div class="content-area">
-      <div class="form-card">
-        <h2 id="bookFormTitle">+ Add Directly to Owned Shelf</h2>
-        <div class="row">
-          <div class="input-group" style="flex: 2;">
-            <label>Title / Series</label>
-            <input type="text" id="bTitle" placeholder="e.g. Omniscient Reader" />
-          </div>
-          <div class="input-group" style="flex: 1.2;">
-            <label>Author</label>
-            <input type="text" id="bAuthor" placeholder="Author" />
-          </div>
+      <div class="form-card" id="bookFormCard">
+        <div class="form-toggle-header" onclick="handleBookFormHeaderClick()">
+          <h2 id="bookFormTitle">+ Add to Wishlist</h2>
+          <span class="form-toggle-icon" id="bookFormToggleBadge" style="display: none;">+ Open Form</span>
         </div>
-
-        <div class="row">
-          <div class="input-group" style="flex: 1.2;">
-            <label>Origin / Tag</label>
-            <select id="bOrigin">
-              <option value="Korean Translated">Korean Translated</option>
-              <option value="Danmei">Danmei</option>
-              <option value="Thai">Thai</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="input-group" style="flex: 1;">
-            <label>Vols Owned</label>
-            <input type="number" id="bVolOwned" placeholder="0" min="0" value="1" />
-          </div>
-          <div class="input-group" style="flex: 1;">
-            <label>Total Released</label>
-            <input type="number" id="bVolTotal" placeholder="e.g. 10" min="1" value="1" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="input-group" style="flex: 1.2;">
-            <label>Price Type</label>
-            <select id="bPriceType" onchange="togglePriceInputLabel()">
-              <option value="total">Whole Series Total (฿)</option>
-              <option value="perVol">Per Volume (฿)</option>
-            </select>
-          </div>
-          <div class="input-group" style="flex: 1.2;">
-            <label id="bPriceLabel">Total Price (฿)</label>
-            <input type="number" id="bPriceVal" placeholder="e.g. 1355" />
-          </div>
-          <div class="input-group" style="flex: 1;">
-            <label>Store / Platform</label>
-            <input type="text" id="bPlatform" placeholder="MEB, Naiin" />
-          </div>
-        </div>
-        
-        <div id="buyingFields" style="display: none;">
+        <div class="form-body-collapsible">
           <div class="row">
-            <div class="input-group" style="flex: 1;">
-              <label>Release State</label>
-              <select id="bReleaseState" onchange="toggleReleaseDateInput()">
-                <option value="Available">Available Now</option>
-                <option value="TBA">TBA / Waiting Announcement</option>
-                <option value="Confirmed Date">Confirmed Date</option>
-              </select>
+            <div class="input-group" style="flex: 2;">
+              <label>Title / Series</label>
+              <input type="text" id="bTitle" placeholder="e.g. Omniscient Reader" />
             </div>
-            <div class="input-group" id="releaseDateWrapper" style="flex: 1; display: none;">
-              <label>Target Release Date</label>
-              <input type="date" id="bTargetReleaseDate" />
-            </div>
-            <div class="input-group" style="flex: 1;">
-              <label>Decision</label>
-              <select id="bBuyStatus">
-                <option value="Decided to Buy">Decided to Buy</option>
-                <option value="Wait for Fest">Wait for Sale Fest</option>
-                <option value="Considering">Considering</option>
-              </select>
+            <div class="input-group" style="flex: 1.2;">
+              <label>Author</label>
+              <input type="text" id="bAuthor" placeholder="Author" />
             </div>
           </div>
-        </div>
 
-        <div class="input-group">
-          <label>Notes</label>
-          <input type="text" id="bNotes" placeholder="Promo coins, notes, keywords" />
+          <div class="row">
+            <div class="input-group" style="flex: 1.2;">
+              <label>Origin / Tag</label>
+              <select id="bOrigin">
+                <option value="Korean Translated">Korean Translated</option>
+                <option value="Danmei">Danmei</option>
+                <option value="Thai">Thai</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label>Vols Owned</label>
+              <input type="number" id="bVolOwned" placeholder="0" min="0" value="1" />
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label>Total Released</label>
+              <input type="number" id="bVolTotal" placeholder="e.g. 10" min="1" value="1" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="input-group" style="flex: 1.2;">
+              <label>Price Type</label>
+              <select id="bPriceType" onchange="togglePriceInputLabel()">
+                <option value="total">Whole Series Total (฿)</option>
+                <option value="perVol">Per Volume (฿)</option>
+              </select>
+            </div>
+            <div class="input-group" style="flex: 1.2;">
+              <label id="bPriceLabel">Total Price (฿)</label>
+              <input type="number" id="bPriceVal" placeholder="e.g. 1355" />
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label>Store / Platform</label>
+              <input type="text" id="bPlatform" placeholder="MEB, Naiin" />
+            </div>
+          </div>
+          
+          <div id="buyingFields" style="display: block;">
+            <div class="row">
+              <div class="input-group" style="flex: 1;">
+                <label>Release State</label>
+                <select id="bReleaseState" onchange="toggleReleaseDateInput()">
+                  <option value="Available">Available Now</option>
+                  <option value="TBA">TBA / Waiting Announcement</option>
+                  <option value="Confirmed Date">Confirmed Date</option>
+                </select>
+              </div>
+              <div class="input-group" id="releaseDateWrapper" style="flex: 1; display: none;">
+                <label>Target Release Date</label>
+                <input type="date" id="bTargetReleaseDate" />
+              </div>
+              <div class="input-group" style="flex: 1;">
+                <label>Decision</label>
+                <select id="bBuyStatus">
+                  <option value="Decided to Buy">Decided to Buy</option>
+                  <option value="Wait for Fest">Wait for Sale Fest</option>
+                  <option value="Considering">Considering</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Notes</label>
+            <input type="text" id="bNotes" placeholder="Promo coins, notes, keywords" />
+          </div>
+          <button class="btn-submit" onclick="saveBook()">Save Series</button>
         </div>
-        <button class="btn-submit" onclick="saveBook()">Save Series</button>
       </div>
+
+      <div id="wishlistBudgetSummary" class="wishlist-budget-bar"></div>
+      <div id="ownedTbrToolbar" class="tbr-picker-bar" style="display: none;">
+        <button type="button" class="btn-tbr-random" onclick="pickRandomUnreadBook()">🎲 Pick Random Unread</button>
+        <span id="ownedCountSummary" style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted);"></span>
+      </div>
+
       <div id="bookListContainer"></div>
     </div>
   </section>
@@ -405,6 +715,11 @@
       </div>
 
       <div class="chart-card">
+        <div class="chart-title" style="margin-bottom:12px;">🏷️ Origin & Genre Breakdown</div>
+        <div id="originBreakdownBox"></div>
+      </div>
+
+      <div class="chart-card">
         <div class="chart-title" style="margin-bottom:12px;">🗓️ Detailed Year-by-Year Log</div>
         <div id="detailedMonthlyGrid"></div>
       </div>
@@ -419,55 +734,60 @@
       <div class="sub-tab" id="serialFilterNovel" onclick="filterSerials('Web Novel')">Novels</div>
     </div>
     <div class="content-area">
-      <div class="form-card">
-        <h2>+ Add Serial</h2>
-        <div class="row">
-          <div class="input-group" style="flex: 2;">
-            <label>Title</label>
-            <input type="text" id="sTitle" placeholder="Story title" />
-          </div>
-          <div class="input-group" style="flex: 1.2;">
-            <label>Author</label>
-            <input type="text" id="sAuthor" placeholder="Creator / Author" />
-          </div>
+      <div class="form-card collapsed" id="serialFormCard">
+        <div class="form-toggle-header" onclick="toggleCollapsibleForm('serialFormCard', 'serialFormToggleBadge')">
+          <h2>+ Add Serial</h2>
+          <span class="form-toggle-icon" id="serialFormToggleBadge">+ Open Form</span>
         </div>
-        <div class="row">
-          <div class="input-group" style="flex: 1;">
-            <label>Format</label>
-            <select id="sFormat">
-              <option value="Manhwa / Webtoon">Manhwa</option>
-              <option value="Web Novel">Novel</option>
-            </select>
+        <div class="form-body-collapsible">
+          <div class="row">
+            <div class="input-group" style="flex: 2;">
+              <label>Title</label>
+              <input type="text" id="sTitle" placeholder="Story title" />
+            </div>
+            <div class="input-group" style="flex: 1.2;">
+              <label>Author</label>
+              <input type="text" id="sAuthor" placeholder="Creator / Author" />
+            </div>
           </div>
-          <div class="input-group" style="flex: 1;">
-            <label>Last Chapter</label>
-            <input type="text" id="sChapter" placeholder="e.g. 142" />
+          <div class="row">
+            <div class="input-group" style="flex: 1;">
+              <label>Format</label>
+              <select id="sFormat">
+                <option value="Manhwa / Webtoon">Manhwa</option>
+                <option value="Web Novel">Novel</option>
+              </select>
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label>Last Chapter</label>
+              <input type="text" id="sChapter" placeholder="e.g. 142" />
+            </div>
           </div>
+          <div class="row">
+            <div class="input-group" style="flex: 1;">
+              <label>Status</label>
+              <select id="sStatus" onchange="toggleSerialFinishedInput()">
+                <option value="Stacking Chapters">Stacking</option>
+                <option value="Season Break">Season Break</option>
+                <option value="On Hiatus">Hiatus</option>
+                <option value="Finished">Finished</option>
+              </select>
+            </div>
+            <div class="input-group" id="serialTotalChapterWrapper" style="flex: 1; display: none;">
+              <label>Total Final Chapters</label>
+              <input type="text" id="sTotalChapters" placeholder="e.g. 210 End" />
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label>Platform</label>
+              <input type="text" id="sPlatform" placeholder="Webtoon, ReadAWrite, etc." />
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Notes</label>
+            <input type="text" id="sNotes" placeholder="Cliffhanger notes, arc details" />
+          </div>
+          <button class="btn-submit" onclick="saveSerial()">Save Serial</button>
         </div>
-        <div class="row">
-          <div class="input-group" style="flex: 1;">
-            <label>Status</label>
-            <select id="sStatus" onchange="toggleSerialFinishedInput()">
-              <option value="Stacking Chapters">Stacking</option>
-              <option value="Season Break">Season Break</option>
-              <option value="On Hiatus">Hiatus</option>
-              <option value="Finished">Finished</option>
-            </select>
-          </div>
-          <div class="input-group" id="serialTotalChapterWrapper" style="flex: 1; display: none;">
-            <label>Total Final Chapters</label>
-            <input type="text" id="sTotalChapters" placeholder="e.g. 210 End" />
-          </div>
-          <div class="input-group" style="flex: 1;">
-            <label>Platform</label>
-            <input type="text" id="sPlatform" placeholder="Webtoon, ReadAWrite, etc." />
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Notes</label>
-          <input type="text" id="sNotes" placeholder="Cliffhanger notes, arc details" />
-        </div>
-        <button class="btn-submit" onclick="saveSerial()">Save Serial</button>
       </div>
       <div id="serialListContainer"></div>
     </div>
@@ -477,57 +797,77 @@
   <section id="sectionSales" style="display: none;">
     <div class="content-area">
       <div class="chart-card">
-        <div class="chart-title" style="margin-bottom: 8px;">🗓️ Annual Book Fair & Sale Calendar</div>
+        <div class="chart-header-row" style="margin-bottom: 10px;">
+          <div class="chart-title">🗓️ Book Fair & Sale Calendar (<span id="displaySalesYearText">2026</span>)</div>
+          <select id="salesYearScopeSelect" class="year-select" onchange="changeSalesYearScope(this.value)"></select>
+        </div>
         <div class="sales-summary-grid" id="salesCalendarMatrix"></div>
       </div>
 
-      <div class="form-card">
-        <h2>+ Add Sale / Book Fair Period</h2>
-        <div class="input-group">
-          <label>Campaign / Event</label>
-          <input type="text" id="saleCampaignName" placeholder="e.g. National Book Fair" />
+      <div class="form-card collapsed" id="saleFormCard">
+        <div class="form-toggle-header" onclick="toggleCollapsibleForm('saleFormCard', 'saleFormToggleBadge')">
+          <h2>+ Add Sale / Book Fair Period</h2>
+          <span class="form-toggle-icon" id="saleFormToggleBadge">+ Open Form</span>
         </div>
-        <div class="row">
-          <div class="input-group">
-            <label>Platform / Venue</label>
-            <input type="text" id="saleStorePlatform" placeholder="e.g. Queen Sirikit Center, MEB" />
+        <div class="form-body-collapsible">
+          <div class="row">
+            <div class="input-group" style="flex: 2;">
+              <label>Campaign / Event</label>
+              <input type="text" id="saleCampaignName" placeholder="e.g. National Book Fair" />
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label>Year</label>
+              <select id="saleYearSelect">
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="Recurring">Recurring (Every Year)</option>
+              </select>
+            </div>
           </div>
-          <div class="input-group">
-            <label>Month</label>
-            <select id="saleMonthSelect">
-              <option value="January">January</option>
-              <option value="February">February</option>
-              <option value="March">March</option>
-              <option value="April">April</option>
-              <option value="May">May</option>
-              <option value="June">June</option>
-              <option value="July">July</option>
-              <option value="August">August</option>
-              <option value="September">September</option>
-              <option value="October">October</option>
-              <option value="November">November</option>
-              <option value="December">December</option>
-            </select>
+          <div class="row">
+            <div class="input-group">
+              <label>Platform / Venue</label>
+              <input type="text" id="saleStorePlatform" placeholder="e.g. Queen Sirikit Center, MEB" />
+            </div>
+            <div class="input-group">
+              <label>Month</label>
+              <select id="saleMonthSelect">
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+              </select>
+            </div>
           </div>
+          <div class="row">
+            <div class="input-group">
+              <label>Start Date</label>
+              <input type="date" id="saleStartDate" onchange="autoFillSaleMonth(this.value)" />
+            </div>
+            <div class="input-group">
+              <label>End Date</label>
+              <input type="date" id="saleEndDate" />
+            </div>
+          </div>
+          <button class="btn-submit" onclick="saveSaleEvent()">Save Event to Calendar</button>
         </div>
-        <div class="row">
-          <div class="input-group">
-            <label>Start Date</label>
-            <input type="date" id="saleStartDate" onchange="autoFillSaleMonth(this.value)" />
-          </div>
-          <div class="input-group">
-            <label>End Date</label>
-            <input type="date" id="saleEndDate" />
-          </div>
-        </div>
-        <button class="btn-submit" onclick="saveSaleEvent()">Save Event to Calendar</button>
       </div>
       <div id="salesListContainer"></div>
     </div>
   </section>
 
   <!-- EDIT MODAL -->
-  <div id="editModalOverlay" class="modal-overlay" style="display: none;">
+  <div id="editModalOverlay" class="modal-overlay" style="display: none;" onclick="if(event.target === this) closeEditModal()">
     <div class="modal-box">
       <div class="modal-header">
         <span class="modal-title" id="editModalTitle">Edit Item</span>
@@ -538,6 +878,56 @@
     </div>
   </div>
 
+  <!-- WISHLIST DETAIL MODAL -->
+  <div id="wishlistDetailOverlay" class="modal-overlay" style="display: none;" onclick="if(event.target === this) closeWishlistDetailModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title" id="wishlistDetailModalTitle">Book Details</span>
+        <button class="modal-close" onclick="closeWishlistDetailModal()">✕</button>
+      </div>
+      <div id="wishlistDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- CLOUD SYNC MODAL -->
+  <div id="syncModalOverlay" class="modal-overlay" style="display: none;" onclick="if(event.target === this) closeSyncModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">☁️ Google Sheets Cloud Sync</span>
+        <button class="modal-close" onclick="closeSyncModal()">✕</button>
+      </div>
+      <div id="syncModalStatus" class="sync-status-pill">Not connected yet</div>
+      <div class="input-group">
+        <label>Google Apps Script Web App URL</label>
+        <input type="url" id="syncWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="row">
+        <div class="input-group" style="flex: 1;">
+          <label>Secret Sync PIN</label>
+          <input type="password" id="syncSecretPin" placeholder="e.g. 2468" />
+        </div>
+        <div class="input-group" style="flex: 1;">
+          <label>Auto-Sync on Save</label>
+          <select id="syncAutoToggle">
+            <option value="on">On (Recommended)</option>
+            <option value="off">Manual Only</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn-submit" onclick="saveSyncSettings()">Save Connection Settings</button>
+      <div class="row" style="margin-top: 10px;">
+        <button type="button" class="btn-action btn-own" style="flex: 1; padding: 10px;" onclick="pushToGoogleSheet(false)">↑ Push to Sheet</button>
+        <button type="button" class="btn-action btn-edit" style="flex: 1; padding: 10px;" onclick="pullFromGoogleSheet()">↓ Pull from Sheet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNDO TOAST -->
+  <div id="undoToast" class="undo-toast">
+    <span id="undoToastText">Moved to Owned Shelf</span>
+    <button type="button" class="btn-undo-action" onclick="undoLastMoveToOwned()">Undo</button>
+  </div>
+
   <button id="btnScrollTop" class="btn-scroll-top" onclick="scrollToTop()">
     <span>↑</span> Top
   </button>
@@ -545,6 +935,7 @@
   <script>
     const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const monthShorts = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const currentCalendarYear = String(new Date().getFullYear());
 
     function sanitizeVolumes(b) {
       if (b.volumes && Array.isArray(b.volumes) && b.volumes.length > 0) {
@@ -583,7 +974,20 @@
 
     // Default sorting helpers
     const sortByIdDesc = (a, b) => (String(b.id || '')).localeCompare(String(a.id || ''));
+    const getSaleEffectiveYear = (s) => {
+      if (s.year) return String(s.year);
+      if (s.startDate && s.startDate.length >= 4) return s.startDate.slice(0, 4);
+      if (s.endDate && s.endDate.length >= 4) return s.endDate.slice(0, 4);
+      return 'Recurring';
+    };
     const sortSalesByDate = (a, b) => {
+      const yA = getSaleEffectiveYear(a);
+      const yB = getSaleEffectiveYear(b);
+      if (yA !== yB) {
+        if (yA === 'Recurring') return 1;
+        if (yB === 'Recurring') return -1;
+        return yA.localeCompare(yB);
+      }
       if (a.startDate && b.startDate) return a.startDate.localeCompare(b.startDate);
       const mDiff = monthNames.indexOf(a.month) - monthNames.indexOf(b.month);
       if (mDiff !== 0) return mDiff;
@@ -592,7 +996,10 @@
 
     let rawBooks = JSON.parse(localStorage.getItem('track_books') || '[]');
     let serials = JSON.parse(localStorage.getItem('track_serials') || '[]').sort(sortByIdDesc);
-    let sales = JSON.parse(localStorage.getItem('track_sales') || '[]').sort(sortSalesByDate);
+    let sales = JSON.parse(localStorage.getItem('track_sales') || '[]').map(s => ({
+      ...s,
+      year: getSaleEffectiveYear(s)
+    })).sort(sortSalesByDate);
 
     let books = rawBooks.map(b => ({
       ...b,
@@ -601,27 +1008,177 @@
     })).sort(sortByIdDesc);
 
     let currentMainTab = 'books';
-    let currentBookSubTab = 'read';
+    let currentBookSubTab = 'buy';
     let currentOriginFilter = 'All';
+    let currentWishlistFilter = 'All';
     let currentOwnedFilter = 'All';
     let currentSerialFilter = 'All';
-    let selectedAnalyticsScope = '2026';
+    let selectedAnalyticsScope = currentCalendarYear;
+    let selectedSalesYear = currentCalendarYear;
     let currentEditingCategory = null;
     let currentEditingId = null;
+    let currentDetailBookId = null;
+    let lastUndoSnapshot = null;
+    let undoToastTimeout = null;
+    const checkingOffIds = new Set();
+
+    function persistAllLocalData(triggerAutoSync = true) {
+      localStorage.setItem('track_books', JSON.stringify(books));
+      localStorage.setItem('track_serials', JSON.stringify(serials));
+      localStorage.setItem('track_sales', JSON.stringify(sales));
+      if (triggerAutoSync && localStorage.getItem('track_sync_url') && localStorage.getItem('track_sync_auto') !== 'off') {
+        pushToGoogleSheet(true);
+      }
+    }
+
+    function openSyncModal() {
+      const overlay = document.getElementById('syncModalOverlay');
+      document.getElementById('syncWebAppUrl').value = localStorage.getItem('track_sync_url') || '';
+      document.getElementById('syncSecretPin').value = localStorage.getItem('track_sync_pin') || '';
+      document.getElementById('syncAutoToggle').value = localStorage.getItem('track_sync_auto') || 'on';
+      const lastSync = localStorage.getItem('track_last_cloud_sync');
+      const statusEl = document.getElementById('syncModalStatus');
+      statusEl.innerText = lastSync
+        ? `Last synced: ${new Date(lastSync).toLocaleString()}`
+        : (localStorage.getItem('track_sync_url') ? 'Connected — ready to sync' : 'Paste your Web App URL & PIN once to connect');
+      overlay.style.display = 'flex';
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModalOverlay').style.display = 'none';
+    }
+
+    function saveSyncSettings() {
+      const url = document.getElementById('syncWebAppUrl').value.trim();
+      const pin = document.getElementById('syncSecretPin').value.trim();
+      const auto = document.getElementById('syncAutoToggle').value;
+      localStorage.setItem('track_sync_url', url);
+      localStorage.setItem('track_sync_pin', pin);
+      localStorage.setItem('track_sync_auto', auto);
+      document.getElementById('syncModalStatus').innerText = url ? 'Settings saved! Ready to sync.' : 'Sync URL cleared.';
+      updateBackupStatusBadge();
+    }
+
+    async function pushToGoogleSheet(silent = false) {
+      const url = localStorage.getItem('track_sync_url');
+      const pin = localStorage.getItem('track_sync_pin') || '';
+      if (!url) {
+        if (!silent) alert('Please paste your Google Web App URL first.');
+        return;
+      }
+      const statusEl = document.getElementById('syncModalStatus');
+      if (!silent && statusEl) statusEl.innerText = 'Syncing to Google Sheets...';
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pin, books, serials, sales, syncedAt: new Date().toISOString() })
+        });
+        const result = await res.json();
+        if (result.status === 'unauthorized') {
+          if (!silent && statusEl) statusEl.innerText = '❌ Wrong PIN — check your Secret Sync PIN.';
+          return;
+        }
+        const nowIso = new Date().toISOString();
+        localStorage.setItem('track_last_cloud_sync', nowIso);
+        updateBackupStatusBadge();
+        if (!silent && statusEl) statusEl.innerText = `✓ Pushed to Sheet (${new Date(nowIso).toLocaleTimeString()})`;
+      } catch (err) {
+        if (!silent && statusEl) statusEl.innerText = '⚠️ Sync failed — check URL or internet connection.';
+      }
+    }
+
+    async function pullFromGoogleSheet() {
+      const url = localStorage.getItem('track_sync_url');
+      const pin = localStorage.getItem('track_sync_pin') || '';
+      if (!url) return alert('Please paste your Google Web App URL first.');
+      const statusEl = document.getElementById('syncModalStatus');
+      if (statusEl) statusEl.innerText = 'Pulling data from Google Sheets...';
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}pin=${encodeURIComponent(pin)}`);
+        const parsed = await res.json();
+        if (parsed.status === 'unauthorized') {
+          if (statusEl) statusEl.innerText = '❌ Wrong PIN — check your Secret Sync PIN.';
+          return;
+        }
+        if (parsed.status === 'empty' || (!parsed.books && !parsed.serials && !parsed.sales)) {
+          if (statusEl) statusEl.innerText = 'Sheet is empty — try Push to Sheet first.';
+          return;
+        }
+
+        const mergeArrays = (cur, inc) => {
+          if (!inc || !Array.isArray(inc)) return cur;
+          const map = new Map();
+          cur.forEach(item => map.set(item.id, item));
+          inc.forEach(item => map.set(item.id, item));
+          return Array.from(map.values());
+        };
+
+        books = mergeArrays(books, (parsed.books || []).map(b => ({ ...b, volumes: sanitizeVolumes(b) }))).sort(sortByIdDesc);
+        serials = mergeArrays(serials, parsed.serials || []).sort(sortByIdDesc);
+        sales = mergeArrays(sales, (parsed.sales || []).map(s => ({ ...s, year: getSaleEffectiveYear(s) }))).sort(sortSalesByDate);
+
+        persistAllLocalData(false);
+        const nowIso = new Date().toISOString();
+        localStorage.setItem('track_last_cloud_sync', nowIso);
+        updateBackupStatusBadge();
+        render();
+        if (statusEl) statusEl.innerText = `✓ Pulled & merged (${new Date(nowIso).toLocaleTimeString()})`;
+      } catch (err) {
+        if (statusEl) statusEl.innerText = '⚠️ Pull failed — verify deployment access is "Anyone".';
+      }
+    }
+
+    function toggleCollapsibleForm(cardId, badgeId) {
+      const card = document.getElementById(cardId);
+      const badge = document.getElementById(badgeId);
+      if (!card) return;
+      const isCollapsed = card.classList.toggle('collapsed');
+      if (badge) {
+        badge.innerText = isCollapsed ? '+ Open Form' : '− Collapse';
+      }
+    }
+
+    function handleBookFormHeaderClick() {
+      // Wishlist form stays always open for immediate entry; Owned Shelf form is collapsible
+      if (currentBookSubTab === 'buy') return;
+      toggleCollapsibleForm('bookFormCard', 'bookFormToggleBadge');
+    }
+
+    function updateBackupStatusBadge() {
+      const el = document.getElementById('backupStatusText');
+      if (!el) return;
+      const lastCloud = localStorage.getItem('track_last_cloud_sync');
+      if (lastCloud) {
+        el.innerText = '☁️ Synced';
+        return;
+      }
+      const lastBackup = localStorage.getItem('track_last_backup');
+      if (!lastBackup) {
+        el.innerText = 'Not backed up';
+        return;
+      }
+      const diffMs = Date.now() - new Date(lastBackup).getTime();
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      el.innerText = days <= 0 ? 'Backed up today' : `Backup ${days}d ago`;
+    }
 
     const milkyPastelBars = [
-      { fill: "#d9ede0", border: "#b8d9c2" },
-      { fill: "#fce3e7", border: "#f2bcc5" },
-      { fill: "#e5edf8", border: "#c2d6ed" },
-      { fill: "#faedd8", border: "#eed1a2" },
-      { fill: "#ede7fa", border: "#d4c8ef" },
-      { fill: "#fae8de", border: "#ecc7b3" },
-      { fill: "#d7eee5", border: "#b2dccb" },
-      { fill: "#fbe4ec", border: "#f2bcca" },
-      { fill: "#e2ecf7", border: "#bcd4ec" },
-      { fill: "#fbf0d8", border: "#eed8a3" },
-      { fill: "#eae2f8", border: "#cfbeed" },
-      { fill: "#faeae1", border: "#ebc9b8" }
+      { fill: "#00BF9C", border: "#009c80" },
+      { fill: "#FA4E93", border: "#d63676" },
+      { fill: "#3B46A4", border: "#28317d" },
+      { fill: "#00BF9C", border: "#009c80" },
+      { fill: "#FA4E93", border: "#d63676" },
+      { fill: "#3B46A4", border: "#28317d" },
+      { fill: "#00BF9C", border: "#009c80" },
+      { fill: "#FA4E93", border: "#d63676" },
+      { fill: "#3B46A4", border: "#28317d" },
+      { fill: "#00BF9C", border: "#009c80" },
+      { fill: "#FA4E93", border: "#d63676" },
+      { fill: "#3B46A4", border: "#28317d" }
     ];
 
     const btnScrollTop = document.getElementById('btnScrollTop');
@@ -656,11 +1213,37 @@
       if (!dateStr) return;
       const parts = dateStr.split('-');
       if (parts.length >= 2) {
+        const yr = parts[0];
+        const yearSel = document.getElementById('saleYearSelect');
+        if (yearSel && yr && yr.length === 4) {
+          if (!Array.from(yearSel.options).some(opt => opt.value === yr)) {
+            const opt = document.createElement('option');
+            opt.value = yr;
+            opt.textContent = yr;
+            yearSel.insertBefore(opt, yearSel.firstChild);
+          }
+          yearSel.value = yr;
+        }
         const mIdx = parseInt(parts[1], 10) - 1;
         if (mIdx >= 0 && mIdx < 12) {
           document.getElementById('saleMonthSelect').value = monthNames[mIdx];
         }
       }
+    }
+
+    function changeSalesYearScope(val) {
+      selectedSalesYear = val;
+      const formYearSel = document.getElementById('saleYearSelect');
+      if (formYearSel && val !== 'all') {
+        if (!Array.from(formYearSel.options).some(opt => opt.value === val)) {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = val;
+          formYearSel.insertBefore(opt, formYearSel.firstChild);
+        }
+        formYearSel.value = val;
+      }
+      render();
     }
 
     function formatSaleDates(start, end) {
@@ -678,12 +1261,15 @@
     }
 
     function exportData() {
-      const data = { books, serials, sales, exportDate: new Date().toISOString() };
+      const nowIso = new Date().toISOString();
+      localStorage.setItem('track_last_backup', nowIso);
+      updateBackupStatusBadge();
+      const data = { books, serials, sales, exportDate: nowIso };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `trackapp_books_backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `trackapp_books_backup_${nowIso.split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -707,7 +1293,7 @@
 
           books = mergeArrays(books, (parsed.books || []).map(b => ({ ...b, volumes: sanitizeVolumes(b) }))).sort(sortByIdDesc);
           serials = mergeArrays(serials, parsed.serials || []).sort(sortByIdDesc);
-          sales = mergeArrays(sales, parsed.sales || []).sort(sortSalesByDate);
+          sales = mergeArrays(sales, (parsed.sales || []).map(s => ({ ...s, year: getSaleEffectiveYear(s) }))).sort(sortSalesByDate);
 
           localStorage.setItem('track_books', JSON.stringify(books));
           localStorage.setItem('track_serials', JSON.stringify(serials));
@@ -739,8 +1325,32 @@
       document.getElementById('subTabBuy').classList.toggle('active', sub === 'buy');
       document.getElementById('subTabRead').classList.toggle('active', sub === 'read');
       document.getElementById('buyingFields').style.display = sub === 'buy' ? 'block' : 'none';
+      document.getElementById('wishlistDecisionFilters').style.display = sub === 'buy' ? 'flex' : 'none';
       document.getElementById('ownedShelfFilters').style.display = sub === 'read' ? 'flex' : 'none';
+      document.getElementById('wishlistBudgetSummary').style.display = sub === 'buy' ? 'grid' : 'none';
+      document.getElementById('ownedTbrToolbar').style.display = sub === 'read' ? 'flex' : 'none';
       document.getElementById('bookFormTitle').innerText = sub === 'buy' ? '+ Add to Wishlist' : '+ Add Directly to Owned Shelf';
+
+      const bookFormCard = document.getElementById('bookFormCard');
+      const bookToggleBadge = document.getElementById('bookFormToggleBadge');
+      if (sub === 'buy') {
+        bookFormCard.classList.remove('collapsed');
+        bookToggleBadge.style.display = 'none';
+      } else {
+        bookFormCard.classList.add('collapsed');
+        bookToggleBadge.style.display = 'inline-block';
+        bookToggleBadge.innerText = '+ Open Form';
+      }
+      render();
+    }
+
+    function filterWishlistDecision(filter) {
+      currentWishlistFilter = filter;
+      document.getElementById('filterWishAll').classList.toggle('active', filter === 'All');
+      document.getElementById('filterWishDecided').classList.toggle('active', filter === 'Decided to Buy');
+      document.getElementById('filterWishFest').classList.toggle('active', filter === 'Wait for Fest');
+      document.getElementById('filterWishAvailable').classList.toggle('active', filter === 'Available');
+      document.getElementById('filterWishTBA').classList.toggle('active', filter === 'TBA');
       render();
     }
 
@@ -752,6 +1362,70 @@
       document.getElementById('filterOriginThai').classList.toggle('active', origin === 'Thai');
       document.getElementById('filterOriginOther').classList.toggle('active', origin === 'Other');
       render();
+    }
+
+    function showUndoToast(bookTitle) {
+      const toast = document.getElementById('undoToast');
+      const text = document.getElementById('undoToastText');
+      if (!toast || !text) return;
+      text.innerText = `"${bookTitle}" moved to Owned`;
+      toast.classList.add('visible');
+      if (undoToastTimeout) clearTimeout(undoToastTimeout);
+      undoToastTimeout = setTimeout(() => {
+        toast.classList.remove('visible');
+        lastUndoSnapshot = null;
+      }, 5000);
+    }
+
+    function undoLastMoveToOwned() {
+      if (!lastUndoSnapshot) return;
+      books = books.map(b => (b.id === lastUndoSnapshot.id ? lastUndoSnapshot : b));
+      persistAllLocalData();
+      lastUndoSnapshot = null;
+      const toast = document.getElementById('undoToast');
+      if (toast) toast.classList.remove('visible');
+      if (undoToastTimeout) clearTimeout(undoToastTimeout);
+      render();
+    }
+
+    function markBookAsOwned(bookId) {
+      const targetBook = books.find(b => b.id === bookId);
+      if (targetBook) {
+        lastUndoSnapshot = JSON.parse(JSON.stringify(targetBook));
+      }
+      const today = new Date().toISOString().split('T')[0];
+      books = books.map(b => {
+        if (b.id === bookId) {
+          const updatedVols = (b.volumes || []).map(v => ({
+            ...v,
+            owned: true,
+            buyDate: v.buyDate || today
+          }));
+          return {
+            ...b,
+            type: 'read',
+            volOwned: updatedVols.length,
+            volumes: updatedVols
+          };
+        }
+        return b;
+      });
+      persistAllLocalData();
+      render();
+      if (targetBook) {
+        showUndoToast(targetBook.title);
+      }
+    }
+
+    function pickRandomUnreadBook() {
+      const unreadSeries = books.filter(b => b.type === 'read' && (b.volumes || []).some(v => v.owned && v.status === 'Unread'));
+      if (unreadSeries.length === 0) {
+        alert('No unread volumes found on your Owned Shelf!');
+        return;
+      }
+      const chosen = unreadSeries[Math.floor(Math.random() * unreadSeries.length)];
+      const nextVol = (chosen.volumes || []).find(v => v.owned && v.status === 'Unread');
+      openWishlistDetailModal(chosen.id, nextVol ? `🎲 Suggested Next Read: Vol. ${nextVol.volNum}` : '🎲 Suggested Next Read');
     }
 
     function filterOwnedBooks(filter) {
@@ -771,26 +1445,106 @@
       render();
     }
 
-    function markBookAsOwned(bookId) {
-      const today = new Date().toISOString().split('T')[0];
-      books = books.map(b => {
-        if (b.id === bookId) {
-          const updatedVols = (b.volumes || []).map(v => ({
-            ...v,
-            owned: true,
-            buyDate: v.buyDate || today
-          }));
-          return {
-            ...b,
-            type: 'read',
-            volOwned: updatedVols.length,
-            volumes: updatedVols
-          };
-        }
-        return b;
-      });
-      localStorage.setItem('track_books', JSON.stringify(books));
+    function toggleWishlistBullet(event, bookId) {
+      if (event) event.stopPropagation();
+      if (checkingOffIds.has(bookId)) return;
+      checkingOffIds.add(bookId);
       render();
+      setTimeout(() => {
+        checkingOffIds.delete(bookId);
+        markBookAsOwned(bookId);
+      }, 340);
+    }
+
+    function openWishlistDetailModal(bookId, customHeading) {
+      currentDetailBookId = bookId;
+      const b = books.find(x => x.id === bookId);
+      if (!b) return;
+      const overlay = document.getElementById('wishlistDetailOverlay');
+      const titleEl = document.getElementById('wishlistDetailModalTitle');
+      const contentEl = document.getElementById('wishlistDetailContent');
+
+      titleEl.innerText = customHeading || b.title;
+      const totalVols = (b.volumes || []).length;
+      const ownedCount = (b.volumes || []).filter(v => v.owned).length;
+      const calculatedSpend = (b.volumes || []).filter(v => v.owned && v.price).reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
+      const displayTotalSpend = calculatedSpend > 0 ? calculatedSpend : (parseFloat(b.price) || 0);
+      const isWishlistItem = b.type === 'buy';
+
+      let releaseBadge = '';
+      if (isWishlistItem) {
+        if (b.releaseState === 'TBA') {
+          releaseBadge = `<span class="badge badge-butter">⏳ TBA Release</span>`;
+        } else if (b.releaseState === 'Confirmed Date') {
+          releaseBadge = `<span class="badge badge-blue">📅 Drops: ${b.targetReleaseDate || 'Confirmed'}</span>`;
+        } else {
+          releaseBadge = `<span class="badge badge-sage">✓ Available Now</span>`;
+        }
+      }
+
+      contentEl.innerHTML = `
+        ${customHeading ? `<div style="font-size:1.05rem; font-weight:700; color:var(--text-main); margin-bottom:2px;">${b.title}</div>` : ''}
+        ${b.author ? `<div class="item-author" style="font-size:0.9rem; margin-bottom:8px;">by ${b.author}</div>` : ''}
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+          <span class="badge badge-lavender">${b.originGenre || 'Other'}</span>
+          <span class="badge badge-gray">${b.platform || 'Ebook'}</span>
+          ${releaseBadge}
+          ${isWishlistItem && b.buyStatus ? `<span class="badge badge-peach">${b.buyStatus}</span>` : ''}
+        </div>
+
+        <div class="metric-grid" style="margin-bottom:10px;">
+          <div class="metric-box" style="padding:10px 12px;">
+            <div class="metric-label">Volumes</div>
+            <div class="metric-val" style="font-size:1.05rem;">${totalVols} vol${totalVols > 1 ? 's' : ''} (${ownedCount} owned)</div>
+          </div>
+          <div class="metric-box" style="padding:10px 12px;">
+            <div class="metric-label">${isWishlistItem ? 'Est. / Total Price' : 'Total Spent'}</div>
+            <div class="metric-val" style="font-size:1.05rem;">${displayTotalSpend > 0 ? `฿${displayTotalSpend.toLocaleString()}` : 'Not set'}</div>
+          </div>
+        </div>
+
+        <div class="volumes-container">
+          <div class="volumes-header">
+            <span>VOLUMES (${totalVols} total — tap to toggle status)</span>
+          </div>
+          <div class="volume-chips-row">
+            ${(b.volumes || []).map(v => {
+              let chipClass = 'vol-unread';
+              let icon = '⏳';
+              if (!v.owned) {
+                chipClass = 'vol-notowned';
+                icon = '+';
+              } else if (v.status === 'Reading') {
+                chipClass = 'vol-reading';
+                icon = '📖';
+              } else if (v.status === 'Finished') {
+                chipClass = 'vol-finished';
+                icon = '✓';
+              }
+              return `
+                <div class="vol-chip ${chipClass}" onclick="toggleVolStatus('${b.id}', ${v.volNum}); openWishlistDetailModal('${b.id}', ${customHeading ? `'${customHeading.replace(/'/g, "\\'")}'` : 'null'});">
+                  <span>${icon} V${v.volNum}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        ${b.notes ? `<div class="item-notes" style="margin-top:10px;">${b.notes}</div>` : ''}
+
+        <div class="card-actions" style="margin-top:14px;">
+          ${isWishlistItem ? `<button class="btn-action btn-own" onclick="closeWishlistDetailModal(); markBookAsOwned('${b.id}')">✓ Mark as Owned</button>` : ''}
+          <button class="btn-action btn-edit" onclick="closeWishlistDetailModal(); openEditModal('book', '${b.id}')">✏️ Edit</button>
+          <button class="btn-action btn-delete" onclick="closeWishlistDetailModal(); deleteBook('${b.id}')">Delete</button>
+        </div>
+      `;
+
+      overlay.style.display = 'flex';
+    }
+
+    function closeWishlistDetailModal() {
+      document.getElementById('wishlistDetailOverlay').style.display = 'none';
+      currentDetailBookId = null;
     }
 
     function saveBook() {
@@ -854,7 +1608,7 @@
       });
 
       books.sort(sortByIdDesc);
-      localStorage.setItem('track_books', JSON.stringify(books));
+      persistAllLocalData();
       document.getElementById('bTitle').value = '';
       document.getElementById('bAuthor').value = '';
       document.getElementById('bPriceVal').value = '';
@@ -910,14 +1664,14 @@
         }
         return b;
       });
-      localStorage.setItem('track_books', JSON.stringify(books));
+      persistAllLocalData();
       render();
     }
 
     function deleteBook(id) {
       if (!confirm('Delete this series?')) return;
       books = books.filter(b => b.id !== id);
-      localStorage.setItem('track_books', JSON.stringify(books));
+      persistAllLocalData();
       render();
     }
 
@@ -937,7 +1691,7 @@
         notes: document.getElementById('sNotes').value.trim()
       });
       serials.sort(sortByIdDesc);
-      localStorage.setItem('track_serials', JSON.stringify(serials));
+      persistAllLocalData();
       document.getElementById('sTitle').value = '';
       document.getElementById('sAuthor').value = '';
       document.getElementById('sChapter').value = '';
@@ -946,26 +1700,51 @@
       render();
     }
 
+    function incrementSerialChapter(id) {
+      serials = serials.map(s => {
+        if (s.id === id) {
+          const raw = String(s.chapter || '0').trim();
+          const match = raw.match(/(\d+(?:\.\d+)?)/);
+          let nextChap = '1';
+          if (match) {
+            const num = parseFloat(match[1]) + 1;
+            nextChap = raw.replace(match[1], String(num));
+          } else {
+            nextChap = '1';
+          }
+          return { ...s, chapter: nextChap };
+        }
+        return s;
+      });
+      persistAllLocalData();
+      render();
+    }
+
     function deleteSerial(id) {
       if (!confirm('Delete this serial?')) return;
       serials = serials.filter(s => s.id !== id);
-      localStorage.setItem('track_serials', JSON.stringify(serials));
+      persistAllLocalData();
       render();
     }
 
     function saveSaleEvent() {
       const name = document.getElementById('saleCampaignName').value.trim();
       if (!name) return alert('Enter campaign name');
+      const startDate = document.getElementById('saleStartDate').value || '';
+      const endDate = document.getElementById('saleEndDate').value || '';
+      const chosenYear = document.getElementById('saleYearSelect').value || (startDate ? startDate.slice(0, 4) : selectedSalesYear !== 'all' ? selectedSalesYear : '2026');
+
       sales.push({
         id: Date.now().toString(),
         name,
+        year: chosenYear,
         platform: document.getElementById('saleStorePlatform').value.trim(),
         month: document.getElementById('saleMonthSelect').value,
-        startDate: document.getElementById('saleStartDate').value || '',
-        endDate: document.getElementById('saleEndDate').value || ''
+        startDate,
+        endDate
       });
       sales.sort(sortSalesByDate);
-      localStorage.setItem('track_sales', JSON.stringify(sales));
+      persistAllLocalData();
       document.getElementById('saleCampaignName').value = '';
       document.getElementById('saleStorePlatform').value = '';
       document.getElementById('saleStartDate').value = '';
@@ -976,7 +1755,7 @@
     function deleteSale(id) {
       if (!confirm('Delete this sale festival pattern?')) return;
       sales = sales.filter(s => s.id !== id);
-      localStorage.setItem('track_sales', JSON.stringify(sales));
+      persistAllLocalData();
       render();
     }
 
@@ -1058,7 +1837,7 @@
             </select>
           </div>
 
-          <div class="row" style="background:#faf8f5; padding:8px; border-radius:8px; border:1px solid var(--border-card); margin-bottom:10px;">
+          <div class="row" style="background:#f6f8fe; padding:8px; border-radius:8px; border:1.5px solid var(--border-card); margin-bottom:10px;">
             <div class="input-group" style="margin-bottom:0;">
               <label>Set Total Series Price (฿)</label>
               <input type="number" id="edit_bTotalDistribute" placeholder="${seriesSpend || 'e.g. 1200'}" />
@@ -1073,7 +1852,7 @@
 
           <div style="margin-top: 14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <label style="font-size:0.75rem; font-weight:700; color:#4e473f;">Volume Details & Re-reads</label>
+              <label style="font-size:0.75rem; font-weight:700; color:var(--retro-indigo);">Volume Details & Re-reads</label>
               <button type="button" class="btn-action" style="font-size:0.72rem; padding:3px 8px; background:#fff;" onclick="addVolumeRowToEditModal()">+ Add Volume</button>
             </div>
             <table class="vol-edit-table" id="editVolTable">
@@ -1103,7 +1882,7 @@
                     <td><input type="number" class="vol-readcount-input" value="${v.readCount || (v.status === 'Finished' ? 1 : 0)}" min="0" style="text-align:center;" /></td>
                     <td><input type="number" class="vol-price-input" value="${v.price || ''}" placeholder="฿" /></td>
                     <td><input type="date" class="vol-date-input" value="${v.finishedDate || ''}" /></td>
-                    <td style="text-align:center;"><button type="button" style="background:none; border:none; color:#a34848; cursor:pointer; font-size:0.85rem;" onclick="this.closest('tr').remove()">✕</button></td>
+                    <td style="text-align:center;"><button type="button" style="background:none; border:none; color:#FA4E93; cursor:pointer; font-size:0.85rem; font-weight:700;" onclick="this.closest('tr').remove()">✕</button></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1156,11 +1935,22 @@
       } else if (category === 'sale') {
         const s = sales.find(x => x.id === id);
         if (!s) return;
+        const curSaleYear = getSaleEffectiveYear(s);
+        const yearChoices = Array.from(new Set(['2026', '2027', '2028', '2029', curSaleYear])).filter(y => y !== 'Recurring').sort();
         title.innerText = 'Edit Sale Period';
         content.innerHTML = `
-          <div class="input-group">
-            <label>Campaign</label>
-            <input type="text" id="edit_saleName" value="${(s.name || '').replace(/"/g, '&quot;')}" />
+          <div class="row">
+            <div class="input-group" style="flex: 2;">
+              <label>Campaign</label>
+              <input type="text" id="edit_saleName" value="${(s.name || '').replace(/"/g, '&quot;')}" />
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label>Year</label>
+              <select id="edit_saleYear">
+                ${yearChoices.map(yr => `<option value="${yr}" ${curSaleYear === yr ? 'selected' : ''}>${yr}</option>`).join('')}
+                <option value="Recurring" ${curSaleYear === 'Recurring' ? 'selected' : ''}>Recurring (Every Year)</option>
+              </select>
+            </div>
           </div>
           <div class="row">
             <div class="input-group">
@@ -1177,7 +1967,7 @@
           <div class="row">
             <div class="input-group">
               <label>Start Date</label>
-              <input type="date" id="edit_saleStartDate" value="${s.startDate || ''}" onchange="if(this.value){const p=this.value.split('-');if(p.length>=2){document.getElementById('edit_saleMonth').value=monthNames[parseInt(p[1],10)-1];}}" />
+              <input type="date" id="edit_saleStartDate" value="${s.startDate || ''}" onchange="if(this.value){const p=this.value.split('-');if(p.length>=2){const ySel=document.getElementById('edit_saleYear');if(ySel && Array.from(ySel.options).some(o=>o.value===p[0])){ySel.value=p[0];}document.getElementById('edit_saleMonth').value=monthNames[parseInt(p[1],10)-1];}}" />
             </div>
             <div class="input-group">
               <label>End Date</label>
@@ -1212,7 +2002,7 @@
         <td><input type="number" class="vol-readcount-input" value="0" min="0" style="text-align:center;" /></td>
         <td><input type="number" class="vol-price-input" value="" placeholder="฿" /></td>
         <td><input type="date" class="vol-date-input" value="" /></td>
-        <td style="text-align:center;"><button type="button" style="background:none; border:none; color:#a34848; cursor:pointer; font-size:0.85rem;" onclick="this.closest('tr').remove()">✕</button></td>
+        <td style="text-align:center;"><button type="button" style="background:none; border:none; color:#FA4E93; cursor:pointer; font-size:0.85rem; font-weight:700;" onclick="this.closest('tr').remove()">✕</button></td>
       `;
       tbody.appendChild(tr);
     }
@@ -1304,7 +2094,7 @@
           }
           return b;
         });
-        localStorage.setItem('track_books', JSON.stringify(books));
+        persistAllLocalData();
       } else if (currentEditingCategory === 'serial') {
         serials = serials.map(s => {
           if (s.id === currentEditingId) {
@@ -1321,13 +2111,14 @@
           }
           return s;
         });
-        localStorage.setItem('track_serials', JSON.stringify(serials));
+        persistAllLocalData();
       } else if (currentEditingCategory === 'sale') {
         sales = sales.map(s => {
           if (s.id === currentEditingId) {
             return {
               ...s,
               name: document.getElementById('edit_saleName').value.trim() || s.name,
+              year: document.getElementById('edit_saleYear').value || getSaleEffectiveYear(s),
               platform: document.getElementById('edit_salePlatform').value.trim(),
               month: document.getElementById('edit_saleMonth').value,
               startDate: document.getElementById('edit_saleStartDate').value || '',
@@ -1336,7 +2127,7 @@
           }
           return s;
         }).sort(sortSalesByDate);
-        localStorage.setItem('track_sales', JSON.stringify(sales));
+        persistAllLocalData();
       }
 
       closeEditModal();
@@ -1352,17 +2143,28 @@
       let totalPurchasedVolsCount = 0;
 
       const yearlyStats = {};
+      const originStats = {
+        'Korean Translated': { count: 0, spend: 0, color: '#3B46A4' },
+        'Danmei': { count: 0, spend: 0, color: '#FA4E93' },
+        'Thai': { count: 0, spend: 0, color: '#00BF9C' },
+        'Other': { count: 0, spend: 0, color: '#7c84b8' }
+      };
       const allYearsSet = new Set();
-      allYearsSet.add('2026');
-      allYearsSet.add('2025');
+      allYearsSet.add(currentCalendarYear);
+      allYearsSet.add(String(parseInt(currentCalendarYear, 10) - 1));
 
       books.forEach(b => {
+        const originKey = originStats[b.originGenre] ? b.originGenre : 'Other';
+        if (b.type === 'read') {
+          originStats[originKey].count += 1;
+        }
         let allVolsFinished = (b.volumes && b.volumes.length > 0);
         (b.volumes || []).forEach(v => {
           const p = parseFloat(v.price) || 0;
           if (v.owned) {
             totalPurchasedVolsCount += 1;
             totalSpendAmount += p;
+            originStats[originKey].spend += p;
 
             const targetDate = String(v.buyDate || v.finishedDate || '');
             if (targetDate && p > 0) {
@@ -1435,7 +2237,7 @@
       document.getElementById('statCompleteSeries').innerText = `${completedSeriesCount} series`;
       document.getElementById('statAvgPrice').innerText = `฿${totalPurchasedVolsCount > 0 ? (totalSpendAmount / totalPurchasedVolsCount).toFixed(0) : '0'}`;
 
-      const activeChartYear = (selectedAnalyticsScope === 'all') ? '2026' : selectedAnalyticsScope;
+      const activeChartYear = (selectedAnalyticsScope === 'all') ? currentCalendarYear : selectedAnalyticsScope;
       document.getElementById('displayYearText').innerText = activeChartYear;
 
       const barChartBox = document.getElementById('barChartBox');
@@ -1450,7 +2252,7 @@
           const barStyle = milkyPastelBars[i % milkyPastelBars.length];
           return `
             <div class="chart-column">
-              <div class="chart-bar" style="height: ${heightPercent}%; background: ${barStyle.fill}; border: 1px solid ${barStyle.border}; border-bottom: none;">
+              <div class="chart-bar" style="height: ${heightPercent}%; background: ${barStyle.fill}; border: 1.5px solid ${barStyle.border}; border-bottom: none;">
                 ${count > 0 ? `<span class="chart-bar-label">${count}</span>` : ''}
               </div>
               <div class="chart-x-axis">${mName}</div>
@@ -1460,6 +2262,24 @@
       }
 
       const detailedGrid = document.getElementById('detailedMonthlyGrid');
+      const originBox = document.getElementById('originBreakdownBox');
+      if (originBox) {
+        const totalOriginSeries = Object.values(originStats).reduce((a, c) => a + c.count, 0) || 1;
+        originBox.innerHTML = Object.entries(originStats).map(([name, info]) => {
+          const pct = Math.round((info.count / totalOriginSeries) * 100);
+          return `
+            <div class="origin-stat-row">
+              <div class="origin-stat-top">
+                <span>${name} (${info.count} series)</span>
+                <span>฿${info.spend.toLocaleString()} · ${pct}%</span>
+              </div>
+              <div class="origin-stat-track">
+                <div class="origin-stat-fill" style="width: ${pct}%; background: ${info.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
       if (detailedGrid) {
         detailedGrid.innerHTML = sortedYears.map(yr => {
           const months = yearlyStats[yr] || {};
@@ -1474,7 +2294,7 @@
               yrSpend += data.spend;
               rowsHtml.push(`
                 <div class="month-row">
-                  <span style="font-weight:600; color:#433e38;">${monthShorts[mIdx]} ${yr}</span>
+                  <span style="font-weight:700; color:var(--text-main);">${monthShorts[mIdx]} ${yr}</span>
                   <div style="display:flex; gap:6px; align-items:center;">
                     ${data.read > 0 ? `<span class="badge badge-sage">✓ ${data.read} read</span>` : ''}
                     ${data.spend > 0 ? `<span class="badge badge-rose">฿${data.spend.toLocaleString()}</span>` : ''}
@@ -1499,12 +2319,50 @@
         }).join('');
       }
 
+      // Wishlist Budget Summary Calculation
+      const allWishlistBooks = books.filter(b => b.type === 'buy');
+      const totalWishCost = allWishlistBooks.reduce((sum, b) => {
+        const volSum = (b.volumes || []).filter(v => v.price).reduce((a, c) => a + (parseFloat(c.price) || 0), 0);
+        return sum + (volSum > 0 ? volSum : (parseFloat(b.price) || 0));
+      }, 0);
+      const festWishCost = allWishlistBooks
+        .filter(b => b.buyStatus === 'Wait for Fest')
+        .reduce((sum, b) => {
+          const volSum = (b.volumes || []).filter(v => v.price).reduce((a, c) => a + (parseFloat(c.price) || 0), 0);
+          return sum + (volSum > 0 ? volSum : (parseFloat(b.price) || 0));
+        }, 0);
+
+      const budgetSummaryEl = document.getElementById('wishlistBudgetSummary');
+      if (budgetSummaryEl) {
+        budgetSummaryEl.innerHTML = `
+          <div class="budget-pill-box">
+            <span class="budget-pill-label">Total Wishlist (${allWishlistBooks.length})</span>
+            <span class="budget-pill-val">฿${totalWishCost.toLocaleString()}</span>
+          </div>
+          <div class="budget-pill-box fest-budget">
+            <span class="budget-pill-label">Wait for Fest Budget</span>
+            <span class="budget-pill-val">฿${festWishCost.toLocaleString()}</span>
+          </div>
+        `;
+      }
+
       // Ebooks Render
       const bookContainer = document.getElementById('bookListContainer');
       const filteredBooks = books.filter(b => {
         const matchesTab = b.type === currentBookSubTab;
         const matchesSearch = !search || b.title.toLowerCase().includes(search) || (b.author && b.author.toLowerCase().includes(search));
         const matchesOrigin = currentOriginFilter === 'All' || (b.originGenre || 'Other') === currentOriginFilter;
+
+        let matchesWishlistFilter = true;
+        if (currentBookSubTab === 'buy' && currentWishlistFilter !== 'All') {
+          if (currentWishlistFilter === 'Decided to Buy' || currentWishlistFilter === 'Wait for Fest') {
+            matchesWishlistFilter = b.buyStatus === currentWishlistFilter;
+          } else if (currentWishlistFilter === 'Available') {
+            matchesWishlistFilter = (b.releaseState || 'Available') === 'Available';
+          } else if (currentWishlistFilter === 'TBA') {
+            matchesWishlistFilter = b.releaseState === 'TBA' || b.releaseState === 'Confirmed Date';
+          }
+        }
 
         let matchesOwnedFilter = true;
         if (currentBookSubTab === 'read' && currentOwnedFilter !== 'All') {
@@ -1515,30 +2373,52 @@
           else if (currentOwnedFilter === 'Unread') matchesOwnedFilter = hasUnread && !hasReading;
           else if (currentOwnedFilter === 'Finished') matchesOwnedFilter = allFinished;
         }
-        return matchesTab && matchesSearch && matchesOrigin && matchesOwnedFilter;
+        return matchesTab && matchesSearch && matchesOrigin && matchesWishlistFilter && matchesOwnedFilter;
       });
+
+      const ownedCountSummaryEl = document.getElementById('ownedCountSummary');
+      if (ownedCountSummaryEl) {
+        ownedCountSummaryEl.innerText = `${filteredBooks.length} series shown`;
+      }
 
       if (filteredBooks.length === 0) {
         bookContainer.innerHTML = `<div class="empty-state">No series found matching these filters.</div>`;
+      } else if (currentBookSubTab === 'buy') {
+        bookContainer.innerHTML = `
+          <div class="notes-checklist-card">
+            ${filteredBooks.map(b => {
+              const isChecking = checkingOffIds.has(b.id);
+              const totalVols = (b.volumes || []).length;
+              const subParts = [];
+              if (b.author) subParts.push(b.author);
+              subParts.push(`${totalVols} vol${totalVols > 1 ? 's' : ''}`);
+              if (b.platform) subParts.push(b.platform);
+              if (b.buyStatus) subParts.push(b.buyStatus);
+
+              return `
+                <div class="notes-checklist-row ${isChecking ? 'checking-off' : ''}">
+                  <button type="button" class="notes-bullet-btn ${isChecking ? 'checked' : ''}" onclick="toggleWishlistBullet(event, '${b.id}')" title="Mark as Owned">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </button>
+                  <div class="notes-row-main" onclick="openWishlistDetailModal('${b.id}')">
+                    <div class="notes-row-text">
+                      <div class="notes-row-title">${b.title}</div>
+                      <div class="notes-row-meta">${subParts.join(' · ')}</div>
+                    </div>
+                    <span class="notes-row-chevron">›</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
       } else {
         bookContainer.innerHTML = filteredBooks.map(b => {
-          const isWishlist = (b.type === 'buy');
           const ownedCount = (b.volumes || []).filter(v => v.owned).length;
           const finishedCount = (b.volumes || []).filter(v => v.status === 'Finished').length;
           
           const calculatedSpend = (b.volumes || []).filter(v => v.owned && v.price).reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
           const displayTotalSpend = calculatedSpend > 0 ? calculatedSpend : (parseFloat(b.price) || 0);
-
-          let releaseBadge = '';
-          if (isWishlist) {
-            if (b.releaseState === 'TBA') {
-              releaseBadge = `<span class="badge badge-butter">⏳ TBA Release</span>`;
-            } else if (b.releaseState === 'Confirmed Date') {
-              releaseBadge = `<span class="badge badge-blue">📅 Drops: ${b.targetReleaseDate || 'Confirmed'}</span>`;
-            } else {
-              releaseBadge = `<span class="badge badge-sage">✓ Available Now</span>`;
-            }
-          }
 
           return `
             <div class="item-card">
@@ -1549,13 +2429,11 @@
                   <div style="margin-top: 4px; display:flex; gap: 4px; flex-wrap: wrap;">
                     <span class="badge badge-lavender">${b.originGenre || 'Other'}</span>
                     <span class="badge badge-gray">${b.platform}</span>
-                    ${releaseBadge}
-                    ${isWishlist && b.buyStatus ? `<span class="badge badge-peach">${b.buyStatus}</span>` : ''}
-                    ${!isWishlist && b.seriesStatus === 'Completed Series' ? '<span class="badge badge-sage">Series Finished</span>' : ''}
+                    ${b.seriesStatus === 'Completed Series' ? '<span class="badge badge-sage">Series Finished</span>' : ''}
                   </div>
                 </div>
-                <span class="badge ${isWishlist ? 'badge-peach' : 'badge-blue'}">
-                  ${isWishlist ? '🛒 Wishlist' : `📚 ${ownedCount}/${(b.volumes || []).length} Owned`}
+                <span class="badge badge-blue">
+                  📚 ${ownedCount}/${(b.volumes || []).length} Owned
                 </span>
               </div>
 
@@ -1599,7 +2477,6 @@
               ${b.notes ? `<div class="item-notes">${b.notes}</div>` : ''}
 
               <div class="card-actions">
-                ${isWishlist ? `<button class="btn-action btn-own" onclick="markBookAsOwned('${b.id}')">✓ Mark as Owned</button>` : ''}
                 <button class="btn-action btn-edit" onclick="openEditModal('book', '${b.id}')">✏️ Edit</button>
                 <button class="btn-action btn-delete" onclick="deleteBook('${b.id}')">Delete</button>
               </div>
@@ -1644,6 +2521,7 @@
               </div>
               ${s.notes ? `<div class="item-notes">${s.notes}</div>` : ''}
               <div class="card-actions">
+                <button class="btn-action btn-plus-ep" onclick="incrementSerialChapter('${s.id}')">+1 Ep</button>
                 <button class="btn-action btn-edit" onclick="openEditModal('serial', '${s.id}')">✏️ Edit</button>
                 <button class="btn-action btn-delete" onclick="deleteSerial('${s.id}')">Delete</button>
               </div>
@@ -1655,17 +2533,47 @@
       // Sales Fests Render
       const salesContainer = document.getElementById('salesListContainer');
       const matrixBox = document.getElementById('salesCalendarMatrix');
+      const salesYearSelect = document.getElementById('salesYearScopeSelect');
+      const nextYr = String(parseInt(currentCalendarYear, 10) + 1);
+      const nextYr2 = String(parseInt(currentCalendarYear, 10) + 2);
+      const salesYearsSet = new Set([currentCalendarYear, nextYr, nextYr2]);
+      sales.forEach(s => {
+        const effYr = getSaleEffectiveYear(s);
+        if (effYr && effYr !== 'Recurring') salesYearsSet.add(effYr);
+      });
+      const sortedSalesYears = Array.from(salesYearsSet).sort((a, b) => a.localeCompare(b));
+
+      if (salesYearSelect) {
+        salesYearSelect.innerHTML = `
+          ${sortedSalesYears.map(yr => `<option value="${yr}" ${selectedSalesYear === yr ? 'selected' : ''}>Year ${yr}</option>`).join('')}
+          <option value="all" ${selectedSalesYear === 'all' ? 'selected' : ''}>All Years</option>
+        `;
+      }
+
+      const displaySalesYearEl = document.getElementById('displaySalesYearText');
+      if (displaySalesYearEl) {
+        displaySalesYearEl.innerText = selectedSalesYear === 'all' ? 'All Years' : selectedSalesYear;
+      }
+
+      const yearMatchedSales = sales.filter(s => {
+        if (selectedSalesYear === 'all') return true;
+        const effYr = getSaleEffectiveYear(s);
+        return effYr === selectedSalesYear || effYr === 'Recurring';
+      });
+
       if (matrixBox) {
         matrixBox.innerHTML = monthNames.map((mName, idx) => {
-          const matchingSales = sales.filter(s => s.month === mName);
+          const matchingSales = yearMatchedSales.filter(s => s.month === mName);
           const hasEvents = matchingSales.length > 0;
           return `
             <div class="sales-month-cell ${hasEvents ? 'has-fest' : ''}">
               <div class="sales-month-name">${monthShorts[idx]}</div>
-              <div style="font-size: 0.68rem; color: ${hasEvents ? '#8c6f2d' : 'var(--text-muted)'}; line-height: 1.3;">
+              <div style="font-size: 0.68rem; color: ${hasEvents ? '#1b2259' : 'var(--text-muted)'}; line-height: 1.3;">
                 ${hasEvents ? matchingSales.map(s => {
+                  const effYr = getSaleEffectiveYear(s);
+                  const yrTag = (selectedSalesYear === 'all' && effYr !== 'Recurring') ? ` [${effYr}]` : (effYr === 'Recurring' ? ' ↻' : '');
                   const dateStr = s.startDate ? `<br><span style="font-size: 0.62rem; opacity: 0.85;">(${s.startDate})</span>` : '';
-                  return `<b>${s.name}</b>${dateStr}`;
+                  return `<b>${s.name}${yrTag}</b>${dateStr}`;
                 }).join('<br>') : 'No Events'}
               </div>
             </div>
@@ -1673,17 +2581,23 @@
         }).join('');
       }
 
-      const filteredSales = sales.filter(s => !search || s.name.toLowerCase().includes(search) || (s.platform && s.platform.toLowerCase().includes(search)));
+      const filteredSales = yearMatchedSales.filter(s => !search || s.name.toLowerCase().includes(search) || (s.platform && s.platform.toLowerCase().includes(search)));
       if (filteredSales.length === 0) {
-        salesContainer.innerHTML = `<div class="empty-state">No sale campaigns logged.</div>`;
+        salesContainer.innerHTML = `<div class="empty-state">No sale campaigns logged for ${selectedSalesYear === 'all' ? 'any year' : selectedSalesYear}.</div>`;
       } else {
         salesContainer.innerHTML = filteredSales.map(s => {
           const formattedDateRange = formatSaleDates(s.startDate, s.endDate);
+          const effYr = getSaleEffectiveYear(s);
+          const yearBadge = effYr === 'Recurring'
+            ? `<span class="badge badge-lavender">↻ Every Year</span>`
+            : `<span class="badge badge-lavender">📆 ${effYr}</span>`;
+
           return `
             <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
               <div>
                 <div class="item-title">${s.name}</div>
                 <div style="margin-top:3px; display:flex; gap:4px; flex-wrap:wrap;">
+                  ${yearBadge}
                   <span class="badge badge-butter">🗓️ ${s.month}</span>
                   ${formattedDateRange ? `<span class="badge badge-sage">📅 ${formattedDateRange}</span>` : ''}
                   ${s.platform ? `<span class="badge badge-gray">${s.platform}</span>` : ''}
@@ -1699,6 +2613,7 @@
       }
     }
 
+    updateBackupStatusBadge();
     render();
   </script>
 </body>
