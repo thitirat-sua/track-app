@@ -519,7 +519,7 @@
 <body>
 
   <header>
-    <h1>TrackApp — Books</h1>
+    <h1>TrackApp — Books <span style="font-size:0.68rem; opacity:0.75; font-weight:500;">v2.2</span></h1>
     <div class="header-actions">
       <span id="backupStatusText" class="backup-status-tag"></span>
       <button class="btn-backup btn-sync-cloud" onclick="openSyncModal()">☁️ Sync</button>
@@ -2090,499 +2090,401 @@
     function saveItemEdit() {
       if (!currentEditingCategory || !currentEditingId) return;
 
-      if (currentEditingCategory === 'book') {
-        books = books.map(b => {
-          if (String(b.id) === String(currentEditingId)) {
-            const tbody = document.getElementById('editVolTableBody');
-            const rows = tbody ? tbody.querySelectorAll('tr') : [];
-            const updatedVols = [];
+      try {
+        if (currentEditingCategory === 'book') {
+          books = books.map(b => {
+            if (String(b.id) === String(currentEditingId)) {
+              const tbody = document.getElementById('editVolTableBody');
+              const rows = tbody ? tbody.querySelectorAll('tr') : [];
+              const updatedVols = [];
 
-            rows.forEach((row, i) => {
-              const numInput = row.querySelector('.vol-num-input');
-              const ownedBox = row.querySelector('.vol-owned-box');
-              const statusSelect = row.querySelector('.vol-status-select');
-              const readCountInput = row.querySelector('.vol-readcount-input');
-              const priceInput = row.querySelector('.vol-price-input');
-              const dateInput = row.querySelector('.vol-date-input');
+              rows.forEach((row, i) => {
+                const numInput = row.querySelector('.vol-num-input');
+                const ownedBox = row.querySelector('.vol-owned-box');
+                const statusSelect = row.querySelector('.vol-status-select');
+                const readCountInput = row.querySelector('.vol-readcount-input');
+                const priceInput = row.querySelector('.vol-price-input');
+                const dateInput = row.querySelector('.vol-date-input');
 
-              const volNum = parseInt(numInput?.value, 10) || (i + 1);
-              const histAttr = row.getAttribute('data-history') || '';
-              let hist = histAttr ? histAttr.split(',').filter(Boolean) : [];
-              const newDate = dateInput ? dateInput.value : '';
+                const volNum = parseInt(numInput?.value, 10) || (i + 1);
+                const histAttr = row.getAttribute('data-history') || '';
+                let hist = histAttr ? histAttr.split(',').filter(Boolean) : [];
+                const newDate = dateInput ? dateInput.value : '';
 
-              if (newDate && !hist.includes(newDate)) {
-                hist.push(newDate);
-              }
+                if (newDate && !hist.includes(newDate)) {
+                  hist.push(newDate);
+                }
 
-              const rCount = parseInt(readCountInput?.value, 10) || (statusSelect?.value === 'Finished' ? Math.max(1, hist.length) : 0);
+                const rCount = parseInt(readCountInput?.value, 10) || (statusSelect?.value === 'Finished' ? Math.max(1, hist.length) : 0);
 
-              updatedVols.push({
-                volNum: volNum,
-                owned: ownedBox ? ownedBox.checked : false,
-                status: statusSelect ? statusSelect.value : 'Unread',
-                readCount: rCount,
-                readHistory: hist,
-                price: priceInput ? priceInput.value.trim() : '',
-                buyDate: (b.volumes || []).find(v => v.volNum === volNum)?.buyDate || null,
-                finishedDate: newDate || (hist.length > 0 ? hist[hist.length - 1] : null)
+                updatedVols.push({
+                  volNum: volNum,
+                  owned: ownedBox ? ownedBox.checked : false,
+                  status: statusSelect ? statusSelect.value : 'Unread',
+                  readCount: rCount,
+                  readHistory: hist,
+                  price: priceInput ? priceInput.value.trim() : '',
+                  buyDate: (b.volumes || []).find(v => v.volNum === volNum)?.buyDate || null,
+                  finishedDate: newDate || (hist.length > 0 ? hist[hist.length - 1] : null)
+                });
               });
-            });
 
-            updatedVols.sort((x, y) => x.volNum - y.volNum);
-            const editShelfType = document.getElementById('edit_bType').value;
-            const volPriceSum = updatedVols
-              .filter(v => (editShelfType === 'buy' || v.owned) && v.price)
-              .reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
-            const directTotalInput = parseFloat(document.getElementById('edit_bTotalDistribute')?.value) || 0;
-            const finalSeriesPrice = volPriceSum > 0 ? String(volPriceSum) : (directTotalInput > 0 ? String(directTotalInput) : '');
+              updatedVols.sort((x, y) => x.volNum - y.volNum);
+              const editShelfType = document.getElementById('edit_bType')?.value || b.type;
+              const volPriceSum = updatedVols
+                .filter(v => (editShelfType === 'buy' || v.owned) && v.price)
+                .reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
+              const directTotalInput = parseFloat(document.getElementById('edit_bTotalDistribute')?.value) || 0;
+              const finalSeriesPrice = volPriceSum > 0 ? String(volPriceSum) : (directTotalInput > 0 ? String(directTotalInput) : '');
 
-            return {
-              ...b,
-              title: document.getElementById('edit_bTitle').value.trim() || b.title,
-              author: document.getElementById('edit_bAuthor').value.trim(),
-              originGenre: document.getElementById('edit_bOrigin').value,
-              platform: document.getElementById('edit_bPlatform').value.trim(),
-              seriesStatus: document.getElementById('edit_bSeriesStatus').value,
-              type: editShelfType,
-              releaseState: document.getElementById('edit_bReleaseState').value,
-              targetReleaseDate: document.getElementById('edit_bTargetReleaseDate').value || null,
-              buyStatus: document.getElementById('edit_bBuyStatus').value,
-              notes: document.getElementById('edit_bNotes').value.trim(),
-              volTotal: Math.max(updatedVols.length, 1),
-              volOwned: updatedVols.filter(v => v.owned).length,
-              price: finalSeriesPrice,
-              volumes: updatedVols
-            };
-          }
-          return b;
-        });
+              return {
+                ...b,
+                title: document.getElementById('edit_bTitle')?.value.trim() || b.title,
+                author: document.getElementById('edit_bAuthor')?.value.trim() || '',
+                originGenre: document.getElementById('edit_bOrigin')?.value || b.originGenre,
+                platform: document.getElementById('edit_bPlatform')?.value.trim() || '',
+                seriesStatus: document.getElementById('edit_bSeriesStatus')?.value || b.seriesStatus,
+                type: editShelfType,
+                releaseState: document.getElementById('edit_bReleaseState')?.value || b.releaseState,
+                targetReleaseDate: document.getElementById('edit_bTargetReleaseDate')?.value || null,
+                buyStatus: document.getElementById('edit_bBuyStatus')?.value || b.buyStatus,
+                notes: document.getElementById('edit_bNotes')?.value.trim() || '',
+                volTotal: Math.max(updatedVols.length, 1),
+                volOwned: updatedVols.filter(v => v.owned).length,
+                price: finalSeriesPrice,
+                volumes: updatedVols
+              };
+            }
+            return b;
+          });
+        } else if (currentEditingCategory === 'serial') {
+          serials = serials.map(s => {
+            if (String(s.id) === String(currentEditingId)) {
+              return {
+                ...s,
+                title: document.getElementById('edit_sTitle')?.value.trim() || s.title,
+                author: document.getElementById('edit_sAuthor')?.value.trim() || '',
+                chapter: document.getElementById('edit_sChapter')?.value.trim() || '',
+                status: document.getElementById('edit_sStatus')?.value || s.status,
+                totalChapters: document.getElementById('edit_sTotalChapters')?.value.trim() || '',
+                platform: document.getElementById('edit_sPlatform')?.value.trim() || '',
+                notes: document.getElementById('edit_sNotes')?.value.trim() || ''
+              };
+            }
+            return s;
+          });
+        } else if (currentEditingCategory === 'sale') {
+          sales = sales.map(s => {
+            if (String(s.id) === String(currentEditingId)) {
+              return {
+                ...s,
+                name: document.getElementById('edit_saleName')?.value.trim() || s.name,
+                year: document.getElementById('edit_saleYear')?.value || getSaleEffectiveYear(s),
+                platform: document.getElementById('edit_salePlatform')?.value.trim() || '',
+                month: document.getElementById('edit_saleMonth')?.value || s.month,
+                startDate: document.getElementById('edit_saleStartDate')?.value || '',
+                endDate: document.getElementById('edit_saleEndDate')?.value || ''
+              };
+            }
+            return s;
+          }).sort(sortSalesByDate);
+        }
+
+        closeEditModal();
+        render();
         persistAllLocalData();
-      } else if (currentEditingCategory === 'serial') {
-        serials = serials.map(s => {
-          if (String(s.id) === String(currentEditingId)) {
-            return {
-              ...s,
-              title: document.getElementById('edit_sTitle').value.trim() || s.title,
-              author: document.getElementById('edit_sAuthor').value.trim(),
-              chapter: document.getElementById('edit_sChapter').value.trim(),
-              status: document.getElementById('edit_sStatus').value,
-              totalChapters: document.getElementById('edit_sTotalChapters').value.trim(),
-              platform: document.getElementById('edit_sPlatform').value.trim(),
-              notes: document.getElementById('edit_sNotes').value.trim()
-            };
-          }
-          return s;
-        });
-        persistAllLocalData();
-      } else if (currentEditingCategory === 'sale') {
-        sales = sales.map(s => {
-          if (String(s.id) === String(currentEditingId)) {
-            return {
-              ...s,
-              name: document.getElementById('edit_saleName').value.trim() || s.name,
-              year: document.getElementById('edit_saleYear').value || getSaleEffectiveYear(s),
-              platform: document.getElementById('edit_salePlatform').value.trim(),
-              month: document.getElementById('edit_saleMonth').value,
-              startDate: document.getElementById('edit_saleStartDate').value || '',
-              endDate: document.getElementById('edit_saleEndDate').value || ''
-            };
-          }
-          return s;
-        }).sort(sortSalesByDate);
-        persistAllLocalData();
+      } catch (err) {
+        console.error('Save edit failed:', err);
       }
-
-      closeEditModal();
-      render();
     }
 
     function render() {
-      const search = (document.getElementById('globalSearch')?.value || '').toLowerCase().trim();
+      const searchQ = (document.getElementById('globalSearch')?.value || '').trim().toLowerCase();
 
-      let totalVolsReadCount = 0;
-      let totalSpendAmount = 0;
-      let completedSeriesCount = 0;
-      let totalPurchasedVolsCount = 0;
+      // 1. BOOKS (WISHLIST & OWNED SHELF)
+      if (currentMainTab === 'books') {
+        const listContainer = document.getElementById('bookListContainer');
+        const budgetBar = document.getElementById('wishlistBudgetSummary');
+        const ownedToolbar = document.getElementById('ownedTbrToolbar');
 
-      const yearlyStats = {};
-      const originStats = {
-        'Korean Translated': { count: 0, spend: 0, color: '#3B46A4' },
-        'Danmei': { count: 0, spend: 0, color: '#FA4E93' },
-        'Thai': { count: 0, spend: 0, color: '#00BF9C' },
-        'Other': { count: 0, spend: 0, color: '#7c84b8' }
-      };
-      const allYearsSet = new Set();
-      allYearsSet.add(currentCalendarYear);
-      allYearsSet.add(String(parseInt(currentCalendarYear, 10) - 1));
+        let filtered = books.filter(b => b.type === currentBookSubTab);
 
-      books.forEach(b => {
-        const originKey = originStats[b.originGenre] ? b.originGenre : 'Other';
-        if (b.type === 'read') {
-          originStats[originKey].count += 1;
+        if (currentOriginFilter !== 'All') {
+          filtered = filtered.filter(b => (b.originGenre || 'Other') === currentOriginFilter);
         }
-        let allVolsFinished = (b.volumes && b.volumes.length > 0);
-        (b.volumes || []).forEach(v => {
-          const p = parseFloat(v.price) || 0;
-          if (v.owned) {
-            totalPurchasedVolsCount += 1;
-            totalSpendAmount += p;
-            originStats[originKey].spend += p;
 
-            const targetDate = String(v.buyDate || v.finishedDate || '');
-            if (targetDate && p > 0) {
-              const parts = targetDate.split('-');
-              if (parts.length >= 2) {
-                const yr = parts[0];
-                const mIdx = parseInt(parts[1], 10) - 1;
-                allYearsSet.add(yr);
-
-                if (!yearlyStats[yr]) yearlyStats[yr] = {};
-                if (!yearlyStats[yr][mIdx]) yearlyStats[yr][mIdx] = { read: 0, spend: 0 };
-                yearlyStats[yr][mIdx].spend += p;
-              }
+        if (currentBookSubTab === 'buy') {
+          if (currentWishlistFilter !== 'All') {
+            if (currentWishlistFilter === 'Available' || currentWishlistFilter === 'TBA') {
+              filtered = filtered.filter(b => (b.releaseState || 'Available') === currentWishlistFilter);
+            } else {
+              filtered = filtered.filter(b => b.buyStatus === currentWishlistFilter);
             }
           }
 
-          const historyList = (v.readHistory && v.readHistory.length > 0) ? v.readHistory : (v.finishedDate ? [v.finishedDate] : []);
-          if (historyList.length > 0) {
-            totalVolsReadCount += historyList.length;
-            historyList.forEach(fDate => {
-              const parts = String(fDate).split('-');
-              if (parts.length >= 2) {
-                const yr = parts[0];
-                const mIdx = parseInt(parts[1], 10) - 1;
-                allYearsSet.add(yr);
+          // Budget summary bar
+          const totalWishSpend = filtered.reduce((sum, b) => {
+            const vSum = (b.volumes || []).filter(v => v.price).reduce((a, v) => a + (parseFloat(v.price) || 0), 0);
+            return sum + (vSum > 0 ? vSum : (parseFloat(b.price) || 0));
+          }, 0);
+          const festOnlySpend = filtered
+            .filter(b => b.buyStatus === 'Wait for Fest')
+            .reduce((sum, b) => {
+              const vSum = (b.volumes || []).filter(v => v.price).reduce((a, v) => a + (parseFloat(v.price) || 0), 0);
+              return sum + (vSum > 0 ? vSum : (parseFloat(b.price) || 0));
+            }, 0);
 
-                if (!yearlyStats[yr]) yearlyStats[yr] = {};
-                if (!yearlyStats[yr][mIdx]) yearlyStats[yr][mIdx] = { read: 0, spend: 0 };
-                yearlyStats[yr][mIdx].read += 1;
-              }
+          if (budgetBar) {
+            budgetBar.innerHTML = `
+              <div class="budget-pill-box">
+                <span class="budget-pill-label">Wishlist Total (${filtered.length})</span>
+                <span class="budget-pill-val">฿${totalWishSpend.toLocaleString()}</span>
+              </div>
+              <div class="budget-pill-box fest-budget">
+                <span class="budget-pill-label">🏷️ Wait for Fest</span>
+                <span class="budget-pill-val">฿${festOnlySpend.toLocaleString()}</span>
+              </div>
+            `;
+          }
+        } else {
+          if (currentOwnedFilter !== 'All') {
+            filtered = filtered.filter(b => {
+              const ownedVols = (b.volumes || []).filter(v => v.owned);
+              if (currentOwnedFilter === 'Reading') return ownedVols.some(v => v.status === 'Reading');
+              if (currentOwnedFilter === 'Unread') return ownedVols.some(v => v.status === 'Unread');
+              if (currentOwnedFilter === 'Finished') return ownedVols.length > 0 && ownedVols.every(v => v.status === 'Finished');
+              return true;
             });
           }
-
-          if (v.status !== 'Finished') {
-            allVolsFinished = false;
+          const countEl = document.getElementById('ownedCountSummary');
+          if (countEl) {
+            const totalOwnedVols = filtered.reduce((acc, b) => acc + (b.volumes || []).filter(v => v.owned).length, 0);
+            countEl.innerText = `${filtered.length} series · ${totalOwnedVols} vols`;
           }
-        });
-        if (allVolsFinished && b.volumes.length > 0) completedSeriesCount += 1;
-      });
+        }
 
-      const analyticsSelect = document.getElementById('analyticsScopeSelect');
-      const sortedYears = Array.from(allYearsSet).sort((a, b) => b.localeCompare(a));
-      if (analyticsSelect) {
-        analyticsSelect.innerHTML = `
-          <option value="all" ${selectedAnalyticsScope === 'all' ? 'selected' : ''}>Overall (All Time)</option>
-          ${sortedYears.map(yr => `<option value="${yr}" ${selectedAnalyticsScope === yr ? 'selected' : ''}>Year ${yr}</option>`).join('')}
-        `;
+        if (searchQ) {
+          filtered = filtered.filter(b =>
+            (b.title || '').toLowerCase().includes(searchQ) ||
+            (b.author || '').toLowerCase().includes(searchQ) ||
+            (b.platform || '').toLowerCase().includes(searchQ) ||
+            (b.notes || '').toLowerCase().includes(searchQ)
+          );
+        }
+
+        if (filtered.length === 0) {
+          listContainer.innerHTML = `<div class="empty-state">No series found in ${currentBookSubTab === 'buy' ? 'Wishlist' : 'Owned Shelf'}.</div>`;
+        } else if (currentBookSubTab === 'buy') {
+          listContainer.innerHTML = `
+            <div class="notes-checklist-card">
+              ${filtered.map(b => {
+                const isChecking = checkingOffIds.has(b.id);
+                const totalVols = (b.volumes || []).length;
+                const vSum = (b.volumes || []).filter(v => v.price).reduce((a, v) => a + (parseFloat(v.price) || 0), 0);
+                const displayPrice = vSum > 0 ? vSum : (parseFloat(b.price) || 0);
+                const priceTag = displayPrice > 0 ? ` · ฿${displayPrice.toLocaleString()}` : '';
+                const stateTag = b.releaseState === 'TBA' ? ' · ⏳ TBA' : (b.releaseState === 'Confirmed Date' && b.targetReleaseDate ? ` · 📅 ${b.targetReleaseDate}` : '');
+                return `
+                  <div class="notes-checklist-row ${isChecking ? 'checking-off' : ''}">
+                    <button type="button" class="notes-bullet-btn ${isChecking ? 'checked' : ''}" title="Mark as Owned" onclick="toggleWishlistBullet(event, '${b.id}')">
+                      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <div class="notes-row-main" onclick="openWishlistDetailModal('${b.id}')">
+                      <div class="notes-row-text">
+                        <div class="notes-row-title">${b.title}</div>
+                        <div class="notes-row-meta">${b.originGenre || 'Other'} · ${totalVols} vol${totalVols > 1 ? 's' : ''}${priceTag} · ${b.buyStatus || 'Decided to Buy'}${stateTag}</div>
+                      </div>
+                      <span class="notes-row-chevron">›</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          listContainer.innerHTML = filtered.map(b => {
+            const vols = b.volumes || [];
+            const ownedCount = vols.filter(v => v.owned).length;
+            const finCount = vols.filter(v => v.owned && v.status === 'Finished').length;
+            const vSum = vols.filter(v => v.owned && v.price).reduce((a, v) => a + (parseFloat(v.price) || 0), 0);
+            const displayPrice = vSum > 0 ? vSum : (parseFloat(b.price) || 0);
+
+            return `
+              <div class="item-card">
+                <div class="item-header">
+                  <div>
+                    <div class="item-title">${b.title}</div>
+                    ${b.author ? `<div class="item-author">by ${b.author}</div>` : ''}
+                  </div>
+                  <span class="badge badge-lavender">${b.originGenre || 'Other'}</span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin:6px 0;">
+                  <span class="badge badge-sage">${finCount}/${ownedCount} Read</span>
+                  <span class="badge badge-gray">${b.platform || 'Ebook'}</span>
+                  ${displayPrice > 0 ? `<span class="badge badge-blue">฿${displayPrice.toLocaleString()}</span>` : ''}
+                </div>
+                <div class="volumes-container">
+                  <div class="volumes-header">
+                    <span>VOLUMES (${ownedCount}/${vols.length} owned — tap chip to cycle)</span>
+                  </div>
+                  <div class="volume-chips-row">
+                    ${vols.map(v => {
+                      let chipClass = 'vol-unread';
+                      let icon = '⏳';
+                      if (!v.owned) { chipClass = 'vol-notowned'; icon = '+'; }
+                      else if (v.status === 'Reading') { chipClass = 'vol-reading'; icon = '📖'; }
+                      else if (v.status === 'Finished') { chipClass = 'vol-finished'; icon = '✓'; }
+                      return `<div class="vol-chip ${chipClass}" onclick="toggleVolStatus('${b.id}', ${v.volNum})"><span>${icon} V${v.volNum}</span></div>`;
+                    }).join('')}
+                  </div>
+                </div>
+                ${b.notes ? `<div class="item-notes">${b.notes}</div>` : ''}
+                <div class="card-actions">
+                  <button class="btn-action btn-edit" onclick="openEditModal('book', '${b.id}')">✏️ Edit</button>
+                  <button class="btn-action btn-delete" onclick="deleteBook('${b.id}')">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
       }
 
-      let scopeRead = 0;
-      let scopeSpend = 0;
-
-      if (selectedAnalyticsScope === 'all') {
-        scopeRead = totalVolsReadCount;
-        scopeSpend = totalSpendAmount;
-        document.getElementById('scopeReadLabel').innerText = 'All-Time Read';
-        document.getElementById('scopeSpendLabel').innerText = 'All-Time Spend';
-      } else {
-        const curYearData = yearlyStats[selectedAnalyticsScope] || {};
-        Object.values(curYearData).forEach(m => {
-          scopeRead += (m.read || 0);
-          scopeSpend += (m.spend || 0);
+      // 2. STATS SECTION
+      if (currentMainTab === 'stats') {
+        const yearsSet = new Set([currentCalendarYear]);
+        books.forEach(b => {
+          (b.volumes || []).forEach(v => {
+            if (v.buyDate && v.buyDate.length >= 4) yearsSet.add(v.buyDate.slice(0, 4));
+            (v.readHistory || []).forEach(d => { if (d && d.length >= 4) yearsSet.add(d.slice(0, 4)); });
+          });
         });
-        document.getElementById('scopeReadLabel').innerText = `In ${selectedAnalyticsScope} (Read)`;
-        document.getElementById('scopeSpendLabel').innerText = `In ${selectedAnalyticsScope} (Spend)`;
-      }
+        const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+        const scopeSel = document.getElementById('analyticsScopeSelect');
+        if (scopeSel) {
+          scopeSel.innerHTML = sortedYears.map(yr => `<option value="${yr}" ${selectedAnalyticsScope === yr ? 'selected' : ''}>Year ${yr}</option>`).join('') +
+            `<option value="all" ${selectedAnalyticsScope === 'all' ? 'selected' : ''}>All-Time Total</option>`;
+        }
 
-      document.getElementById('statScopeVols').innerText = `${scopeRead} vols`;
-      document.getElementById('statScopeSpend').innerText = `฿${scopeSpend.toLocaleString()}`;
-      document.getElementById('statCompleteSeries').innerText = `${completedSeriesCount} series`;
-      document.getElementById('statAvgPrice').innerText = `฿${totalPurchasedVolsCount > 0 ? (totalSpendAmount / totalPurchasedVolsCount).toFixed(0) : '0'}`;
+        const isAllTime = selectedAnalyticsScope === 'all';
+        document.getElementById('displayYearText').innerText = isAllTime ? 'All-Time' : selectedAnalyticsScope;
 
-      const activeChartYear = (selectedAnalyticsScope === 'all') ? currentCalendarYear : selectedAnalyticsScope;
-      document.getElementById('displayYearText').innerText = activeChartYear;
+        let scopeReadCount = 0;
+        let scopeSpend = 0;
+        let completedSeries = 0;
+        let pricedVolCount = 0;
+        const monthlyReads = new Array(12).fill(0);
+        const monthlySpend = new Array(12).fill(0);
+        const originTotals = {};
 
-      const barChartBox = document.getElementById('barChartBox');
-      if (barChartBox) {
-        const yearMonths = yearlyStats[activeChartYear] || {};
-        const monthCounts = monthShorts.map((_, i) => (yearMonths[i] ? yearMonths[i].read : 0));
-        const maxVal = Math.max(...monthCounts, 1);
+        books.forEach(b => {
+          const origin = b.originGenre || 'Other';
+          const vols = b.volumes || [];
+          const ownedVols = vols.filter(v => v.owned);
+          if (ownedVols.length > 0 && ownedVols.every(v => v.status === 'Finished')) completedSeries++;
 
-        barChartBox.innerHTML = monthShorts.map((mName, i) => {
-          const count = monthCounts[i];
-          const heightPercent = count > 0 ? Math.max(10, (count / maxVal) * 100) : 0;
-          const barStyle = milkyPastelBars[i % milkyPastelBars.length];
+          vols.forEach(v => {
+            const hist = Array.isArray(v.readHistory) ? v.readHistory : (v.finishedDate ? [v.finishedDate] : []);
+            hist.forEach(d => {
+              if (!d) return;
+              if (isAllTime || d.startsWith(selectedAnalyticsScope)) {
+                scopeReadCount++;
+                originTotals[origin] = (originTotals[origin] || 0) + 1;
+                const mIdx = parseInt(d.split('-')[1], 10) - 1;
+                if (mIdx >= 0 && mIdx < 12) monthlyReads[mIdx]++;
+              }
+            });
+
+            if (v.owned && v.price) {
+              const p = parseFloat(v.price) || 0;
+              const bDate = v.buyDate || '';
+              if (p > 0 && (isAllTime || !bDate || bDate.startsWith(selectedAnalyticsScope))) {
+                scopeSpend += p;
+                pricedVolCount++;
+                if (bDate && bDate.length >= 7) {
+                  const mIdx = parseInt(bDate.split('-')[1], 10) - 1;
+                  if (mIdx >= 0 && mIdx < 12) monthlySpend[mIdx] += p;
+                }
+              }
+            }
+          });
+        });
+
+        document.getElementById('statScopeVols').innerText = `${scopeReadCount} vols`;
+        document.getElementById('statScopeSpend').innerText = `฿${Math.round(scopeSpend).toLocaleString()}`;
+        document.getElementById('statCompleteSeries').innerText = String(completedSeries);
+        document.getElementById('statAvgPrice').innerText = pricedVolCount > 0 ? `฿${Math.round(scopeSpend / pricedVolCount).toLocaleString()}` : '฿0';
+
+        const maxVal = Math.max(...monthlyReads, 1);
+        document.getElementById('barChartBox').innerHTML = monthShorts.map((m, idx) => {
+          const val = monthlyReads[idx];
+          const pct = Math.round((val / maxVal) * 100);
+          const color = milkyPastelBars[idx % milkyPastelBars.length];
           return `
             <div class="chart-column">
-              <div class="chart-bar" style="height: ${heightPercent}%; background: ${barStyle.fill}; border: 1.5px solid ${barStyle.border}; border-bottom: none;">
-                ${count > 0 ? `<span class="chart-bar-label">${count}</span>` : ''}
+              <div class="chart-bar" style="height:${pct}%; background:${color.fill}; border:1px solid ${color.border};">
+                ${val > 0 ? `<span class="chart-bar-label">${val}</span>` : ''}
               </div>
-              <div class="chart-x-axis">${mName}</div>
+              <div class="chart-x-axis">${m}</div>
             </div>
           `;
         }).join('');
-      }
 
-      const detailedGrid = document.getElementById('detailedMonthlyGrid');
-      const originBox = document.getElementById('originBreakdownBox');
-      if (originBox) {
-        const totalOriginSeries = Object.values(originStats).reduce((a, c) => a + c.count, 0) || 1;
-        originBox.innerHTML = Object.entries(originStats).map(([name, info]) => {
-          const pct = Math.round((info.count / totalOriginSeries) * 100);
-          return `
-            <div class="origin-stat-row">
-              <div class="origin-stat-top">
-                <span>${name} (${info.count} series)</span>
-                <span>฿${info.spend.toLocaleString()} · ${pct}%</span>
-              </div>
-              <div class="origin-stat-track">
-                <div class="origin-stat-fill" style="width: ${pct}%; background: ${info.color};"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-      if (detailedGrid) {
-        detailedGrid.innerHTML = sortedYears.map(yr => {
-          const months = yearlyStats[yr] || {};
-          let yrRead = 0;
-          let yrSpend = 0;
-          const rowsHtml = [];
-
-          for (let mIdx = 11; mIdx >= 0; mIdx--) {
-            if (months[mIdx]) {
-              const data = months[mIdx];
-              yrRead += data.read;
-              yrSpend += data.spend;
-              rowsHtml.push(`
-                <div class="month-row">
-                  <span style="font-weight:700; color:var(--text-main);">${monthShorts[mIdx]} ${yr}</span>
-                  <div style="display:flex; gap:6px; align-items:center;">
-                    ${data.read > 0 ? `<span class="badge badge-sage">✓ ${data.read} read</span>` : ''}
-                    ${data.spend > 0 ? `<span class="badge badge-rose">฿${data.spend.toLocaleString()}</span>` : ''}
-                  </div>
-                </div>
-              `);
-            }
-          }
-
-          return `
-            <div class="year-group-box">
-              <div class="year-group-header">
-                <span>📅 Year ${yr} Total</span>
-                <div style="display:flex; gap:6px;">
-                  <span class="badge badge-blue">${yrRead} vols</span>
-                  <span class="badge badge-butter">฿${yrSpend.toLocaleString()}</span>
-                </div>
-              </div>
-              <div>${rowsHtml.length > 0 ? rowsHtml.join('') : '<div style="padding:8px 12px; font-size:0.72rem; color:var(--text-muted);">No monthly logs recorded</div>'}</div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // Wishlist Budget Summary Calculation
-      const allWishlistBooks = books.filter(b => b.type === 'buy');
-      const totalWishCost = allWishlistBooks.reduce((sum, b) => {
-        const volSum = (b.volumes || []).filter(v => v.price).reduce((a, c) => a + (parseFloat(c.price) || 0), 0);
-        return sum + (volSum > 0 ? volSum : (parseFloat(b.price) || 0));
-      }, 0);
-      const festWishCost = allWishlistBooks
-        .filter(b => b.buyStatus === 'Wait for Fest')
-        .reduce((sum, b) => {
-          const volSum = (b.volumes || []).filter(v => v.price).reduce((a, c) => a + (parseFloat(c.price) || 0), 0);
-          return sum + (volSum > 0 ? volSum : (parseFloat(b.price) || 0));
-        }, 0);
-
-      const budgetSummaryEl = document.getElementById('wishlistBudgetSummary');
-      if (budgetSummaryEl) {
-        budgetSummaryEl.innerHTML = `
-          <div class="budget-pill-box">
-            <span class="budget-pill-label">Total Wishlist (${allWishlistBooks.length})</span>
-            <span class="budget-pill-val">฿${totalWishCost.toLocaleString()}</span>
-          </div>
-          <div class="budget-pill-box fest-budget">
-            <span class="budget-pill-label">Wait for Fest Budget</span>
-            <span class="budget-pill-val">฿${festWishCost.toLocaleString()}</span>
-          </div>
-        `;
-      }
-
-      // Ebooks Render
-      const bookContainer = document.getElementById('bookListContainer');
-      const filteredBooks = books.filter(b => {
-        const matchesTab = b.type === currentBookSubTab;
-        const matchesSearch = !search || b.title.toLowerCase().includes(search) || (b.author && b.author.toLowerCase().includes(search));
-        const matchesOrigin = currentOriginFilter === 'All' || (b.originGenre || 'Other') === currentOriginFilter;
-
-        let matchesWishlistFilter = true;
-        if (currentBookSubTab === 'buy' && currentWishlistFilter !== 'All') {
-          if (currentWishlistFilter === 'Decided to Buy' || currentWishlistFilter === 'Wait for Fest') {
-            matchesWishlistFilter = b.buyStatus === currentWishlistFilter;
-          } else if (currentWishlistFilter === 'Available') {
-            matchesWishlistFilter = (b.releaseState || 'Available') === 'Available';
-          } else if (currentWishlistFilter === 'TBA') {
-            matchesWishlistFilter = b.releaseState === 'TBA' || b.releaseState === 'Confirmed Date';
-          }
-        }
-
-        let matchesOwnedFilter = true;
-        if (currentBookSubTab === 'read' && currentOwnedFilter !== 'All') {
-          const hasReading = (b.volumes || []).some(v => v.status === 'Reading');
-          const hasUnread = (b.volumes || []).some(v => v.status === 'Unread');
-          const allFinished = (b.volumes || []).length > 0 && (b.volumes || []).every(v => v.status === 'Finished');
-          if (currentOwnedFilter === 'Reading') matchesOwnedFilter = hasReading;
-          else if (currentOwnedFilter === 'Unread') matchesOwnedFilter = hasUnread && !hasReading;
-          else if (currentOwnedFilter === 'Finished') matchesOwnedFilter = allFinished;
-        }
-        return matchesTab && matchesSearch && matchesOrigin && matchesWishlistFilter && matchesOwnedFilter;
-      });
-
-      const ownedCountSummaryEl = document.getElementById('ownedCountSummary');
-      if (ownedCountSummaryEl) {
-        ownedCountSummaryEl.innerText = `${filteredBooks.length} series shown`;
-      }
-
-      if (filteredBooks.length === 0) {
-        bookContainer.innerHTML = `<div class="empty-state">No series found matching these filters.</div>`;
-      } else if (currentBookSubTab === 'buy') {
-        bookContainer.innerHTML = `
-          <div class="notes-checklist-card">
-            ${filteredBooks.map(b => {
-              const isChecking = checkingOffIds.has(b.id);
-              const totalVols = (b.volumes || []).length;
-              const volSum = (b.volumes || []).filter(v => v.price).reduce((a, c) => a + (parseFloat(c.price) || 0), 0);
-              const wishPrice = volSum > 0 ? volSum : (parseFloat(b.price) || 0);
-              const subParts = [];
-              if (b.author) subParts.push(b.author);
-              subParts.push(`${totalVols} vol${totalVols > 1 ? 's' : ''}`);
-              if (wishPrice > 0) subParts.push(`฿${wishPrice.toLocaleString()}`);
-              if (b.platform) subParts.push(b.platform);
-              if (b.buyStatus) subParts.push(b.buyStatus);
-
+        const originBox = document.getElementById('originBreakdownBox');
+        const originEntries = Object.entries(originTotals).sort((a, b) => b[1] - a[1]);
+        const maxOrigin = originEntries.length > 0 ? originEntries[0][1] : 1;
+        originBox.innerHTML = originEntries.length === 0
+          ? `<div style="font-size:0.8rem; color:var(--text-muted);">No finished volumes logged for this scope yet.</div>`
+          : originEntries.map(([name, cnt], idx) => {
+              const color = milkyPastelBars[idx % milkyPastelBars.length].fill;
               return `
-                <div class="notes-checklist-row ${isChecking ? 'checking-off' : ''}">
-                  <button type="button" class="notes-bullet-btn ${isChecking ? 'checked' : ''}" onclick="toggleWishlistBullet(event, '${b.id}')" title="Mark as Owned">
-                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </button>
-                  <div class="notes-row-main" onclick="openWishlistDetailModal('${b.id}')">
-                    <div class="notes-row-text">
-                      <div class="notes-row-title">${b.title}</div>
-                      <div class="notes-row-meta">${subParts.join(' · ')}</div>
-                    </div>
-                    <span class="notes-row-chevron">›</span>
-                  </div>
+                <div class="origin-stat-row">
+                  <div class="origin-stat-top"><span>${name}</span><span>${cnt} vols</span></div>
+                  <div class="origin-stat-track"><div class="origin-stat-fill" style="width:${Math.round((cnt / maxOrigin) * 100)}%; background:${color};"></div></div>
                 </div>
               `;
-            }).join('')}
+            }).join('');
+
+        document.getElementById('detailedMonthlyGrid').innerHTML = `
+          <div class="year-group-box">
+            <div class="year-group-header"><span>${isAllTime ? 'All-Time' : selectedAnalyticsScope} Summary</span><span>${scopeReadCount} vols · ฿${Math.round(scopeSpend).toLocaleString()}</span></div>
+            ${monthNames.map((mName, idx) => {
+              if (monthlyReads[idx] === 0 && monthlySpend[idx] === 0) return '';
+              return `<div class="month-row"><strong>${mName}</strong><span>${monthlyReads[idx]} vols · ฿${Math.round(monthlySpend[idx]).toLocaleString()}</span></div>`;
+            }).join('') || '<div class="month-row" style="color:var(--text-muted);">No monthly activity recorded</div>'}
           </div>
         `;
-      } else {
-        bookContainer.innerHTML = filteredBooks.map(b => {
-          const ownedCount = (b.volumes || []).filter(v => v.owned).length;
-          const finishedCount = (b.volumes || []).filter(v => v.status === 'Finished').length;
-          
-          const calculatedSpend = (b.volumes || []).filter(v => v.owned && v.price).reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
-          const displayTotalSpend = calculatedSpend > 0 ? calculatedSpend : (parseFloat(b.price) || 0);
-
-          return `
-            <div class="item-card">
-              <div class="item-header">
-                <div>
-                  <div class="item-title">${b.title}</div>
-                  ${b.author ? `<div class="item-author">${b.author}</div>` : ''}
-                  <div style="margin-top: 4px; display:flex; gap: 4px; flex-wrap: wrap;">
-                    <span class="badge badge-lavender">${b.originGenre || 'Other'}</span>
-                    <span class="badge badge-gray">${b.platform}</span>
-                    ${b.seriesStatus === 'Completed Series' ? '<span class="badge badge-sage">Series Finished</span>' : ''}
-                  </div>
-                </div>
-                <span class="badge badge-blue">
-                  📚 ${ownedCount}/${(b.volumes || []).length} Owned
-                </span>
-              </div>
-
-              <div class="volumes-container">
-                <div class="volumes-header">
-                  <span>VOLUMES (${finishedCount}/${(b.volumes || []).length} read)</span>
-                  <span>${displayTotalSpend > 0 ? `Total: ฿${displayTotalSpend.toLocaleString()}` : ''}</span>
-                </div>
-                <div class="volume-chips-row">
-                  ${(b.volumes || []).map(v => {
-                    let chipClass = 'vol-unread';
-                    let icon = '⏳';
-                    const rCount = v.readCount || (v.readHistory ? v.readHistory.length : 0);
-                    const countTag = rCount > 1 ? ` (${rCount}x)` : '';
-
-                    if (!v.owned) {
-                      chipClass = 'vol-notowned';
-                      icon = '+';
-                    } else if (v.status === 'Reading') {
-                      if (rCount > 0) {
-                        chipClass = 'vol-rereading';
-                        icon = '🔁';
-                      } else {
-                        chipClass = 'vol-reading';
-                        icon = '📖';
-                      }
-                    } else if (v.status === 'Finished') {
-                      chipClass = 'vol-finished';
-                      icon = '✓';
-                    }
-
-                    return `
-                      <div class="vol-chip ${chipClass}" onclick="toggleVolStatus('${b.id}', ${v.volNum})" title="Click to toggle status">
-                        <span>${icon} V${v.volNum}${countTag}</span>
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-
-              ${b.notes ? `<div class="item-notes">${b.notes}</div>` : ''}
-
-              <div class="card-actions">
-                <button class="btn-action btn-edit" onclick="openEditModal('book', '${b.id}')">✏️ Edit</button>
-                <button class="btn-action btn-delete" onclick="deleteBook('${b.id}')">Delete</button>
-              </div>
-            </div>
-          `;
-        }).join('');
       }
 
-      // Serials Render
-      const serialContainer = document.getElementById('serialListContainer');
-      const filteredSerials = serials.filter(s => {
-        const matchesType = currentSerialFilter === 'All' || s.format === currentSerialFilter;
-        const matchesSearch = !search || s.title.toLowerCase().includes(search) || (s.author && s.author.toLowerCase().includes(search));
-        return matchesType && matchesSearch;
-      });
-      if (filteredSerials.length === 0) {
-        serialContainer.innerHTML = `<div class="empty-state">No serials found.</div>`;
-      } else {
-        serialContainer.innerHTML = filteredSerials.map(s => {
-          let progressTag = `📍 Ep. ${s.chapter || '1'}`;
-          if (s.status === 'Finished' && s.totalChapters) {
-            progressTag = `📍 Ep. ${s.chapter || s.totalChapters} / ${s.totalChapters} (End)`;
-          }
-
-          let statusBadgeClass = 'badge-peach';
-          if (s.status === 'Finished') statusBadgeClass = 'badge-sage';
-          if (s.status === 'Season Break') statusBadgeClass = 'badge-butter';
-
-          return `
+      // 3. SERIALS SECTION
+      if (currentMainTab === 'serials') {
+        const serialContainer = document.getElementById('serialListContainer');
+        let filteredSerials = serials;
+        if (currentSerialFilter !== 'All') {
+          filteredSerials = filteredSerials.filter(s => s.format === currentSerialFilter);
+        }
+        if (searchQ) {
+          filteredSerials = filteredSerials.filter(s =>
+            (s.title || '').toLowerCase().includes(searchQ) ||
+            (s.author || '').toLowerCase().includes(searchQ) ||
+            (s.platform || '').toLowerCase().includes(searchQ) ||
+            (s.notes || '').toLowerCase().includes(searchQ)
+          );
+        }
+        serialContainer.innerHTML = filteredSerials.length === 0
+          ? `<div class="empty-state">No serials tracked yet.</div>`
+          : filteredSerials.map(s => `
             <div class="item-card">
               <div class="item-header">
                 <div>
                   <div class="item-title">${s.title}</div>
-                  ${s.author ? `<div class="item-author">${s.author}</div>` : ''}
-                  <div style="margin-top: 4px; display:flex; gap: 4px; flex-wrap: wrap;">
-                    <span class="badge badge-lavender">${s.format}</span>
-                    <span class="badge badge-gray">${s.platform || 'Web'}</span>
-                    <span class="badge badge-blue">${progressTag}</span>
-                  </div>
+                  ${s.author ? `<div class="item-author">by ${s.author}</div>` : ''}
                 </div>
-                <span class="badge ${statusBadgeClass}">${s.status}</span>
+                <span class="badge badge-lavender">${s.format || 'Serial'}</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin:6px 0;">
+                <span class="badge badge-sage">Ep. ${s.chapter || '0'}${s.totalChapters ? ` / ${s.totalChapters}` : ''}</span>
+                <span class="badge badge-peach">${s.status || 'Stacking Chapters'}</span>
+                ${s.platform ? `<span class="badge badge-gray">${s.platform}</span>` : ''}
               </div>
               ${s.notes ? `<div class="item-notes">${s.notes}</div>` : ''}
               <div class="card-actions">
@@ -2591,90 +2493,56 @@
                 <button class="btn-action btn-delete" onclick="deleteSerial('${s.id}')">Delete</button>
               </div>
             </div>
-          `;
-        }).join('');
+          `).join('');
       }
 
-      // Sales Fests Render
-      const salesContainer = document.getElementById('salesListContainer');
-      const matrixBox = document.getElementById('salesCalendarMatrix');
-      const salesYearSelect = document.getElementById('salesYearScopeSelect');
-      const nextYr = String(parseInt(currentCalendarYear, 10) + 1);
-      const nextYr2 = String(parseInt(currentCalendarYear, 10) + 2);
-      const salesYearsSet = new Set([currentCalendarYear, nextYr, nextYr2]);
-      sales.forEach(s => {
-        const effYr = getSaleEffectiveYear(s);
-        if (effYr && effYr !== 'Recurring') salesYearsSet.add(effYr);
-      });
-      const sortedSalesYears = Array.from(salesYearsSet).sort((a, b) => a.localeCompare(b));
+      // 4. SALES FESTIVALS SECTION
+      if (currentMainTab === 'sales') {
+        const saleYears = new Set([currentCalendarYear, '2026', '2027']);
+        sales.forEach(s => { const y = getSaleEffectiveYear(s); if (y !== 'Recurring') saleYears.add(y); });
+        const sortedSaleYears = Array.from(saleYears).sort();
+        const salesYearSel = document.getElementById('salesYearScopeSelect');
+        if (salesYearSel) {
+          salesYearSel.innerHTML = sortedSaleYears.map(yr => `<option value="${yr}" ${selectedSalesYear === yr ? 'selected' : ''}>${yr}</option>`).join('') +
+            `<option value="all" ${selectedSalesYear === 'all' ? 'selected' : ''}>All Years</option>`;
+        }
+        document.getElementById('displaySalesYearText').innerText = selectedSalesYear === 'all' ? 'All Years' : selectedSalesYear;
 
-      if (salesYearSelect) {
-        salesYearSelect.innerHTML = `
-          ${sortedSalesYears.map(yr => `<option value="${yr}" ${selectedSalesYear === yr ? 'selected' : ''}>Year ${yr}</option>`).join('')}
-          <option value="all" ${selectedSalesYear === 'all' ? 'selected' : ''}>All Years</option>
-        `;
-      }
+        const matchingSales = sales.filter(s => {
+          const y = getSaleEffectiveYear(s);
+          const yearOk = selectedSalesYear === 'all' || y === selectedSalesYear || y === 'Recurring';
+          const searchOk = !searchQ || (s.name || '').toLowerCase().includes(searchQ) || (s.platform || '').toLowerCase().includes(searchQ) || (s.month || '').toLowerCase().includes(searchQ);
+          return yearOk && searchOk;
+        });
 
-      const displaySalesYearEl = document.getElementById('displaySalesYearText');
-      if (displaySalesYearEl) {
-        displaySalesYearEl.innerText = selectedSalesYear === 'all' ? 'All Years' : selectedSalesYear;
-      }
-
-      const yearMatchedSales = sales.filter(s => {
-        if (selectedSalesYear === 'all') return true;
-        const effYr = getSaleEffectiveYear(s);
-        return effYr === selectedSalesYear || effYr === 'Recurring';
-      });
-
-      if (matrixBox) {
-        matrixBox.innerHTML = monthNames.map((mName, idx) => {
-          const matchingSales = yearMatchedSales.filter(s => s.month === mName);
-          const hasEvents = matchingSales.length > 0;
+        document.getElementById('salesCalendarMatrix').innerHTML = monthNames.map(m => {
+          const monthFests = matchingSales.filter(s => s.month === m);
           return `
-            <div class="sales-month-cell ${hasEvents ? 'has-fest' : ''}">
-              <div class="sales-month-name">${monthShorts[idx]}</div>
-              <div style="font-size: 0.68rem; color: ${hasEvents ? '#1b2259' : 'var(--text-muted)'}; line-height: 1.3;">
-                ${hasEvents ? matchingSales.map(s => {
-                  const effYr = getSaleEffectiveYear(s);
-                  const yrTag = (selectedSalesYear === 'all' && effYr !== 'Recurring') ? ` [${effYr}]` : (effYr === 'Recurring' ? ' ↻' : '');
-                  const dateStr = s.startDate ? `<br><span style="font-size: 0.62rem; opacity: 0.85;">(${s.startDate})</span>` : '';
-                  return `<b>${s.name}${yrTag}</b>${dateStr}`;
-                }).join('<br>') : 'No Events'}
-              </div>
+            <div class="sales-month-cell ${monthFests.length > 0 ? 'has-fest' : ''}">
+              <div class="sales-month-name">${m}</div>
+              <div>${monthFests.length > 0 ? monthFests.map(f => f.name).join(', ') : '<span style="color:var(--text-muted);">—</span>'}</div>
             </div>
           `;
         }).join('');
-      }
 
-      const filteredSales = yearMatchedSales.filter(s => !search || s.name.toLowerCase().includes(search) || (s.platform && s.platform.toLowerCase().includes(search)));
-      if (filteredSales.length === 0) {
-        salesContainer.innerHTML = `<div class="empty-state">No sale campaigns logged for ${selectedSalesYear === 'all' ? 'any year' : selectedSalesYear}.</div>`;
-      } else {
-        salesContainer.innerHTML = filteredSales.map(s => {
-          const formattedDateRange = formatSaleDates(s.startDate, s.endDate);
-          const effYr = getSaleEffectiveYear(s);
-          const yearBadge = effYr === 'Recurring'
-            ? `<span class="badge badge-lavender">↻ Every Year</span>`
-            : `<span class="badge badge-lavender">📆 ${effYr}</span>`;
-
-          return `
-            <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div class="item-title">${s.name}</div>
-                <div style="margin-top:3px; display:flex; gap:4px; flex-wrap:wrap;">
-                  ${yearBadge}
-                  <span class="badge badge-butter">🗓️ ${s.month}</span>
-                  ${formattedDateRange ? `<span class="badge badge-sage">📅 ${formattedDateRange}</span>` : ''}
-                  ${s.platform ? `<span class="badge badge-gray">${s.platform}</span>` : ''}
+        const salesListEl = document.getElementById('salesListContainer');
+        salesListEl.innerHTML = matchingSales.length === 0
+          ? `<div class="empty-state">No sale events logged for this year.</div>`
+          : matchingSales.map(s => `
+            <div class="item-card">
+              <div class="item-header">
+                <div>
+                  <div class="item-title">${s.name}</div>
+                  <div class="item-author">${s.month} · ${getSaleEffectiveYear(s)} ${s.platform ? `· ${s.platform}` : ''}</div>
                 </div>
+                ${formatSaleDates(s.startDate, s.endDate) ? `<span class="badge badge-sage">${formatSaleDates(s.startDate, s.endDate)}</span>` : ''}
               </div>
-              <div class="card-actions" style="margin-top:0;">
-                <button class="btn-action btn-edit" onclick="openEditModal('sale', '${s.id}')">✏️</button>
-                <button class="btn-action btn-delete" onclick="deleteSale('${s.id}')">✕</button>
+              <div class="card-actions">
+                <button class="btn-action btn-edit" onclick="openEditModal('sale', '${s.id}')">✏️ Edit</button>
+                <button class="btn-action btn-delete" onclick="deleteSale('${s.id}')">Delete</button>
               </div>
             </div>
-          `;
-        }).join('');
+          `).join('');
       }
     }
 
