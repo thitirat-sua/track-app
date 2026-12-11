@@ -1420,7 +1420,7 @@
 
     function undoLastMoveToOwned() {
       if (!lastUndoSnapshot) return;
-      books = books.map(b => (b.id === lastUndoSnapshot.id ? lastUndoSnapshot : b));
+      books = books.map(b => (String(b.id) === String(lastUndoSnapshot.id) ? lastUndoSnapshot : b));
       persistAllLocalData();
       lastUndoSnapshot = null;
       const toast = document.getElementById('undoToast');
@@ -1430,13 +1430,13 @@
     }
 
     function markBookAsOwned(bookId) {
-      const targetBook = books.find(b => b.id === bookId);
+      const targetBook = books.find(b => String(b.id) === String(bookId));
       if (targetBook) {
         lastUndoSnapshot = JSON.parse(JSON.stringify(targetBook));
       }
       const today = new Date().toISOString().split('T')[0];
       books = books.map(b => {
-        if (b.id === bookId) {
+        if (String(b.id) === String(bookId)) {
           const updatedVols = (b.volumes || []).map(v => ({
             ...v,
             owned: true,
@@ -1499,7 +1499,7 @@
 
     function openWishlistDetailModal(bookId, customHeading) {
       currentDetailBookId = bookId;
-      const b = books.find(x => x.id === bookId);
+      const b = books.find(x => String(x.id) === String(bookId));
       if (!b) return;
       const overlay = document.getElementById('wishlistDetailOverlay');
       const titleEl = document.getElementById('wishlistDetailModalTitle');
@@ -1508,9 +1508,11 @@
       titleEl.innerText = customHeading || b.title;
       const totalVols = (b.volumes || []).length;
       const ownedCount = (b.volumes || []).filter(v => v.owned).length;
-      const calculatedSpend = (b.volumes || []).filter(v => v.owned && v.price).reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
-      const displayTotalSpend = calculatedSpend > 0 ? calculatedSpend : (parseFloat(b.price) || 0);
       const isWishlistItem = b.type === 'buy';
+      const calculatedSpend = (b.volumes || [])
+        .filter(v => (isWishlistItem || v.owned) && v.price)
+        .reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
+      const displayTotalSpend = calculatedSpend > 0 ? calculatedSpend : (parseFloat(b.price) || 0);
 
       let releaseBadge = '';
       if (isWishlistItem) {
@@ -1619,11 +1621,12 @@
       for (let i = 1; i <= volTotal; i++) {
         const owned = i <= volOwned;
         const isFin = owned && isOwnedTab;
+        const volPrice = owned ? perVolPrice : (!isOwnedTab && priceType === 'total' && rawPrice > 0 ? (rawPrice / volTotal).toFixed(0) : (!isOwnedTab && priceType === 'perVol' ? perVolPrice : ''));
         volumes.push({
           volNum: i,
           owned: owned,
           status: owned ? (isOwnedTab ? 'Finished' : 'Unread') : 'Unread',
-          price: owned ? perVolPrice : '',
+          price: volPrice,
           buyDate: owned ? today : null,
           finishedDate: isFin ? today : null,
           readCount: isFin ? 1 : 0,
@@ -1661,7 +1664,7 @@
     function toggleVolStatus(bookId, volNum) {
       const today = new Date().toISOString().split('T')[0];
       books = books.map(b => {
-        if (b.id === bookId) {
+        if (String(b.id) === String(bookId)) {
           const updatedVols = (b.volumes || []).map(v => {
             if (v.volNum === volNum) {
               let hist = Array.isArray(v.readHistory) ? [...v.readHistory] : [];
@@ -1711,7 +1714,7 @@
 
     function deleteBook(id) {
       if (!confirm('Delete this series?')) return;
-      books = books.filter(b => b.id !== id);
+      books = books.filter(b => String(b.id) !== String(id));
       persistAllLocalData();
       render();
     }
@@ -1808,11 +1811,12 @@
       const title = document.getElementById('editModalTitle');
 
       if (category === 'book') {
-        const b = books.find(x => x.id === id);
+        const b = books.find(x => String(x.id) === String(id));
         if (!b) return;
         title.innerText = 'Edit Series & Volumes';
 
-        const seriesSpend = (b.volumes || []).filter(v => v.owned && v.price).reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
+        const volSum = (b.volumes || []).filter(v => (b.type === 'buy' || v.owned) && v.price).reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
+        const seriesSpend = volSum > 0 ? volSum : (parseFloat(b.price) || 0);
 
         content.innerHTML = `
           <div class="input-group">
@@ -1931,7 +1935,7 @@
           </div>
         `;
       } else if (category === 'serial') {
-        const s = serials.find(x => x.id === id);
+        const s = serials.find(x => String(x.id) === String(id));
         if (!s) return;
         title.innerText = 'Edit Serial / Manhwa';
         content.innerHTML = `
@@ -1974,7 +1978,7 @@
           </div>
         `;
       } else if (category === 'sale') {
-        const s = sales.find(x => x.id === id);
+        const s = sales.find(x => String(x.id) === String(id));
         if (!s) return;
         const curSaleYear = getSaleEffectiveYear(s);
         const yearChoices = Array.from(new Set(['2026', '2027', '2028', '2029', curSaleYear])).filter(y => y !== 'Recurring').sort();
@@ -2051,7 +2055,7 @@
     function applyTotalSeriesPrice() {
       const val = parseFloat(document.getElementById('edit_bTotalDistribute').value);
       if (isNaN(val) || val <= 0) return alert('Please enter a valid total amount.');
-      const b = books.find(x => x.id === currentEditingId);
+      const b = books.find(x => String(x.id) === String(currentEditingId));
       if (!b) return;
       const tbody = document.getElementById('editVolTableBody');
       const rows = tbody ? tbody.querySelectorAll('tr') : [];
@@ -2076,7 +2080,7 @@
 
       if (currentEditingCategory === 'book') {
         books = books.map(b => {
-          if (b.id === currentEditingId) {
+          if (String(b.id) === String(currentEditingId)) {
             const tbody = document.getElementById('editVolTableBody');
             const rows = tbody ? tbody.querySelectorAll('tr') : [];
             const updatedVols = [];
@@ -2113,7 +2117,12 @@
             });
 
             updatedVols.sort((x, y) => x.volNum - y.volNum);
-            const totalSpend = updatedVols.filter(v => v.owned && v.price).reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
+            const editShelfType = document.getElementById('edit_bType').value;
+            const volPriceSum = updatedVols
+              .filter(v => (editShelfType === 'buy' || v.owned) && v.price)
+              .reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
+            const directTotalInput = parseFloat(document.getElementById('edit_bTotalDistribute')?.value) || 0;
+            const finalSeriesPrice = volPriceSum > 0 ? String(volPriceSum) : (directTotalInput > 0 ? String(directTotalInput) : '');
 
             return {
               ...b,
@@ -2122,14 +2131,14 @@
               originGenre: document.getElementById('edit_bOrigin').value,
               platform: document.getElementById('edit_bPlatform').value.trim(),
               seriesStatus: document.getElementById('edit_bSeriesStatus').value,
-              type: document.getElementById('edit_bType').value,
+              type: editShelfType,
               releaseState: document.getElementById('edit_bReleaseState').value,
               targetReleaseDate: document.getElementById('edit_bTargetReleaseDate').value || null,
               buyStatus: document.getElementById('edit_bBuyStatus').value,
               notes: document.getElementById('edit_bNotes').value.trim(),
               volTotal: Math.max(updatedVols.length, 1),
               volOwned: updatedVols.filter(v => v.owned).length,
-              price: totalSpend > 0 ? String(totalSpend) : b.price,
+              price: finalSeriesPrice,
               volumes: updatedVols
             };
           }
@@ -2138,7 +2147,7 @@
         persistAllLocalData();
       } else if (currentEditingCategory === 'serial') {
         serials = serials.map(s => {
-          if (s.id === currentEditingId) {
+          if (String(s.id) === String(currentEditingId)) {
             return {
               ...s,
               title: document.getElementById('edit_sTitle').value.trim() || s.title,
@@ -2155,7 +2164,7 @@
         persistAllLocalData();
       } else if (currentEditingCategory === 'sale') {
         sales = sales.map(s => {
-          if (s.id === currentEditingId) {
+          if (String(s.id) === String(currentEditingId)) {
             return {
               ...s,
               name: document.getElementById('edit_saleName').value.trim() || s.name,
@@ -2430,9 +2439,12 @@
             ${filteredBooks.map(b => {
               const isChecking = checkingOffIds.has(b.id);
               const totalVols = (b.volumes || []).length;
+              const volSum = (b.volumes || []).filter(v => v.price).reduce((a, c) => a + (parseFloat(c.price) || 0), 0);
+              const wishPrice = volSum > 0 ? volSum : (parseFloat(b.price) || 0);
               const subParts = [];
               if (b.author) subParts.push(b.author);
               subParts.push(`${totalVols} vol${totalVols > 1 ? 's' : ''}`);
+              if (wishPrice > 0) subParts.push(`฿${wishPrice.toLocaleString()}`);
               if (b.platform) subParts.push(b.platform);
               if (b.buyStatus) subParts.push(b.buyStatus);
 
