@@ -1622,10 +1622,10 @@
       if (rawPrice > 0) {
         if (priceType === 'total') {
           seriesTotalPrice = String(rawPrice);
-          perVolPrice = volOwned > 0 ? (rawPrice / volOwned).toFixed(0) : '';
+          perVolPrice = volOwned > 0 ? (rawPrice / volOwned).toFixed(0) : (rawPrice / volTotal).toFixed(0);
         } else {
           perVolPrice = String(rawPrice);
-          seriesTotalPrice = String(rawPrice * volOwned);
+          seriesTotalPrice = String(rawPrice * (volOwned > 0 ? volOwned : volTotal));
         }
       }
 
@@ -2131,10 +2131,19 @@
 
               updatedVols.sort((x, y) => x.volNum - y.volNum);
               const editShelfType = document.getElementById('edit_bType')?.value || b.type;
-              const volPriceSum = updatedVols
-                .filter(v => (editShelfType === 'buy' || v.owned) && v.price)
-                .reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
               const directTotalInput = parseFloat(document.getElementById('edit_bTotalDistribute')?.value) || 0;
+
+              // If user typed a new total series price without clicking "Distribute", apply it across volumes automatically
+              if (directTotalInput > 0 && updatedVols.length > 0) {
+                const ownedTarget = updatedVols.filter(v => v.owned);
+                const targets = (editShelfType === 'read' && ownedTarget.length > 0) ? ownedTarget : updatedVols;
+                const splitVal = (directTotalInput / targets.length).toFixed(0);
+                targets.forEach(v => { v.price = splitVal; });
+              }
+
+              const volPriceSum = updatedVols
+                .filter(v => v.price && parseFloat(v.price) > 0)
+                .reduce((acc, curr) => acc + (parseFloat(curr.price) || 0), 0);
               const finalSeriesPrice = volPriceSum > 0 ? String(volPriceSum) : (directTotalInput > 0 ? String(directTotalInput) : '');
 
               return {
