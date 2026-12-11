@@ -919,6 +919,9 @@
         <button type="button" class="btn-action btn-own" style="flex: 1; padding: 10px;" onclick="pushToGoogleSheet(false)">↑ Push to Sheet</button>
         <button type="button" class="btn-action btn-edit" style="flex: 1; padding: 10px;" onclick="pullFromGoogleSheet()">↓ Pull from Sheet</button>
       </div>
+      <div style="margin-top: 10px; text-align: center;">
+        <button type="button" class="btn-action" style="font-size: 0.72rem; width: 100%;" onclick="testSyncUrlInNewTab()">🔍 Test Web App URL in Browser Tab</button>
+      </div>
     </div>
   </div>
 
@@ -1059,28 +1062,144 @@
       updateBackupStatusBadge();
     }
 
+    function testSyncUrlInNewTab() {
+      const url = (document.getElementById('syncWebAppUrl').value || localStorage.getItem('track_sync_url') || '').trim();
+      const pin = (document.getElementById('syncSecretPin').value || localStorage.getItem('track_sync_pin') || '').trim();
+      if (!url) return alert('Paste your Web App URL first.');
+      const sep = url.includes('?') ? '&' : '?';
+      window.open(`${url}${sep}pin=${encodeURIComponent(pin)}`, '_blank');
+    }
+
     async function pushToGoogleSheet(silent = false) {
-      const url = localStorage.getItem('track_sync_url');
-      const pin = localStorage.getItem('track_sync_pin') || '';
+      const url = (localStorage.getItem('track_sync_url') || '').trim();
+      const pin = (localStorage.getItem('track_sync_pin') || '').trim();
       if (!url) {
         if (!silent) alert('Please paste your Google Web App URL first.');
         return;
       }
+      if (!url.includes('/exec')) {
+        const statusEl = document.getElementById('syncModalStatus');
+        if (!silent && statusEl) statusEl.innerText = '❌ URL must end with /exec (not /dev or /edit).';
+        return;
+      }
       const statusEl = document.getElementById('syncModalStatus');
-      if (!silent && statusEl) statusEl.innerText = 'Syncing to Google Sheets...';
+      if (!silent && statusEl) statusEl.innerText = 'Connecting to Google Apps Script...';
 
       try {
-        const res = await fetch(url, {
+        const sep = url.includes('?') ? '&' : '?';
+        const checkRes = await fetch(`${url}${sep}pin=${encodeURIComponent(pin)}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const checkText = await checkRes.text();
+        let checkJson = null;
+        try { checkJson = JSON.parse(checkText); } catch (_) {}
+
+        if (!checkJson) {
+          if (!silent && statusEl) statusEl.innerText = '❌ Google returned a login/error page — tap "Test Web App URL" below to see why.';
+          return;
+        }
+        if (checkJson.status === 'unauthorized') {
+          if (!silent && statusEl) statusEl.innerText = '❌ Wrong PIN — must match SECRET_PIN in Apps Script.';
+          return;
+        }
+
+        await fetch(url, {
           method: 'POST',
-          redirect: 'follow',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ pin, books, serials, sales, syncedAt: new Date().toISOString() })
         });
-        const text = await res.text();
-        let result = { status: 'ok' };
-        try { result = JSON.parse(text); } catch (_) {}
-        if (result.status === 'unauthorized') {
-          if (!silent && statusEl) statusEl.innerText = '❌ Wrong PIN — check your Secret Sync PIN.';
+
+        const nowIso = new Date().toISOString();
+        localStorage.setItem('track_last_cloud_sync', nowIso);
+        updateBackupStatusBadge();
+        if (!silent && statusEl) statusEl.innerText = `✓ Sent to Sheet (${new Date(nowIso).toLocaleTimeString()})! Refresh your Sheet to see tabs.`;
+      } catch (err) {
+        if (!silent && statusEl) statusEl.innerText = `⚠️ Browser blocked request (${err.message}). Tap "Test Web App URL" below.`;
+      }
+    }
+
+    async function pullFromGoogleSheet() {
+      const url = (localStorage.getItem('track_sync_url') || '').trim();
+      const pin = (localStorage.getItem('track_sync_pin') || '').trim();
+      if (!url) {
+        alert('Please paste your Google Web App URL first.');
+        return;
+      }
+      const statusEl = document.getElementById('syncModalStatus');
+      if (statusEl) statusEl.innerText = 'Pulling from Google Sheets...';
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}pin=${encodeURIComponent(pin)}`, { method: 'GET', redirect: 'follow' });
+        const rawText = await res.text();
+        let parsed = null;
+        try { parsed = JSON.parse(rawText); } catch (_) {}
+
+        if (!parsed) {
+          if (statusEl) statusEl.innerText = '❌ Google returned HTML instead of JSON — tap "Test Web App URL" below.';
+          return;
+        }
+        if (parsed.status === 'unauthorized') {
+          if (statusEl) statusEl.innerText = '❌ Wrong PIN — check your Secret Sync PIN.';
+          return;
+        }
+        if (parsed.status === 'empty' || (!parsed.books && !parsed.serials && !parsed.sales)) {
+          if (statusEl) statusEl.innerText = 'Sheet has no backup data yet — tap Push first.';
+          return;
+        }
+
+        const mergeArrays = (cur, inc) => {
+          if (!inc || !Array.isArray(inc)) return cur;
+          const map = new Map();
+          cur.forEach(item => map.set(item.id, item));
+          inc.forEach(item => map.set(item.id, item));
+          return Array.from(map.values());
+        };
+
+        books = mergeArrays(books, (parsed.books || []).map(b => ({ ...b, volumes: sanitizeVolumes(b) }))).sort(sortByIdDesc);
+        serials = mergeArrays(serials, parsed.serials || []).sort(sortByIdDesc);
+        sales = mergeArrays(sales, (parsed.sales || []).map(s => ({ ...s, year: getSaleEffectiveYear(s) }))).sort(sortSalesByDate);
+
+        persistAllLocalData(false);
+        const nowIso = new Date().toISOString();
+        localStorage.setItem('track_last_cloud_sync', nowIso);
+        updateBackupStatusBadge();
+        render();
+        if (statusEl) statusEl.innerText = `✓ Pulled & merged (${new Date(nowIso).toLocaleTimeString()})`;
+      } catch (err) {
+        if (statusEl) statusEl.innerText = `⚠️ Pull failed (${err.message}) — tap "Test Web App URL" below.`;
+      }
+    }
+
+    async function pullFromGoogleSheet() {
+      const url = (localStorage.getItem('track_sync_url') || '').trim();
+      const pin = (localStorage.getItem('track_sync_pin') || '').trim();
+      if (!url) {
+        alert('Please paste your Google Web App URL first.');
+        return;
+      }
+      const statusEl = document.getElementById('syncModalStatus');
+      if (statusEl) statusEl.innerText = 'Pulling from Google Sheets...';
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}pin=${encodeURIComponent(pin)}`, { method: 'GET', redirect: 'follow' });
+        const rawText = await res.text();
+        let parsed = null;
+        try { parsed = JSON.parse(rawText); } catch (_) {}
+
+        if (!parsed) {
+          if (statusEl) statusEl.innerText = '❌ Google returned HTML instead of JSON — check "Who has access: Anyone".';
+          return;
+        }
+        if (parsed.status === 'unauthorized') {
+          if (statusEl) statusEl.innerText = '❌ Wrong PIN — check your Secret Sync PIN.';
+          return;
+        }
+        if (parsed.status === 'empty' || (!parsed.books && !parsed.serials && !parsed.sales)) {
+          if (statusEl) statusEl.innerText = 'Sheet has no backup data yet — tap Push first.';
           return;
         }
         const nowIso = new Date().toISOString();
