@@ -1083,29 +1083,41 @@
         return;
       }
       const statusEl = document.getElementById('syncModalStatus');
-      if (!silent && statusEl) statusEl.innerText = 'Syncing to Google Sheet...';
+      if (!silent && statusEl) statusEl.innerText = 'Preparing sync...';
 
       try {
         const payloadStr = JSON.stringify({ books, serials, sales, syncedAt: new Date().toISOString() });
+        const chunkSize = 1000;
+        const chunks = [];
+        for (let i = 0; i < payloadStr.length; i += chunkSize) {
+          chunks.push(payloadStr.slice(i, i + chunkSize));
+        }
+        if (chunks.length === 0) chunks.push('{}');
+
         const sep = url.includes('?') ? '&' : '?';
-        const fullUrl = `${url}${sep}pin=${encodeURIComponent(pin)}&action=save&data=${encodeURIComponent(payloadStr)}`;
 
-        const res = await fetch(fullUrl, { method: 'GET', redirect: 'follow' });
-        const rawText = await res.text();
-        let resJson = null;
-        try { resJson = JSON.parse(rawText); } catch (_) {}
+        for (let idx = 0; idx < chunks.length; idx++) {
+          if (!silent && statusEl) {
+            statusEl.innerText = `Syncing packet ${idx + 1} of ${chunks.length}...`;
+          }
+          const chunkUrl = `${url}${sep}pin=${encodeURIComponent(pin)}&action=chunk&idx=${idx}&total=${chunks.length}&data=${encodeURIComponent(chunks[idx])}`;
+          const res = await fetch(chunkUrl, { method: 'GET', redirect: 'follow' });
+          const rawText = await res.text();
+          let resJson = null;
+          try { resJson = JSON.parse(rawText); } catch (_) {}
 
-        if (!resJson) {
-          if (!silent && statusEl) statusEl.innerText = '❌ Google returned HTML — check "Who has access: Anyone" & redeploy New version.';
-          return;
-        }
-        if (resJson.status === 'unauthorized') {
-          if (!silent && statusEl) statusEl.innerText = '❌ Wrong PIN — must match SECRET_PIN in Apps Script.';
-          return;
-        }
-        if (resJson.status === 'error') {
-          if (!silent && statusEl) statusEl.innerText = `❌ Sheet Error: ${resJson.message}`;
-          return;
+          if (!resJson) {
+            if (!silent && statusEl) statusEl.innerText = '❌ Google returned HTML — check "Who has access: Anyone" & redeploy New version.';
+            return;
+          }
+          if (resJson.status === 'unauthorized') {
+            if (!silent && statusEl) statusEl.innerText = '❌ Wrong PIN — must match SECRET_PIN in Apps Script.';
+            return;
+          }
+          if (resJson.status === 'error') {
+            if (!silent && statusEl) statusEl.innerText = `❌ Sheet Error: ${resJson.message}`;
+            return;
+          }
         }
 
         const nowIso = new Date().toISOString();
