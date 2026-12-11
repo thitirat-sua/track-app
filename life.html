@@ -3,44 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TrackApp - Life & Daily Hub</title>
+  <title>TrackApp - Personal Care & Hair Hub</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-main: #fcfbf9;
+      /* Macaron Palette (Pistachio Green, Cyan, Tangerine & Coral — No Yellow) */
+      --mac-green: #579E54;
+      --mac-green-dark: #3f7a3c;
+      --mac-cyan: #00B2BF;
+      --mac-cyan-dark: #008b96;
+      --mac-orange: #F98824;
+      --mac-orange-dark: #d16a10;
+      --mac-coral: #FF5257;
+      --mac-coral-dark: #d9383d;
+
+      --bg-main: #f4f9fa;
       --card-bg: #ffffff;
-      --text-main: #3e3832;
-      --text-muted: #9c9488;
-      --border: #f4efe6;
-      --border-card: #eee8de;
+      --text-main: #1b363a;
+      --text-muted: #5a7579;
+      --border: #e1eff1;
+      --border-card: #cbe3e6;
 
-      --milk-sage: #e8f3ea;
-      --milk-sage-border: #d4e8d8;
-      --milk-sage-text: #4e7355;
+      --milk-sage: #e4f5e3;
+      --milk-sage-border: #579E54;
+      --milk-sage-text: #2f692c;
 
-      --milk-rose: #faeaec;
-      --milk-rose-border: #f3d4d7;
-      --milk-rose-text: #94535b;
+      --milk-rose: #ffe5e6;
+      --milk-rose-border: #FF5257;
+      --milk-rose-text: #b82529;
 
-      --milk-blue: #eaf1f8;
-      --milk-blue-border: #d2e2f1;
-      --milk-blue-text: #496b8c;
+      --milk-blue: #dff7f9;
+      --milk-blue-border: #00B2BF;
+      --milk-blue-text: #00747d;
 
-      --milk-lavender: #f2eefa;
-      --milk-lavender-border: #ded5f2;
-      --milk-lavender-text: #6d5b8e;
+      --milk-lavender: #00B2BF;
+      --milk-lavender-border: #008b96;
+      --milk-lavender-text: #ffffff;
 
-      --milk-butter: #fdf6e7;
-      --milk-butter-border: #fae9c4;
-      --milk-butter-text: #8c7137;
+      --milk-butter: #fff0e2;
+      --milk-butter-border: #F98824;
+      --milk-butter-text: #b35505;
 
-      --tab-inactive: #b5ada2;
+      --tab-inactive: #6e8d91;
       --radius: 14px;
       --app-font: 'Bai Jamjuree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -49,12 +59,12 @@
     body { background-color: var(--bg-main); color: var(--text-main); padding-bottom: calc(85px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; min-height: 100vh; }
     
     header { 
-      background: #ffffff; 
+      background: var(--mac-cyan); 
       padding-top: max(14px, env(safe-area-inset-top)); 
       padding-bottom: 12px;
       padding-left: max(16px, env(safe-area-inset-left));
       padding-right: max(16px, env(safe-area-inset-right));
-      border-bottom: 1px solid var(--border-card); 
+      border-bottom: 3.5px solid var(--mac-coral); 
       position: sticky; 
       top: 0; 
       z-index: 30;
@@ -62,114 +72,138 @@
       justify-content: space-between;
       align-items: center;
     }
-    header h1 { font-size: 1.1rem; font-weight: 600; color: #4e473f; }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
-    .btn-backup { font-size: 0.76rem; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border-card); background: #ffffff; cursor: pointer; color: var(--text-main); font-weight: 500; }
+    header h1 { font-size: 1.12rem; font-weight: 700; color: #ffffff; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .btn-backup { font-size: 0.75rem; padding: 6px 11px; border-radius: 9px; border: 1.5px solid #ffffff; background: rgba(255, 255, 255, 0.16); cursor: pointer; color: #ffffff; font-weight: 600; transition: all 0.15s; }
+    .btn-backup:hover { background: var(--mac-green); border-color: var(--mac-green); }
+    .btn-sync-cloud { background: var(--mac-coral); border-color: #ffffff; color: #ffffff; }
+    .btn-sync-cloud:hover { background: var(--mac-coral-dark); }
+    .backup-status-tag { font-size: 0.68rem; color: #e8fbfd; margin-right: 2px; display: none; font-weight: 600; }
+    @media (min-width: 440px) { .backup-status-tag { display: inline; } }
 
     .nav-bar { 
       display: flex; 
       background: #ffffff; 
-      border-bottom: 1px solid var(--border-card); 
-      justify-content: flex-start;
+      border-bottom: 1.5px solid var(--border-card); 
+      justify-content: space-around;
       padding: 4px 6px;
-      overflow-x: auto;
       position: sticky;
-      top: calc(47px + env(safe-area-inset-top));
+      top: calc(49px + env(safe-area-inset-top));
       z-index: 25;
-      scrollbar-width: none;
     }
-    .nav-bar::-webkit-scrollbar { display: none; }
     .nav-tab { 
-      flex: 0 0 auto;
-      padding: 10px 14px;
+      flex: 1;
+      text-align: center;
+      padding: 11px 14px;
       cursor: pointer; 
-      border-bottom: 2.5px solid transparent; 
+      border-bottom: 3px solid transparent; 
       color: var(--tab-inactive);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       white-space: nowrap;
+      transition: all 0.15s;
     }
     .nav-tab.active { 
-      color: var(--milk-lavender-text); 
-      border-bottom-color: var(--milk-lavender-text); 
-      background: #faf8fd;
+      color: var(--mac-coral); 
+      border-bottom-color: var(--mac-coral); 
+      background: #fff5f5;
     }
 
-    .sub-tabs { display: flex; gap: 8px; margin: 12px 16px 8px 16px; }
-    .sub-tab { flex: 1; padding: 9px 12px; text-align: center; border-radius: 20px; font-size: 0.8rem; font-weight: 600; background: #f3efe8; color: var(--text-muted); cursor: pointer; }
-    .sub-tab.active { background: var(--milk-lavender); color: var(--milk-lavender-text); border: 1px solid var(--milk-lavender-border); }
-
-    .shelf-filters { display: flex; gap: 6px; margin: 4px 16px 8px 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .shelf-filters { display: flex; gap: 6px; margin: 10px 16px 8px 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .shelf-filters::-webkit-scrollbar { display: none; }
-    .shelf-pill { padding: 6px 13px; border-radius: 16px; font-size: 0.76rem; font-weight: 500; background: #ffffff; border: 1px solid var(--border-card); color: var(--text-muted); cursor: pointer; white-space: nowrap; }
-    .shelf-pill.active { background: var(--milk-blue); color: var(--milk-blue-text); border-color: var(--milk-blue-border); font-weight: 600; }
+    .shelf-pill { padding: 6px 13px; border-radius: 16px; font-size: 0.76rem; font-weight: 600; background: #ffffff; border: 1.5px solid var(--border-card); color: var(--text-muted); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+    .shelf-pill.active { background: var(--mac-green); color: #ffffff; border-color: var(--mac-green-dark); font-weight: 700; }
 
-    .search-wrapper { padding: 8px 16px 4px 16px; }
-    .search-input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-card); font-size: 16px; background: #ffffff; color: var(--text-main); outline: none; }
+    .search-wrapper { padding: 10px 16px 2px 16px; }
+    .search-input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border-card); font-size: 16px; background: #ffffff; color: var(--text-main); outline: none; }
+    .search-input:focus { border-color: var(--mac-cyan); box-shadow: 0 0 0 3px rgba(0, 178, 191, 0.16); }
 
     .content-area { padding: 8px 16px 20px 16px; }
 
     .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .metric-box { background: #ffffff; border: 1px solid var(--border-card); border-radius: var(--radius); padding: 14px; }
-    .metric-box.highlight-blue { background: var(--milk-blue); border-color: var(--milk-blue-border); }
-    .metric-box.highlight-rose { background: var(--milk-rose); border-color: var(--milk-rose-border); }
-    .metric-label { font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
-    .metric-val { font-size: 1.25rem; font-weight: 700; color: #433e38; }
+    .metric-box { background: #ffffff; border: 1.5px solid var(--border-card); border-radius: var(--radius); padding: 13px 14px; }
+    .metric-box.highlight-blue { background: var(--mac-cyan); border-color: var(--mac-cyan-dark); }
+    .metric-box.highlight-blue .metric-label { color: #e2fbfd; }
+    .metric-box.highlight-blue .metric-val { color: #ffffff; }
+    .metric-box.highlight-rose { background: var(--mac-orange); border-color: var(--mac-orange-dark); }
+    .metric-box.highlight-rose .metric-label { color: #fff2e6; }
+    .metric-box.highlight-rose .metric-val { color: #ffffff; }
+    .metric-label { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+    .metric-val { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
 
-    .alert-card { background: var(--milk-rose); border: 1px solid var(--milk-rose-border); border-radius: var(--radius); padding: 13px 15px; margin-bottom: 14px; }
+    .cost-scope-card { background: #ffffff; border: 1.5px solid var(--border-card); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
+    .cost-scope-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .year-select { font-size: 16px; font-weight: 700; padding: 5px 10px; border-radius: 8px; border: 1.5px solid var(--mac-cyan); background: #e8f9fb; color: var(--mac-cyan-dark); outline: none; }
+    .monthly-cost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-card); }
+    .monthly-cost-cell { background: #f7fbfc; border: 1px solid var(--border-card); border-radius: 9px; padding: 7px 8px; text-align: center; }
+    .monthly-cost-cell.has-cost { background: var(--milk-sage); border-color: var(--milk-sage-border); }
+    .monthly-cost-m { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .monthly-cost-v { font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin-top: 1px; }
+
+    .alert-card { background: var(--milk-rose); border: 1.5px solid var(--mac-coral); border-radius: var(--radius); padding: 13px 15px; margin-bottom: 12px; }
     .alert-card-title { font-size: 0.82rem; font-weight: 700; color: var(--milk-rose-text); margin-bottom: 4px; }
-    .alert-card-content { font-size: 0.76rem; color: #5a3e42; line-height: 1.45; }
+    .alert-card-content { font-size: 0.76rem; color: #6e1c1f; line-height: 1.45; }
 
-    .form-card { background: var(--card-bg); border-radius: var(--radius); padding: 15px; border: 1px solid var(--border-card); margin-bottom: 14px; }
-    .form-card h2 { font-size: 0.9rem; margin-bottom: 12px; font-weight: 600; color: #4e473f; }
+    .form-card { background: var(--card-bg); border-radius: var(--radius); padding: 15px; border: 1.5px solid var(--border-card); border-top: 3.5px solid var(--mac-green); margin-bottom: 14px; }
+    .form-card h2 { font-size: 0.92rem; margin-bottom: 12px; font-weight: 700; color: var(--mac-cyan-dark); }
     .input-group { margin-bottom: 11px; }
-    .input-group label { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
-    .input-group input, .input-group select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-card); font-size: 16px; outline: none; background: #fdfdfc; color: var(--text-main); }
+    .input-group label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
+    .input-group input, .input-group select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1.5px solid var(--border-card); font-size: 16px; outline: none; background: #fbfefe; color: var(--text-main); }
+    .input-group input:focus, .input-group select:focus { border-color: var(--mac-cyan); background: #ffffff; }
     .row { display: flex; gap: 8px; }
     .row .input-group { flex: 1; }
-    .btn-submit { width: 100%; padding: 12px; background: var(--milk-lavender); color: var(--milk-lavender-text); font-weight: 600; border-radius: 10px; border: 1px solid var(--milk-lavender-border); cursor: pointer; font-size: 0.88rem; margin-top: 4px; }
+    .btn-submit { width: 100%; padding: 12px; background: var(--mac-coral); color: #ffffff; font-weight: 700; border-radius: 10px; border: 1.5px solid var(--mac-coral-dark); cursor: pointer; font-size: 0.9rem; margin-top: 4px; box-shadow: 0 3px 0 var(--mac-cyan-dark); transition: transform 0.1s; }
+    .btn-submit:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mac-cyan-dark); }
 
-    .item-card { background: var(--card-bg); border-radius: var(--radius); padding: 14px; border: 1px solid var(--border-card); margin-bottom: 11px; }
+    .item-card { background: var(--card-bg); border-radius: var(--radius); padding: 14px; border: 1.5px solid var(--border-card); margin-bottom: 11px; }
     .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; gap: 8px; }
-    .item-title { font-weight: 600; font-size: 0.94rem; color: #35302a; }
-    .item-title.task-completed { text-decoration: line-through; opacity: 0.45; }
+    .item-title { font-weight: 700; font-size: 0.95rem; color: var(--text-main); }
+    .item-title.task-completed { text-decoration: line-through; opacity: 0.48; }
 
-    .badge { font-size: 0.72rem; font-weight: 600; padding: 4px 9px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid transparent; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid transparent; }
     .badge-sage { background: var(--milk-sage); color: var(--milk-sage-text); border-color: var(--milk-sage-border); }
     .badge-rose { background: var(--milk-rose); color: var(--milk-rose-text); border-color: var(--milk-rose-border); }
     .badge-blue { background: var(--milk-blue); color: var(--milk-blue-text); border-color: var(--milk-blue-border); }
-    .badge-lavender { background: var(--milk-lavender); color: var(--milk-lavender-text); border-color: var(--milk-lavender-border); }
+    .badge-lavender { background: var(--mac-cyan); color: #ffffff; border-color: var(--mac-cyan-dark); }
     .badge-butter { background: var(--milk-butter); color: var(--milk-butter-text); border-color: var(--milk-butter-border); }
-    .badge-gray { background: #f5f2eb; color: #756d61; border-color: #eae5dc; }
-
-    .item-notes { font-size: 0.8rem; background: #faf8f5; padding: 7px 10px; border-radius: 8px; border-left: 2.5px solid #d4cdc3; margin-top: 6px; color: #575047; }
-    
-    .habit-week-row { display: flex; gap: 6px; margin-top: 10px; align-items: center; justify-content: space-between; background: #faf8f5; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-card); }
-    .habit-day-box { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1; }
-    .habit-day-label { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; }
-    .habit-dot { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-card); background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: #b0a89d; font-weight: 600; transition: all 0.15s; }
-    .habit-dot.done { background: var(--milk-sage); border-color: var(--milk-sage-border); color: var(--milk-sage-text); font-weight: 700; }
+    .badge-gray { background: #edf5f6; color: var(--text-muted); border-color: var(--border-card); }
 
     .card-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .btn-action { font-size: 0.76rem; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-card); background: #ffffff; cursor: pointer; color: var(--text-main); font-weight: 500; }
-    .btn-own { background: var(--milk-sage); border-color: var(--milk-sage-border); color: var(--milk-sage-text); font-weight: 600; }
-    .btn-delete { color: #a34848; border-color: #f7dcdb; background: #fffdfd; }
-    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 0.86rem; }
+    .btn-action { font-size: 0.76rem; padding: 6px 11px; border-radius: 8px; border: 1.5px solid var(--border-card); background: #ffffff; cursor: pointer; color: var(--text-main); font-weight: 600; transition: all 0.1s; }
+    .btn-action:hover { background: #eef7f8; }
+    .btn-own { background: var(--mac-green); border-color: var(--mac-green-dark); color: #ffffff; font-weight: 700; }
+    .btn-edit { border-color: var(--mac-cyan); color: var(--mac-cyan-dark); }
+    .btn-orange { background: var(--mac-orange); border-color: var(--mac-orange-dark); color: #ffffff; font-weight: 700; }
+    .btn-delete { color: #ffffff; border-color: var(--mac-coral-dark); background: var(--mac-coral); }
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 0.86rem; font-weight: 500; }
 
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(50,45,40,0.3); display: flex; align-items: flex-end; justify-content: center; z-index: 100; backdrop-filter: blur(2px); }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(27, 54, 58, 0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 100; backdrop-filter: blur(2px); }
     @media (min-width: 500px) { .modal-overlay { align-items: center; padding: 16px; } }
-    .modal-box { background: #ffffff; border-radius: 20px 20px 0 0; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 18px 18px calc(20px + env(safe-area-inset-bottom)) 18px; border: 1px solid var(--border-card); }
+    .modal-box { background: #ffffff; border-radius: 20px 20px 0 0; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 18px 18px calc(20px + env(safe-area-inset-bottom)) 18px; border: 2px solid var(--mac-cyan); border-top: 5px solid var(--mac-coral); box-shadow: 0 -5px 25px rgba(27, 54, 58, 0.2); }
     @media (min-width: 500px) { .modal-box { border-radius: var(--radius); padding: 18px; } }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-title { font-size: 1rem; font-weight: 700; color: #433e38; }
-    .modal-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted); }
+    .modal-title { font-size: 1.02rem; font-weight: 700; color: var(--mac-cyan-dark); }
+    .modal-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--mac-coral); font-weight: 700; }
+
+    .sync-status-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #e5f7f9;
+      color: var(--mac-cyan-dark);
+      border: 1.5px solid var(--mac-cyan);
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>TrackApp — Life Hub</h1>
+    <h1>TrackApp — Personal Care</h1>
     <div class="header-actions">
+      <span id="backupStatusText" class="backup-status-tag"></span>
+      <button class="btn-backup btn-sync-cloud" onclick="openSyncModal()">☁️ Sync</button>
       <button class="btn-backup" onclick="exportData()">Backup</button>
       <button class="btn-backup" onclick="document.getElementById('importFileInput').click()">Restore</button>
       <input type="file" id="importFileInput" style="display:none;" onchange="importData(event)" accept=".json" />
@@ -177,159 +211,55 @@
   </header>
 
   <div class="nav-bar">
-    <div class="nav-tab active" id="tabNavTasks" onclick="switchMainTab('tasks')">✅ To-Do</div>
-    <div class="nav-tab" id="tabNavSelfCare" onclick="switchMainTab('selfCare')">💇‍♂️✨ Self-Care</div>
-    <div class="nav-tab" id="tabNavGrocery" onclick="switchMainTab('grocery')">🛒 Grocery</div>
-    <div class="nav-tab" id="tabNavChores" onclick="switchMainTab('chores')">🧹 Chores</div>
-    <div class="nav-tab" id="tabNavCare" onclick="switchMainTab('care')">🧴 Personal Care</div>
-    <div class="nav-tab" id="tabNavSubs" onclick="switchMainTab('subs')">💳 Subscriptions</div>
-    <div class="nav-tab" id="tabNavFinance" onclick="switchMainTab('finance')">🎮💸 Entertainment Spend</div>
-    <div class="nav-tab" id="tabNavHealth" onclick="switchMainTab('health')">💉🏥 Vaccines & Health</div>
+    <div class="nav-tab active" id="tabNavCare" onclick="switchMainTab('care')">🧴 Personal Care & Cost</div>
+    <div class="nav-tab" id="tabNavHair" onclick="switchMainTab('hair')">💇‍♂️ Hair Tracker</div>
   </div>
 
-  <div class="search-wrapper">
-    <input type="search" id="globalSearch" class="search-input" placeholder="Search Life Hub..." oninput="render()" />
-  </div>
-
-  <!-- 1. TASKS -->
-  <section id="sectionTasks">
-    <div class="sub-tabs">
-      <div class="sub-tab active" id="taskFilterAll" onclick="filterTasks('All')">All Tasks</div>
-      <div class="sub-tab" id="taskFilterToday" onclick="filterTasks('Today')">Today</div>
-      <div class="sub-tab" id="taskFilterWeek" onclick="filterTasks('Week')">This Week</div>
-      <div class="sub-tab" id="taskFilterMonth" onclick="filterTasks('Month')">This Month</div>
+  <!-- 1. PERSONAL CARE & COST -->
+  <section id="sectionCare">
+    <div class="search-wrapper">
+      <input type="search" id="globalSearch" class="search-input" placeholder="Search skincare, haircare, bath..." oninput="render()" />
     </div>
-    <div class="shelf-filters" id="taskTagPillBar"></div>
-    <div class="content-area">
-      <div class="form-card">
-        <h2>+ Add Task</h2>
-        <div class="input-group"><label>Task Description</label><input type="text" id="tTitle" placeholder="Task details" /></div>
-        <div class="row">
-          <div class="input-group"><label>Tag</label><input type="text" id="tTag" placeholder="e.g. Study" /></div>
-          <div class="input-group"><label>Horizon</label><select id="tHorizon"><option value="Today">Today</option><option value="Week">This Week</option><option value="Month">This Month</option></select></div>
-          <div class="input-group"><label>Due Date</label><input type="date" id="tDate" /></div>
-        </div>
-        <div class="input-group"><label>Notes</label><input type="text" id="tNotes" placeholder="Context or link" /></div>
-        <button class="btn-submit" onclick="saveTask()">Save Task</button>
-      </div>
-      <div id="taskListContainer"></div>
-    </div>
-  </section>
 
-  <!-- 2. SELF-CARE -->
-  <section id="sectionSelfCare" style="display: none;">
-    <div class="content-area">
-      <!-- Haircut Module -->
-      <div class="form-card">
-        <h2>💇‍♂️ Haircut Tracker</h2>
-        <div class="row">
-          <div class="input-group" style="flex: 2;">
-            <label>Update / Set Haircut Date</label>
-            <input type="date" id="hairDateInput" />
-          </div>
-          <div class="input-group" style="flex: 1; align-self: flex-end;">
-            <button class="btn-submit" style="padding: 9px; margin-top: 0;" onclick="saveHaircutCustom()">Set Date</button>
-          </div>
-        </div>
-      </div>
-      <div id="haircutStatusContainer"></div>
-
-      <!-- Skincare Actives Module -->
-      <div class="form-card" style="margin-top: 16px;">
-        <h2>✨ Add Skincare Active / Routine</h2>
-        <div class="row">
-          <div class="input-group" style="flex: 2;">
-            <label>Product Name</label>
-            <input type="text" id="skinName" placeholder="e.g. Retinol, AHA/BHA Scrub, Azelaic Acid" />
-          </div>
-          <div class="input-group" style="flex: 1;">
-            <label>Strength / Tag</label>
-            <input type="text" id="skinStrength" placeholder="e.g. 0.3%, Mild, 2%" />
-          </div>
-        </div>
-        <div class="row">
-          <div class="input-group" style="flex: 1.2;">
-            <label>Category</label>
-            <select id="skinCat">
-              <option value="Retinol / Treatment">Retinol / Treatment</option>
-              <option value="Chemical Exfoliant">Chemical Exfoliant</option>
-              <option value="Physical Scrub">Physical Scrub</option>
-              <option value="Soothing / Mask">Soothing / Mask</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="input-group" style="flex: 1.2;">
-            <label>Target Frequency</label>
-            <input type="text" id="skinFreq" placeholder="e.g. Every 3 nights, 2x a week" />
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Skin Tolerance & Usage Notes</label>
-          <input type="text" id="skinNotes" placeholder="e.g. Sandwich with ceramide cream, avoid eye area" />
-        </div>
-        <button class="btn-submit" onclick="saveSkinActive()">Add Active to Routine</button>
-      </div>
-      <div id="skinListContainer"></div>
-    </div>
-  </section>
-
-  <!-- 3. GROCERY -->
-  <section id="sectionGrocery" style="display: none;">
     <div class="shelf-filters">
-      <div class="shelf-pill active" id="filterGroceryAll" onclick="filterGroceryCategory('All')">All</div>
-      <div class="shelf-pill" id="filterGroceryProduce" onclick="filterGroceryCategory('Produce')">🥦 Produce</div>
-      <div class="shelf-pill" id="filterGroceryPantry" onclick="filterGroceryCategory('Pantry')">🥫 Pantry</div>
-      <div class="shelf-pill" id="filterGroceryHousehold" onclick="filterGroceryCategory('Household')">🧻 Household</div>
-    </div>
-    <div class="content-area">
-      <div class="form-card">
-        <h2>+ Add Grocery Item</h2>
-        <div class="row">
-          <div class="input-group" style="flex: 2;"><label>Item Name</label><input type="text" id="gName" placeholder="Milk, Eggs" /></div>
-          <div class="input-group" style="flex: 1;"><label>Category</label><select id="gCategory"><option value="Produce">Produce</option><option value="Pantry">Pantry</option><option value="Household">Household</option><option value="Other">Other</option></select></div>
-        </div>
-        <div class="input-group"><label>Quantity</label><input type="text" id="gQty" placeholder="2 cartons" /></div>
-        <button class="btn-submit" onclick="saveGroceryItem()">Add to Shopping List</button>
-      </div>
-      <div id="groceryListContainer"></div>
-    </div>
-  </section>
-
-  <!-- 4. CHORES -->
-  <section id="sectionChores" style="display: none;">
-    <div class="content-area">
-      <div class="form-card">
-        <h2>+ Add Recurring Chore</h2>
-        <div class="input-group"><label>Chore Name</label><input type="text" id="chName" placeholder="Clean Bathroom" /></div>
-        <div class="row">
-          <div class="input-group"><label>Last Done</label><input type="date" id="chDate" /></div>
-          <div class="input-group"><label>Repeat Every</label><select id="chFreq"><option value="7">7 Days</option><option value="14">14 Days</option><option value="30">30 Days</option></select></div>
-        </div>
-        <button class="btn-submit" onclick="saveChore()">Save Chore</button>
-      </div>
-      <div id="choreListContainer"></div>
-    </div>
-  </section>
-
-  <!-- 5. PERSONAL CARE -->
-  <section id="sectionCare" style="display: none;">
-    <div class="content-area" style="padding-bottom: 0;">
-      <div id="careRestockAlertBox" style="display: none;" class="alert-card">
-        <div class="alert-card-title">🚨 Products Running Low:</div>
-        <div class="alert-card-content" id="careRestockList"></div>
-      </div>
-    </div>
-    <div class="shelf-filters" style="margin-top: 10px;">
       <div class="shelf-pill active" id="filterCareAll" onclick="filterCareStatus('All')">All</div>
       <div class="shelf-pill" id="filterCareInUse" onclick="filterCareStatus('InUse')">🧴 In Use</div>
       <div class="shelf-pill" id="filterCareStock" onclick="filterCareStatus('Stock')">⏳ Stock</div>
       <div class="shelf-pill" id="filterCareEmptied" onclick="filterCareStatus('Emptied')">✓ Emptied</div>
     </div>
+
     <div class="content-area">
+      <div class="cost-scope-card">
+        <div class="cost-scope-top">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--mac-cyan-dark);">📅 Cost Period:</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <select id="careYearSelect" class="year-select" onchange="changeCareYearScope(this.value)"></select>
+            <button type="button" class="btn-action" style="padding: 5px 9px; font-size: 0.72rem;" onclick="toggleMonthlyCostBreakdown()" id="btnToggleMonthlyGrid">📊 Monthly</button>
+          </div>
+        </div>
+        <div id="monthlyCostBreakdownGrid" class="monthly-cost-grid" style="display: none;"></div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-box highlight-blue">
+          <div class="metric-label" id="careYearTotalLabel">2026 Total Spent</div>
+          <div class="metric-val" id="careSkincareTotalVal">฿0</div>
+        </div>
+        <div class="metric-box highlight-rose">
+          <div class="metric-label" id="careMonthlyAvgLabel">Avg Monthly Cost</div>
+          <div class="metric-val" id="careAllTotalVal">฿0/mo</div>
+        </div>
+      </div>
+
+      <div id="careRestockAlertBox" style="display: none;" class="alert-card">
+        <div class="alert-card-title">🚨 Products Running Low:</div>
+        <div class="alert-card-content" id="careRestockList"></div>
+      </div>
+
       <div class="form-card">
         <h2>+ Add Care Product</h2>
         <div class="row">
-          <div class="input-group" style="flex: 2;"><label>Product Name</label><input type="text" id="cName" placeholder="Serum, Toner" /></div>
+          <div class="input-group" style="flex: 2;"><label>Product Name</label><input type="text" id="cName" placeholder="Serum, Toner, Cleanser" /></div>
           <div class="input-group" style="flex: 1;"><label>Category</label><select id="cCategory"><option value="Skincare">Skincare</option><option value="Haircare">Haircare</option><option value="Body & Bath">Body & Bath</option><option value="Other">Other</option></select></div>
         </div>
         <div class="row">
@@ -346,77 +276,27 @@
     </div>
   </section>
 
-  <!-- 6. SUBSCRIPTIONS -->
-  <section id="sectionSubs" style="display: none;">
-    <div class="content-area">
+  <!-- 2. HAIR TRACKER -->
+  <section id="sectionHair" style="display: none;">
+    <div class="content-area" style="padding-top: 14px;">
       <div class="form-card">
-        <h2>+ Add Subscription</h2>
-        <div class="input-group"><label>Service Name</label><input type="text" id="subName" placeholder="Netflix, iCloud" /></div>
+        <h2>💇‍♂️ Haircut Tracker</h2>
         <div class="row">
-          <div class="input-group"><label>Cost (฿)</label><input type="text" id="subCost" placeholder="Price" /></div>
-          <div class="input-group"><label>Status</label><select id="subStatus"><option value="Active">Active</option><option value="Cancelled">Cancelled</option></select></div>
+          <div class="input-group" style="flex: 2;">
+            <label>Update / Set Haircut Date</label>
+            <input type="date" id="hairDateInput" />
+          </div>
+          <div class="input-group" style="flex: 1; align-self: flex-end;">
+            <button class="btn-submit" style="padding: 9px; margin-top: 0;" onclick="saveHaircutCustom()">Set Date</button>
+          </div>
         </div>
-        <div class="row">
-          <div class="input-group"><label>Frequency</label><select id="subFreq"><option value="Monthly">Monthly</option><option value="Yearly">Yearly</option></select></div>
-          <div class="input-group"><label>Renewal / Expiry Date</label><input type="date" id="subDate" /></div>
-        </div>
-        <div class="input-group"><label>Cancel-Before / Expiration Note</label><input type="text" id="subNote" placeholder="Cancel 3 days before renewal" /></div>
-        <button class="btn-submit" onclick="saveSubscription()">Save Subscription</button>
       </div>
-      <div id="subsListContainer"></div>
-    </div>
-  </section>
-
-  <!-- 7. ENTERTAINMENT & GAMING SPEND -->
-  <section id="sectionFinance" style="display: none;">
-    <div class="content-area">
-      <div class="metric-grid">
-        <div class="metric-box highlight-blue"><div class="metric-label">This Month Spent</div><div class="metric-val" id="spendMonthVal">฿0</div></div>
-        <div class="metric-box highlight-rose"><div class="metric-label">All-Time Total</div><div class="metric-val" id="spendAllVal">฿0</div></div>
-      </div>
-      <div class="form-card">
-        <h2>+ Log Entertainment Spend (Lezhin, Games, etc.)</h2>
-        <div class="row">
-          <div class="input-group" style="flex: 2;"><label>Item / Coin Bundle</label><input type="text" id="spendTitle" placeholder="Lezhin 100 Coins, Steam Game" /></div>
-          <div class="input-group" style="flex: 1.2;"><label>Platform / App</label><select id="spendPlatform"><option value="Lezhin Comics">Lezhin Comics</option><option value="Steam">Steam</option><option value="Nintendo eShop">Nintendo eShop</option><option value="Other">Other</option></select></div>
-        </div>
-        <div class="row">
-          <div class="input-group"><label>Cost (฿)</label><input type="number" id="spendAmount" placeholder="350" min="0" /></div>
-          <div class="input-group"><label>Date</label><input type="date" id="spendDate" /></div>
-        </div>
-        <button class="btn-submit" onclick="saveSpendRecord()">Log Purchase</button>
-      </div>
-      <div id="spendListContainer"></div>
-    </div>
-  </section>
-
-  <!-- 8. HEALTH & VACCINE TRACKER -->
-  <section id="sectionHealth" style="display: none;">
-    <div class="shelf-filters">
-      <div class="shelf-pill active" id="filterHealthAll" onclick="filterHealthType('All')">All</div>
-      <div class="shelf-pill" id="filterHealthAppt" onclick="filterHealthType('Appointment')">🏥 Appointments</div>
-      <div class="shelf-pill" id="filterHealthVac" onclick="filterHealthType('Vaccination')">💉 Vaccines</div>
-    </div>
-    <div class="content-area">
-      <div class="form-card">
-        <h2>+ Add Health Event</h2>
-        <div class="row">
-          <div class="input-group" style="flex: 2;"><label>Event Name</label><input type="text" id="hTitle" placeholder="Dental Checkup, Flu Booster" /></div>
-          <div class="input-group" style="flex: 1;"><label>Type</label><select id="hType"><option value="Appointment">Appointment</option><option value="Vaccination">Vaccination</option></select></div>
-        </div>
-        <div class="row">
-          <div class="input-group"><label>Date</label><input type="date" id="hDate" /></div>
-          <div class="input-group"><label>Location</label><input type="text" id="hLocation" placeholder="Hospital / Clinic" /></div>
-        </div>
-        <div class="input-group"><label>Notes</label><input type="text" id="hNotes" placeholder="Fasting required, etc." /></div>
-        <button class="btn-submit" onclick="saveHealthItem()">Save Health Record</button>
-      </div>
-      <div id="healthListContainer"></div>
+      <div id="haircutStatusContainer"></div>
     </div>
   </section>
 
   <!-- UNIVERSAL EDIT MODAL -->
-  <div id="editModalOverlay" class="modal-overlay" style="display: none;">
+  <div id="editModalOverlay" class="modal-overlay" style="display: none;" onclick="if(event.target === this) closeEditModal()">
     <div class="modal-box">
       <div class="modal-header">
         <span class="modal-title" id="editModalTitle">Edit Item</span>
@@ -427,61 +307,233 @@
     </div>
   </div>
 
-  <script>
-    let tasks = JSON.parse(localStorage.getItem('track_tasks') || '[]');
-    let groceryItems = JSON.parse(localStorage.getItem('track_grocery') || '[]');
-    let healthRecords = JSON.parse(localStorage.getItem('track_health') || '[]');
-    let chores = JSON.parse(localStorage.getItem('track_chores') || '[]');
-    let careItems = JSON.parse(localStorage.getItem('track_care') || '[]');
-    let subscriptions = JSON.parse(localStorage.getItem('track_subs') || '[]');
-    let haircutLog = JSON.parse(localStorage.getItem('track_haircut') || '{"lastCutDate": null}');
-    let skinActives = JSON.parse(localStorage.getItem('track_skin_actives') || '[]');
-    let spendRecords = JSON.parse(localStorage.getItem('track_spend') || '[]');
+  <!-- CLOUD SYNC MODAL -->
+  <div id="syncModalOverlay" class="modal-overlay" style="display: none;" onclick="if(event.target === this) closeSyncModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">☁️ Personal Care Cloud Sync</span>
+        <button class="modal-close" onclick="closeSyncModal()">✕</button>
+      </div>
+      <div id="syncModalStatus" class="sync-status-pill">Not connected yet</div>
+      <div class="input-group">
+        <label>Google Apps Script Web App URL</label>
+        <input type="url" id="syncWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="row">
+        <div class="input-group" style="flex: 1;">
+          <label>Secret Sync PIN</label>
+          <input type="password" id="syncSecretPin" placeholder="e.g. 2468" />
+        </div>
+        <div class="input-group" style="flex: 1;">
+          <label>Auto-Sync on Save</label>
+          <select id="syncAutoToggle">
+            <option value="on">On (Recommended)</option>
+            <option value="off">Manual Only</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn-submit" onclick="saveSyncSettings()">Save Connection Settings</button>
+      <div class="row" style="margin-top: 10px;">
+        <button type="button" class="btn-action btn-own" style="flex: 1; padding: 10px;" onclick="pushToGoogleSheet(false)">↑ Push to Sheet</button>
+        <button type="button" class="btn-action btn-edit" style="flex: 1; padding: 10px;" onclick="pullFromGoogleSheet()">↓ Pull from Sheet</button>
+      </div>
+    </div>
+  </div>
 
-    let currentMainTab = 'tasks';
-    let currentTaskFilter = 'All';
-    let currentTaskTagFilter = 'All';
-    let currentGroceryCategory = 'All';
-    let currentHealthType = 'All';
+  <script>
+    let careItems = JSON.parse(localStorage.getItem('track_care') || '[]');
+    let haircutLog = JSON.parse(localStorage.getItem('track_haircut') || '{"lastCutDate": null}');
+
+    let currentMainTab = 'care';
     let currentCareFilter = 'All';
     let currentEditingCategory = null;
     let currentEditingId = null;
+    let autoSyncDebounceTimer = null;
+    let isSyncInProgress = false;
+
+    function persistAllCareData(triggerAutoSync = true) {
+      localStorage.setItem('track_care', JSON.stringify(careItems));
+      localStorage.setItem('track_haircut', JSON.stringify(haircutLog));
+
+      if (triggerAutoSync && localStorage.getItem('lifehub_sync_url') && localStorage.getItem('lifehub_sync_auto') !== 'off') {
+        if (autoSyncDebounceTimer) clearTimeout(autoSyncDebounceTimer);
+        autoSyncDebounceTimer = setTimeout(() => {
+          pushToGoogleSheet(true);
+        }, 2500);
+      }
+    }
+
+    function openSyncModal() {
+      const overlay = document.getElementById('syncModalOverlay');
+      document.getElementById('syncWebAppUrl').value = localStorage.getItem('lifehub_sync_url') || '';
+      document.getElementById('syncSecretPin').value = localStorage.getItem('lifehub_sync_pin') || '';
+      document.getElementById('syncAutoToggle').value = localStorage.getItem('lifehub_sync_auto') || 'on';
+      const lastSync = localStorage.getItem('lifehub_last_cloud_sync');
+      const statusEl = document.getElementById('syncModalStatus');
+      statusEl.innerText = lastSync
+        ? `Last synced: ${new Date(lastSync).toLocaleString()}`
+        : (localStorage.getItem('lifehub_sync_url') ? 'Connected — ready to sync' : 'Paste your Web App URL & PIN');
+      overlay.style.display = 'flex';
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModalOverlay').style.display = 'none';
+    }
+
+    function saveSyncSettings() {
+      const url = document.getElementById('syncWebAppUrl').value.trim();
+      const pin = document.getElementById('syncSecretPin').value.trim();
+      const auto = document.getElementById('syncAutoToggle').value;
+      localStorage.setItem('lifehub_sync_url', url);
+      localStorage.setItem('lifehub_sync_pin', pin);
+      localStorage.setItem('lifehub_sync_auto', auto);
+      document.getElementById('syncModalStatus').innerText = url ? 'Settings saved! Ready to sync.' : 'Sync URL cleared.';
+      updateBackupStatusBadge();
+    }
+
+    async function pushToGoogleSheet(silent = false) {
+      const url = (localStorage.getItem('lifehub_sync_url') || '').trim();
+      const pin = (localStorage.getItem('lifehub_sync_pin') || '').trim();
+      if (!url) {
+        if (!silent) alert('Please paste your Google Web App URL first.');
+        return;
+      }
+      const statusEl = document.getElementById('syncModalStatus');
+      if (isSyncInProgress) return;
+      isSyncInProgress = true;
+      if (!silent && statusEl) statusEl.innerText = 'Preparing sync...';
+
+      try {
+        const payloadStr = JSON.stringify({
+          careItems,
+          haircutLog,
+          syncedAt: new Date().toISOString()
+        });
+        const chunkSize = 4500;
+        const chunks = [];
+        for (let i = 0; i < payloadStr.length; i += chunkSize) {
+          chunks.push(payloadStr.slice(i, i + chunkSize));
+        }
+        if (chunks.length === 0) chunks.push('{}');
+
+        const sep = url.includes('?') ? '&' : '?';
+        for (let idx = 0; idx < chunks.length; idx++) {
+          if (!silent && statusEl) statusEl.innerText = `Syncing packet ${idx + 1} of ${chunks.length}...`;
+          const chunkUrl = `${url}${sep}pin=${encodeURIComponent(pin)}&action=chunk&idx=${idx}&total=${chunks.length}&data=${encodeURIComponent(chunks[idx])}`;
+          const res = await fetch(chunkUrl, { method: 'GET', redirect: 'follow' });
+          const rawText = await res.text();
+          let resJson = null;
+          try { resJson = JSON.parse(rawText); } catch (_) {}
+
+          if (!resJson) {
+            if (!silent && statusEl) statusEl.innerText = '❌ Check "Who has access: Anyone" & redeploy New version.';
+            return;
+          }
+          if (resJson.status === 'unauthorized') {
+            if (!silent && statusEl) statusEl.innerText = '❌ Wrong PIN — must match SECRET_PIN in Apps Script.';
+            return;
+          }
+          if (resJson.status === 'error') {
+            if (!silent && statusEl) statusEl.innerText = `❌ Sheet Error: ${resJson.message}`;
+            return;
+          }
+        }
+
+        const nowIso = new Date().toISOString();
+        localStorage.setItem('lifehub_last_cloud_sync', nowIso);
+        updateBackupStatusBadge();
+        if (!silent && statusEl) statusEl.innerText = `✓ Synced to Sheet (${new Date(nowIso).toLocaleTimeString()})!`;
+      } catch (err) {
+        if (!silent && statusEl) statusEl.innerText = `⚠️ Sync error (${err.message})`;
+      } finally {
+        isSyncInProgress = false;
+      }
+    }
+
+    async function pullFromGoogleSheet() {
+      const url = (localStorage.getItem('lifehub_sync_url') || '').trim();
+      const pin = (localStorage.getItem('lifehub_sync_pin') || '').trim();
+      if (!url) return alert('Please paste your Google Web App URL first.');
+      const statusEl = document.getElementById('syncModalStatus');
+      if (statusEl) statusEl.innerText = 'Pulling from Google Sheets...';
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}pin=${encodeURIComponent(pin)}`, { method: 'GET', redirect: 'follow' });
+        const parsed = JSON.parse(await res.text());
+        if (parsed.status === 'unauthorized') {
+          if (statusEl) statusEl.innerText = '❌ Wrong PIN.';
+          return;
+        }
+        if (parsed.status === 'empty') {
+          if (statusEl) statusEl.innerText = 'Sheet has no backup data yet — tap Push first.';
+          return;
+        }
+
+        const merge = (cur, inc) => {
+          if (!inc || !Array.isArray(inc)) return cur;
+          const map = new Map();
+          cur.forEach(i => map.set(String(i.id), i));
+          inc.forEach(i => map.set(String(i.id), i));
+          return Array.from(map.values());
+        };
+
+        careItems = merge(careItems, parsed.careItems);
+        if (parsed.haircutLog) haircutLog = parsed.haircutLog;
+
+        persistAllCareData(false);
+        const nowIso = new Date().toISOString();
+        localStorage.setItem('lifehub_last_cloud_sync', nowIso);
+        updateBackupStatusBadge();
+        render();
+        if (statusEl) statusEl.innerText = `✓ Pulled & merged (${new Date(nowIso).toLocaleTimeString()})`;
+      } catch (err) {
+        if (statusEl) statusEl.innerText = `⚠️ Pull failed (${err.message})`;
+      }
+    }
+
+    function updateBackupStatusBadge() {
+      const badgeEl = document.getElementById('backupStatusText');
+      if (!badgeEl) return;
+      const lastSync = localStorage.getItem('lifehub_last_cloud_sync');
+      const lastBackup = localStorage.getItem('lifehub_last_backup');
+      const latestIso = (lastSync && lastBackup) ? (lastSync > lastBackup ? lastSync : lastBackup) : (lastSync || lastBackup);
+      if (!latestIso) {
+        badgeEl.innerText = localStorage.getItem('lifehub_sync_url') ? '☁️ Ready' : '';
+        return;
+      }
+      const diffDays = Math.floor((Date.now() - new Date(latestIso).getTime()) / (1000 * 60 * 60 * 24));
+      const label = lastSync && (!lastBackup || lastSync >= lastBackup) ? 'Synced' : 'Backed up';
+      badgeEl.innerText = diffDays === 0 ? `${label} today` : `${label} ${diffDays}d ago`;
+    }
 
     function switchMainTab(tab) {
       currentMainTab = tab;
-      const tabMap = {
-        'tasks': { nav: 'tabNavTasks', sec: 'sectionTasks' },
-        'selfCare': { nav: 'tabNavSelfCare', sec: 'sectionSelfCare' },
-        'grocery': { nav: 'tabNavGrocery', sec: 'sectionGrocery' },
-        'chores': { nav: 'tabNavChores', sec: 'sectionChores' },
-        'care': { nav: 'tabNavCare', sec: 'sectionCare' },
-        'subs': { nav: 'tabNavSubs', sec: 'sectionSubs' },
-        'finance': { nav: 'tabNavFinance', sec: 'sectionFinance' },
-        'health': { nav: 'tabNavHealth', sec: 'sectionHealth' }
-      };
-
-      Object.keys(tabMap).forEach(k => {
-        const item = tabMap[k];
-        const navEl = document.getElementById(item.nav);
-        const secEl = document.getElementById(item.sec);
-        if (navEl) navEl.classList.toggle('active', tab === k);
-        if (secEl) secEl.style.display = (tab === k) ? 'block' : 'none';
-      });
+      document.getElementById('tabNavCare').classList.toggle('active', tab === 'care');
+      document.getElementById('tabNavHair').classList.toggle('active', tab === 'hair');
+      document.getElementById('sectionCare').style.display = (tab === 'care') ? 'block' : 'none';
+      document.getElementById('sectionHair').style.display = (tab === 'hair') ? 'block' : 'none';
       render();
     }
 
-    function filterTasks(h) { currentTaskFilter = h; render(); }
-    function filterTaskByTag(t) { currentTaskTagFilter = t; render(); }
-    function filterGroceryCategory(c) { currentGroceryCategory = c; render(); }
-    function filterHealthType(t) { currentHealthType = t; render(); }
-    function filterCareStatus(s) { currentCareFilter = s; render(); }
+    function filterCareStatus(s) {
+      currentCareFilter = s;
+      document.getElementById('filterCareAll').classList.toggle('active', s === 'All');
+      document.getElementById('filterCareInUse').classList.toggle('active', s === 'InUse');
+      document.getElementById('filterCareStock').classList.toggle('active', s === 'Stock');
+      document.getElementById('filterCareEmptied').classList.toggle('active', s === 'Emptied');
+      render();
+    }
 
     function exportData() {
-      const data = { tasks, groceryItems, healthRecords, chores, careItems, subscriptions, haircutLog, skinActives, spendRecords, exportDate: new Date().toISOString() };
+      const nowIso = new Date().toISOString();
+      localStorage.setItem('lifehub_last_backup', nowIso);
+      updateBackupStatusBadge();
+      const data = { careItems, haircutLog, exportDate: nowIso };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url;
-      a.download = `trackapp_life_hub_backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `trackapp_personal_care_backup_${nowIso.split('T')[0]}.json`;
       a.click(); URL.revokeObjectURL(url);
     }
 
@@ -494,259 +546,80 @@
           if (!confirm("Click 'OK' to merge without deleting local changes.")) return;
           const merge = (cur, inc) => {
             if (!inc || !Array.isArray(inc)) return cur;
-            const map = new Map(); cur.forEach(i => map.set(i.id, i)); inc.forEach(i => map.set(i.id, i)); return Array.from(map.values());
+            const map = new Map(); cur.forEach(i => map.set(String(i.id), i)); inc.forEach(i => map.set(String(i.id), i)); return Array.from(map.values());
           };
-          tasks = merge(tasks, parsed.tasks);
-          groceryItems = merge(groceryItems, parsed.groceryItems);
-          healthRecords = merge(healthRecords, parsed.healthRecords);
-          chores = merge(chores, parsed.chores);
           careItems = merge(careItems, parsed.careItems);
-          subscriptions = merge(subscriptions, parsed.subscriptions);
-          skinActives = merge(skinActives, parsed.skinActives);
-          spendRecords = merge(spendRecords, parsed.spendRecords);
           if (parsed.haircutLog) haircutLog = parsed.haircutLog;
 
-          localStorage.setItem('track_tasks', JSON.stringify(tasks));
-          localStorage.setItem('track_grocery', JSON.stringify(groceryItems));
-          localStorage.setItem('track_health', JSON.stringify(healthRecords));
-          localStorage.setItem('track_chores', JSON.stringify(chores));
-          localStorage.setItem('track_care', JSON.stringify(careItems));
-          localStorage.setItem('track_subs', JSON.stringify(subscriptions));
-          localStorage.setItem('track_haircut', JSON.stringify(haircutLog));
-          localStorage.setItem('track_skin_actives', JSON.stringify(skinActives));
-          localStorage.setItem('track_spend', JSON.stringify(spendRecords));
-          render(); alert('Life data merged successfully.');
+          persistAllCareData(false);
+          render(); alert('Personal Care & Hair data merged successfully.');
         } catch (err) { alert('Invalid backup file.'); }
       };
       reader.readAsText(file); event.target.value = '';
     }
 
-    // --- Task Actions ---
-    function saveTask() {
-      const title = document.getElementById('tTitle').value.trim();
-      if (!title) return alert('Enter task description');
-      tasks.unshift({ id: Date.now().toString(), title, tag: document.getElementById('tTag').value.trim().replace(/^#/, ''), notes: document.getElementById('tNotes').value.trim(), horizon: document.getElementById('tHorizon').value, dueDate: document.getElementById('tDate').value || null, completed: false });
-      localStorage.setItem('track_tasks', JSON.stringify(tasks));
-      document.getElementById('tTitle').value = ''; document.getElementById('tTag').value = ''; document.getElementById('tNotes').value = ''; document.getElementById('tDate').value = '';
-      render();
-    }
-    function toggleTask(id) { tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t); localStorage.setItem('track_tasks', JSON.stringify(tasks)); render(); }
-    function deleteTask(id) { tasks = tasks.filter(t => t.id !== id); localStorage.setItem('track_tasks', JSON.stringify(tasks)); render(); }
-
-    // --- Grocery Actions ---
-    function saveGroceryItem() {
-      const name = document.getElementById('gName').value.trim();
-      if (!name) return alert('Enter item name');
-      groceryItems.unshift({ id: Date.now().toString(), name, category: document.getElementById('gCategory').value, qty: document.getElementById('gQty').value.trim(), purchased: false });
-      localStorage.setItem('track_grocery', JSON.stringify(groceryItems));
-      document.getElementById('gName').value = ''; document.getElementById('gQty').value = ''; render();
-    }
-    function toggleGroceryItem(id) { groceryItems = groceryItems.map(g => g.id === id ? { ...g, purchased: !g.purchased } : g); localStorage.setItem('track_grocery', JSON.stringify(groceryItems)); render(); }
-    function deleteGroceryItem(id) { groceryItems = groceryItems.filter(g => g.id !== id); localStorage.setItem('track_grocery', JSON.stringify(groceryItems)); render(); }
-
-    // --- Health Actions ---
-    function saveHealthItem() {
-      const title = document.getElementById('hTitle').value.trim();
-      if (!title) return alert('Enter record title');
-      healthRecords.unshift({ id: Date.now().toString(), title, type: document.getElementById('hType').value, date: document.getElementById('hDate').value || new Date().toISOString().split('T')[0], location: document.getElementById('hLocation').value.trim(), notes: document.getElementById('hNotes').value.trim(), completed: false });
-      localStorage.setItem('track_health', JSON.stringify(healthRecords));
-      document.getElementById('hTitle').value = ''; document.getElementById('hDate').value = ''; document.getElementById('hLocation').value = ''; document.getElementById('hNotes').value = ''; render();
-    }
-    function toggleHealthComplete(id) { healthRecords = healthRecords.map(h => h.id === id ? { ...h, completed: !h.completed } : h); localStorage.setItem('track_health', JSON.stringify(healthRecords)); render(); }
-    function deleteHealthItem(id) { healthRecords = healthRecords.filter(h => h.id !== id); localStorage.setItem('track_health', JSON.stringify(healthRecords)); render(); }
-
-    // --- Chore Actions ---
-    function saveChore() {
-      const name = document.getElementById('chName').value.trim();
-      if (!name) return alert('Enter chore name');
-      chores.unshift({ id: Date.now().toString(), name, lastDone: document.getElementById('chDate').value || new Date().toISOString().split('T')[0], frequency: parseInt(document.getElementById('chFreq').value, 10) || 7 });
-      localStorage.setItem('track_chores', JSON.stringify(chores));
-      document.getElementById('chName').value = ''; render();
-    }
-    function markChoreDone(id) { chores = chores.map(c => c.id === id ? { ...c, lastDone: new Date().toISOString().split('T')[0] } : c); localStorage.setItem('track_chores', JSON.stringify(chores)); render(); }
-    function deleteChore(id) { chores = chores.filter(c => c.id !== id); localStorage.setItem('track_chores', JSON.stringify(chores)); render(); }
-
     // --- Personal Care Actions ---
     function saveCareItem() {
       const name = document.getElementById('cName').value.trim();
       if (!name) return alert('Enter product name');
-      careItems.unshift({ id: Date.now().toString(), name, category: document.getElementById('cCategory').value, price: parseFloat(document.getElementById('cPrice').value) || 0, dateBought: document.getElementById('cDateBought').value || new Date().toISOString().split('T')[0], dateOpened: document.getElementById('cDateOpened').value || null, paoMonths: parseInt(document.getElementById('cPaoMonths').value, 10) || null, dateFinished: null, needRestock: false });
-      localStorage.setItem('track_care', JSON.stringify(careItems));
-      document.getElementById('cName').value = ''; document.getElementById('cPrice').value = ''; document.getElementById('cDateBought').value = ''; document.getElementById('cDateOpened').value = ''; document.getElementById('cPaoMonths').value = ''; render();
+      careItems.unshift({
+        id: Date.now().toString(),
+        name,
+        category: document.getElementById('cCategory').value,
+        price: parseFloat(document.getElementById('cPrice').value) || 0,
+        dateBought: document.getElementById('cDateBought').value || new Date().toISOString().split('T')[0],
+        dateOpened: document.getElementById('cDateOpened').value || null,
+        paoMonths: parseInt(document.getElementById('cPaoMonths').value, 10) || null,
+        dateFinished: null,
+        needRestock: false
+      });
+      document.getElementById('cName').value = '';
+      document.getElementById('cPrice').value = '';
+      document.getElementById('cDateBought').value = '';
+      document.getElementById('cDateOpened').value = '';
+      document.getElementById('cPaoMonths').value = '';
+      render(); persistAllCareData();
     }
-    function toggleCareRestock(id) { careItems = careItems.map(c => c.id === id ? { ...c, needRestock: !c.needRestock } : c); localStorage.setItem('track_care', JSON.stringify(careItems)); render(); }
-    function markCareOpened(id) { careItems = careItems.map(c => c.id === id ? { ...c, dateOpened: new Date().toISOString().split('T')[0] } : c); localStorage.setItem('track_care', JSON.stringify(careItems)); render(); }
-    function markCareFinished(id) { careItems = careItems.map(c => c.id === id ? { ...c, dateOpened: c.dateOpened || new Date().toISOString().split('T')[0], dateFinished: new Date().toISOString().split('T')[0], needRestock: false } : c); localStorage.setItem('track_care', JSON.stringify(careItems)); render(); }
-    function deleteCare(id) { careItems = careItems.filter(c => c.id !== id); localStorage.setItem('track_care', JSON.stringify(careItems)); render(); }
-
-    // --- Subscription Actions ---
-    function saveSubscription() {
-      const name = document.getElementById('subName').value.trim();
-      if (!name) return alert('Enter service name');
-      subscriptions.unshift({ id: Date.now().toString(), name, cost: document.getElementById('subCost').value.trim(), renewalDate: document.getElementById('subDate').value || null, status: document.getElementById('subStatus').value, frequency: document.getElementById('subFreq').value, note: document.getElementById('subNote').value.trim() });
-      localStorage.setItem('track_subs', JSON.stringify(subscriptions));
-      document.getElementById('subName').value = ''; document.getElementById('subCost').value = ''; document.getElementById('subDate').value = ''; document.getElementById('subNote').value = ''; render();
+    function toggleCareRestock(id) { careItems = careItems.map(c => String(c.id) === String(id) ? { ...c, needRestock: !c.needRestock } : c); render(); persistAllCareData(); }
+    function markCareOpened(id) { careItems = careItems.map(c => String(c.id) === String(id) ? { ...c, dateOpened: new Date().toISOString().split('T')[0] } : c); render(); persistAllCareData(); }
+    function markCareFinished(id) { careItems = careItems.map(c => String(c.id) === String(id) ? { ...c, dateOpened: c.dateOpened || new Date().toISOString().split('T')[0], dateFinished: new Date().toISOString().split('T')[0], needRestock: false } : c); render(); persistAllCareData(); }
+    function deleteCare(id) {
+      if (!confirm('Delete this bottle?')) return;
+      careItems = careItems.filter(c => String(c.id) !== String(id));
+      render(); persistAllCareData();
     }
-    function deleteSub(id) { subscriptions = subscriptions.filter(s => s.id !== id); localStorage.setItem('track_subs', JSON.stringify(subscriptions)); render(); }
 
-    // --- Self-Care: Haircut Actions ---
+    // --- Haircut Actions ---
     function saveHaircutCustom() {
       const val = document.getElementById('hairDateInput').value;
       if (!val) return alert('Select date');
       haircutLog.lastCutDate = val;
-      localStorage.setItem('track_haircut', JSON.stringify(haircutLog));
       document.getElementById('hairDateInput').value = '';
-      render();
+      render(); persistAllCareData();
     }
     function cutHairToday() {
       haircutLog.lastCutDate = new Date().toISOString().split('T')[0];
-      localStorage.setItem('track_haircut', JSON.stringify(haircutLog));
-      render();
+      render(); persistAllCareData();
     }
 
-    // --- Self-Care: Skincare Actives Actions ---
-    function saveSkinActive() {
-      const name = document.getElementById('skinName').value.trim();
-      if (!name) return alert('Enter active product name');
-      skinActives.unshift({
-        id: Date.now().toString(),
-        name,
-        strength: document.getElementById('skinStrength').value.trim(),
-        category: document.getElementById('skinCat').value,
-        frequency: document.getElementById('skinFreq').value.trim(),
-        notes: document.getElementById('skinNotes').value.trim(),
-        history: {}
-      });
-      localStorage.setItem('track_skin_actives', JSON.stringify(skinActives));
-      document.getElementById('skinName').value = '';
-      document.getElementById('skinStrength').value = '';
-      document.getElementById('skinFreq').value = '';
-      document.getElementById('skinNotes').value = '';
-      render();
-    }
-
-    function markSkinDoneToday(id) {
-      const todayStr = new Date().toISOString().split('T')[0];
-      skinActives = skinActives.map(item => {
-        if (item.id === id) {
-          const hist = { ...(item.history || {}) };
-          hist[todayStr] = !hist[todayStr];
-          return { ...item, history: hist };
-        }
-        return item;
-      });
-      localStorage.setItem('track_skin_actives', JSON.stringify(skinActives));
-      render();
-    }
-
-    function toggleHabitDate(id, dateStr) {
-      skinActives = skinActives.map(item => {
-        if (item.id === id) {
-          const hist = { ...(item.history || {}) };
-          if (hist[dateStr]) delete hist[dateStr]; else hist[dateStr] = true;
-          return { ...item, history: hist };
-        }
-        return item;
-      });
-      localStorage.setItem('track_skin_actives', JSON.stringify(skinActives));
-      render();
-    }
-    function deleteSkinActive(id) {
-      if (!confirm('Delete this skincare routine?')) return;
-      skinActives = skinActives.filter(i => i.id !== id);
-      localStorage.setItem('track_skin_actives', JSON.stringify(skinActives));
-      render();
-    }
-
-    // --- Finance Actions ---
-    function saveSpendRecord() {
-      const title = document.getElementById('spendTitle').value.trim();
-      const amount = parseFloat(document.getElementById('spendAmount').value);
-      if (!title || isNaN(amount) || amount <= 0) return alert('Enter valid details');
-      spendRecords.unshift({ id: Date.now().toString(), title, platform: document.getElementById('spendPlatform').value, amount, date: document.getElementById('spendDate').value || new Date().toISOString().split('T')[0] });
-      localStorage.setItem('track_spend', JSON.stringify(spendRecords));
-      document.getElementById('spendTitle').value = ''; document.getElementById('spendAmount').value = ''; document.getElementById('spendDate').value = ''; render();
-    }
-    function deleteSpendRecord(id) { spendRecords = spendRecords.filter(s => s.id !== id); localStorage.setItem('track_spend', JSON.stringify(spendRecords)); render(); }
-
-    // --- Universal Edit Modal Handlers ---
+    // --- Edit Modal Handlers ---
     function openEditModal(category, id) {
       currentEditingCategory = category; currentEditingId = id;
       const modal = document.getElementById('editModalOverlay');
       const content = document.getElementById('editModalContent');
       const title = document.getElementById('editModalTitle');
 
-      if (category === 'task') {
-        const t = tasks.find(x => x.id === id); if (!t) return;
-        title.innerText = 'Edit Task';
-        content.innerHTML = `
-          <div class="input-group"><label>Task Description</label><input type="text" id="edit_tTitle" value="${t.title}" /></div>
-          <div class="row">
-            <div class="input-group"><label>Tag</label><input type="text" id="edit_tTag" value="${t.tag || ''}" /></div>
-            <div class="input-group"><label>Horizon</label><select id="edit_tHorizon"><option value="Today" ${t.horizon==='Today'?'selected':''}>Today</option><option value="Week" ${t.horizon==='Week'?'selected':''}>This Week</option><option value="Month" ${t.horizon==='Month'?'selected':''}>This Month</option></select></div>
-            <div class="input-group"><label>Due Date</label><input type="date" id="edit_tDate" value="${t.dueDate || ''}" /></div>
-          </div>
-          <div class="input-group"><label>Notes</label><input type="text" id="edit_tNotes" value="${t.notes || ''}" /></div>
-        `;
-      } else if (category === 'skin') {
-        const sk = skinActives.find(x => x.id === id); if (!sk) return;
-        title.innerText = 'Edit Skincare Active';
-        content.innerHTML = `
-          <div class="row">
-            <div class="input-group" style="flex: 2;"><label>Product Name</label><input type="text" id="edit_skinName" value="${sk.name}" /></div>
-            <div class="input-group" style="flex: 1;"><label>Strength / Tag</label><input type="text" id="edit_skinStrength" value="${sk.strength || ''}" /></div>
-          </div>
-          <div class="row">
-            <div class="input-group" style="flex: 1.2;"><label>Category</label><select id="edit_skinCat"><option value="Retinol / Treatment" ${sk.category==='Retinol / Treatment'?'selected':''}>Retinol / Treatment</option><option value="Chemical Exfoliant" ${sk.category==='Chemical Exfoliant'?'selected':''}>Chemical Exfoliant</option><option value="Physical Scrub" ${sk.category==='Physical Scrub'?'selected':''}>Physical Scrub</option><option value="Soothing / Mask" ${sk.category==='Soothing / Mask'?'selected':''}>Soothing / Mask</option><option value="Other" ${sk.category==='Other'?'selected':''}>Other</option></select></div>
-            <div class="input-group" style="flex: 1.2;"><label>Target Frequency</label><input type="text" id="edit_skinFreq" value="${sk.frequency || ''}" /></div>
-          </div>
-          <div class="input-group"><label>Tolerance & Notes</label><input type="text" id="edit_skinNotes" value="${sk.notes || ''}" /></div>
-        `;
-      } else if (category === 'haircut') {
+      if (category === 'haircut') {
         title.innerText = 'Edit Haircut Record';
         content.innerHTML = `
           <div class="input-group"><label>Last Cut Date</label><input type="date" id="edit_hairDate" value="${haircutLog.lastCutDate || ''}" /></div>
         `;
-      } else if (category === 'grocery') {
-        const g = groceryItems.find(x => x.id === id); if (!g) return;
-        title.innerText = 'Edit Grocery Item';
-        content.innerHTML = `
-          <div class="row">
-            <div class="input-group" style="flex: 2;"><label>Item Name</label><input type="text" id="edit_gName" value="${g.name}" /></div>
-            <div class="input-group" style="flex: 1;"><label>Category</label><select id="edit_gCategory"><option value="Produce" ${g.category==='Produce'?'selected':''}>Produce</option><option value="Pantry" ${g.category==='Pantry'?'selected':''}>Pantry</option><option value="Household" ${g.category==='Household'?'selected':''}>Household</option><option value="Other" ${g.category==='Other'?'selected':''}>Other</option></select></div>
-          </div>
-          <div class="input-group"><label>Quantity</label><input type="text" id="edit_gQty" value="${g.qty || ''}" /></div>
-        `;
-      } else if (category === 'health') {
-        const h = healthRecords.find(x => x.id === id); if (!h) return;
-        title.innerText = 'Edit Health Record';
-        content.innerHTML = `
-          <div class="row">
-            <div class="input-group" style="flex: 2;"><label>Event Name</label><input type="text" id="edit_hTitle" value="${h.title}" /></div>
-            <div class="input-group" style="flex: 1;"><label>Type</label><select id="edit_hType"><option value="Appointment" ${h.type==='Appointment'?'selected':''}>Appointment</option><option value="Vaccination" ${h.type==='Vaccination'?'selected':''}>Vaccination</option></select></div>
-          </div>
-          <div class="row">
-            <div class="input-group"><label>Date</label><input type="date" id="edit_hDate" value="${h.date || ''}" /></div>
-            <div class="input-group"><label>Location</label><input type="text" id="edit_hLocation" value="${h.location || ''}" /></div>
-          </div>
-          <div class="input-group"><label>Notes</label><input type="text" id="edit_hNotes" value="${h.notes || ''}" /></div>
-        `;
-      } else if (category === 'chore') {
-        const ch = chores.find(x => x.id === id); if (!ch) return;
-        title.innerText = 'Edit Chore';
-        content.innerHTML = `
-          <div class="input-group"><label>Chore Name</label><input type="text" id="edit_chName" value="${ch.name}" /></div>
-          <div class="row">
-            <div class="input-group"><label>Last Done</label><input type="date" id="edit_chDate" value="${ch.lastDone || ''}" /></div>
-            <div class="input-group"><label>Repeat Every</label><select id="edit_chFreq"><option value="7" ${ch.frequency===7?'selected':''}>7 Days</option><option value="14" ${ch.frequency===14?'selected':''}>14 Days</option><option value="30" ${ch.frequency===30?'selected':''}>30 Days</option></select></div>
-          </div>
-        `;
       } else if (category === 'care') {
-        const c = careItems.find(x => x.id === id); if (!c) return;
+        const c = careItems.find(x => String(x.id) === String(id)); if (!c) return;
         title.innerText = 'Edit Care Bottle';
         content.innerHTML = `
           <div class="row">
-            <div class="input-group" style="flex: 2;"><label>Product Name</label><input type="text" id="edit_cName" value="${c.name}" /></div>
+            <div class="input-group" style="flex: 2;"><label>Product Name</label><input type="text" id="edit_cName" value="${(c.name || '').replace(/"/g, '&quot;')}" /></div>
             <div class="input-group" style="flex: 1;"><label>Category</label><select id="edit_cCategory"><option value="Skincare" ${c.category==='Skincare'?'selected':''}>Skincare</option><option value="Haircare" ${c.category==='Haircare'?'selected':''}>Haircare</option><option value="Body & Bath" ${c.category==='Body & Bath'?'selected':''}>Body & Bath</option><option value="Other" ${c.category==='Other'?'selected':''}>Other</option></select></div>
           </div>
           <div class="row">
@@ -757,114 +630,198 @@
             <div class="input-group"><label>Bought Date</label><input type="date" id="edit_cDateBought" value="${c.dateBought || ''}" /></div>
             <div class="input-group"><label>Opened Date</label><input type="date" id="edit_cDateOpened" value="${c.dateOpened || ''}" /></div>
           </div>
-        `;
-      } else if (category === 'sub') {
-        const s = subscriptions.find(x => x.id === id); if (!s) return;
-        title.innerText = 'Edit Subscription';
-        content.innerHTML = `
-          <div class="input-group"><label>Service Name</label><input type="text" id="edit_subName" value="${s.name}" /></div>
-          <div class="row">
-            <div class="input-group"><label>Cost (฿)</label><input type="text" id="edit_subCost" value="${s.cost || ''}" /></div>
-            <div class="input-group"><label>Status</label><select id="edit_subStatus"><option value="Active" ${s.status === 'Active' ? 'selected' : ''}>Active</option><option value="Cancelled" ${s.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option></select></div>
-          </div>
-          <div class="row">
-            <div class="input-group"><label>Frequency</label><select id="edit_subFreq"><option value="Monthly" ${s.frequency === 'Monthly' ? 'selected' : ''}>Monthly</option><option value="Yearly" ${s.frequency === 'Yearly' ? 'selected' : ''}>Yearly</option></select></div>
-            <div class="input-group"><label>Renewal / Expiry Date</label><input type="date" id="edit_subDate" value="${s.renewalDate || ''}" /></div>
-          </div>
-          <div class="input-group"><label>Cancel-Before Note</label><input type="text" id="edit_subNote" value="${s.note || ''}" /></div>
-        `;
-      } else if (category === 'spend') {
-        const sp = spendRecords.find(x => x.id === id); if (!sp) return;
-        title.innerText = 'Edit Entertainment Expense';
-        content.innerHTML = `
-          <div class="input-group"><label>Item Name</label><input type="text" id="edit_spendTitle" value="${sp.title}" /></div>
-          <div class="row">
-            <div class="input-group"><label>Platform</label><select id="edit_spendPlatform"><option value="Lezhin Comics" ${sp.platform === 'Lezhin Comics' ? 'selected' : ''}>Lezhin Comics</option><option value="Steam" ${sp.platform === 'Steam' ? 'selected' : ''}>Steam</option><option value="Nintendo eShop" ${sp.platform === 'Nintendo eShop' ? 'selected' : ''}>Nintendo eShop</option><option value="Other" ${sp.platform === 'Other' ? 'selected' : ''}>Other</option></select></div>
-            <div class="input-group"><label>Cost (฿)</label><input type="number" id="edit_spendAmount" value="${sp.amount}" /></div>
-          </div>
-          <div class="input-group"><label>Date</label><input type="date" id="edit_spendDate" value="${sp.date}" /></div>
+          <div class="input-group"><label>Emptied Date (Optional)</label><input type="date" id="edit_cDateFinished" value="${c.dateFinished || ''}" /></div>
         `;
       }
       modal.style.display = 'flex';
     }
 
-    function closeEditModal() { document.getElementById('editModalOverlay').style.display = 'none'; currentEditingCategory = null; currentEditingId = null; }
+    function closeEditModal() {
+      document.getElementById('editModalOverlay').style.display = 'none';
+      currentEditingCategory = null;
+      currentEditingId = null;
+    }
 
     function saveItemEdit() {
       if (!currentEditingCategory) return;
-      if (currentEditingCategory === 'task') {
-        tasks = tasks.map(t => t.id === currentEditingId ? { ...t, title: document.getElementById('edit_tTitle').value.trim(), tag: document.getElementById('edit_tTag').value.trim().replace(/^#/, ''), horizon: document.getElementById('edit_tHorizon').value, dueDate: document.getElementById('edit_tDate').value || null, notes: document.getElementById('edit_tNotes').value.trim() } : t);
-        localStorage.setItem('track_tasks', JSON.stringify(tasks));
-      } else if (currentEditingCategory === 'skin') {
-        skinActives = skinActives.map(sk => sk.id === currentEditingId ? { ...sk, name: document.getElementById('edit_skinName').value.trim(), strength: document.getElementById('edit_skinStrength').value.trim(), category: document.getElementById('edit_skinCat').value, frequency: document.getElementById('edit_skinFreq').value.trim(), notes: document.getElementById('edit_skinNotes').value.trim() } : sk);
-        localStorage.setItem('track_skin_actives', JSON.stringify(skinActives));
-      } else if (currentEditingCategory === 'haircut') {
+      if (currentEditingCategory === 'haircut') {
         haircutLog.lastCutDate = document.getElementById('edit_hairDate').value || null;
-        localStorage.setItem('track_haircut', JSON.stringify(haircutLog));
-      } else if (currentEditingCategory === 'grocery') {
-        groceryItems = groceryItems.map(g => g.id === currentEditingId ? { ...g, name: document.getElementById('edit_gName').value.trim(), category: document.getElementById('edit_gCategory').value, qty: document.getElementById('edit_gQty').value.trim() } : g);
-        localStorage.setItem('track_grocery', JSON.stringify(groceryItems));
-      } else if (currentEditingCategory === 'health') {
-        healthRecords = healthRecords.map(h => h.id === currentEditingId ? { ...h, title: document.getElementById('edit_hTitle').value.trim(), type: document.getElementById('edit_hType').value, date: document.getElementById('edit_hDate').value, location: document.getElementById('edit_hLocation').value.trim(), notes: document.getElementById('edit_hNotes').value.trim() } : h);
-        localStorage.setItem('track_health', JSON.stringify(healthRecords));
-      } else if (currentEditingCategory === 'chore') {
-        chores = chores.map(c => c.id === currentEditingId ? { ...c, name: document.getElementById('edit_chName').value.trim(), lastDone: document.getElementById('edit_chDate').value, frequency: parseInt(document.getElementById('edit_chFreq').value, 10) || 7 } : c);
-        localStorage.setItem('track_chores', JSON.stringify(chores));
       } else if (currentEditingCategory === 'care') {
-        careItems = careItems.map(c => c.id === currentEditingId ? { ...c, name: document.getElementById('edit_cName').value.trim(), category: document.getElementById('edit_cCategory').value, price: parseFloat(document.getElementById('edit_cPrice').value) || 0, paoMonths: parseInt(document.getElementById('edit_cPaoMonths').value, 10) || null, dateBought: document.getElementById('edit_cDateBought').value || c.dateBought, dateOpened: document.getElementById('edit_cDateOpened').value || null } : c);
-        localStorage.setItem('track_care', JSON.stringify(careItems));
-      } else if (currentEditingCategory === 'sub') {
-        subscriptions = subscriptions.map(s => s.id === currentEditingId ? { ...s, name: document.getElementById('edit_subName').value.trim(), cost: document.getElementById('edit_subCost').value.trim(), status: document.getElementById('edit_subStatus').value, frequency: document.getElementById('edit_subFreq').value, renewalDate: document.getElementById('edit_subDate').value, note: document.getElementById('edit_subNote').value.trim() } : s);
-        localStorage.setItem('track_subs', JSON.stringify(subscriptions));
-      } else if (currentEditingCategory === 'spend') {
-        spendRecords = spendRecords.map(sp => sp.id === currentEditingId ? { ...sp, title: document.getElementById('edit_spendTitle').value.trim(), platform: document.getElementById('edit_spendPlatform').value, amount: parseFloat(document.getElementById('edit_spendAmount').value) || 0, date: document.getElementById('edit_spendDate').value } : sp);
-        localStorage.setItem('track_spend', JSON.stringify(spendRecords));
+        careItems = careItems.map(c => String(c.id) === String(currentEditingId) ? {
+          ...c,
+          name: document.getElementById('edit_cName').value.trim(),
+          category: document.getElementById('edit_cCategory').value,
+          price: parseFloat(document.getElementById('edit_cPrice').value) || 0,
+          paoMonths: parseInt(document.getElementById('edit_cPaoMonths').value, 10) || null,
+          dateBought: document.getElementById('edit_cDateBought').value || c.dateBought,
+          dateOpened: document.getElementById('edit_cDateOpened').value || null,
+          dateFinished: document.getElementById('edit_cDateFinished').value || null
+        } : c);
       }
-      closeEditModal(); render();
+      closeEditModal(); render(); persistAllCareData();
     }
 
-    function getWeekDates() {
-      const curr = new Date(); const week = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(curr); d.setDate(curr.getDate() - i);
-        week.push({ dateStr: d.toISOString().split('T')[0], dayLabel: d.toLocaleDateString('en-US', { weekday: 'short' }), dayNum: String(d.getDate()).padStart(2, '0') });
+    let selectedCareYear = String(new Date().getFullYear());
+    let showMonthlyCostGrid = false;
+    const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function changeCareYearScope(yr) {
+      selectedCareYear = yr;
+      render();
+    }
+
+    function toggleMonthlyCostBreakdown() {
+      showMonthlyCostGrid = !showMonthlyCostGrid;
+      const grid = document.getElementById('monthlyCostBreakdownGrid');
+      const btn = document.getElementById('btnToggleMonthlyGrid');
+      if (grid) grid.style.display = showMonthlyCostGrid ? 'grid' : 'none';
+      if (btn) btn.innerText = showMonthlyCostGrid ? '✕ Hide' : '📊 Monthly';
+      render();
+    }
+
+    function getCareItemMonthlyInfo(c) {
+      const price = parseFloat(c.price) || 0;
+      if (price <= 0) return { monthsUsed: 0, monthlyRate: 0, isEstimate: false };
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      if (c.dateOpened) {
+        const start = new Date(c.dateOpened + 'T00:00:00');
+        const end = new Date((c.dateFinished || todayStr) + 'T00:00:00');
+        const diffDays = Math.max(1, Math.round((end - start) / (1000 * 60 * 60 * 24)));
+        const monthsUsed = Math.max(1, Math.round((diffDays / 30.4375) * 10) / 10);
+        return {
+          monthsUsed,
+          monthlyRate: price / monthsUsed,
+          isEstimate: !c.dateFinished
+        };
       }
-      return week;
+      if (c.paoMonths && c.paoMonths > 0) {
+        return {
+          monthsUsed: c.paoMonths,
+          monthlyRate: price / c.paoMonths,
+          isEstimate: true
+        };
+      }
+      return { monthsUsed: 1, monthlyRate: price, isEstimate: true };
     }
 
     function render() {
       const search = (document.getElementById('globalSearch')?.value || '').toLowerCase().trim();
+      const currentYr = String(new Date().getFullYear());
 
-      // 1. Tasks
-      const taskContainer = document.getElementById('taskListContainer');
-      const tagPillBar = document.getElementById('taskTagPillBar');
-      const taskTags = Array.from(new Set(tasks.map(t => (t.tag || '').trim()).filter(Boolean)));
-      if (tagPillBar) {
-        tagPillBar.style.display = taskTags.length > 0 ? 'flex' : 'none';
-        tagPillBar.innerHTML = `<div class="shelf-pill ${currentTaskTagFilter === 'All' ? 'active' : ''}" onclick="filterTaskByTag('All')">All Tags</div>` + taskTags.map(tag => `<div class="shelf-pill ${currentTaskTagFilter === tag ? 'active' : ''}" onclick="filterTaskByTag('${tag}')">#${tag}</div>`).join('');
+      // Populate year selector from item dates
+      const yearsSet = new Set([currentYr]);
+      careItems.forEach(c => {
+        [c.dateBought, c.dateOpened, c.dateFinished].forEach(d => {
+          if (d && d.length >= 4) yearsSet.add(d.slice(0, 4));
+        });
+      });
+      const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+      const yearSel = document.getElementById('careYearSelect');
+      if (yearSel) {
+        yearSel.innerHTML = sortedYears.map(yr => `<option value="${yr}" ${selectedCareYear === yr ? 'selected' : ''}>Year ${yr}</option>`).join('') +
+          `<option value="all" ${selectedCareYear === 'all' ? 'selected' : ''}>All Years</option>`;
       }
-      const filteredTasks = tasks.filter(t => (currentTaskFilter === 'All' || t.horizon === currentTaskFilter) && (currentTaskTagFilter === 'All' || t.tag === currentTaskTagFilter) && (!search || t.title.toLowerCase().includes(search)));
-      taskContainer.innerHTML = filteredTasks.length === 0 ? `<div class="empty-state">No tasks found.</div>` : filteredTasks.map(t => `
-        <div class="item-card" style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div style="display:flex; gap:10px; flex:1;">
-            <input type="checkbox" style="width:18px; height:18px; margin-top:3px;" ${t.completed ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+
+      // 1. Personal Care Whole-Year & Monthly Amortized Cost Calculation
+      const isAllYears = selectedCareYear === 'all';
+      const targetYearNum = isAllYears ? Number(currentYr) : Number(selectedCareYear);
+      const monthlyTotals = new Array(12).fill(0);
+      let yearPurchaseTotal = 0;
+
+      careItems.forEach(c => {
+        const price = parseFloat(c.price) || 0;
+        if (price <= 0) return;
+        const refDate = c.dateBought || c.dateOpened || '';
+        if (isAllYears || !refDate || refDate.startsWith(selectedCareYear)) {
+          yearPurchaseTotal += price;
+        }
+
+        // Amortize monthly cost across the months the product is used
+        const info = getCareItemMonthlyInfo(c);
+        const startStr = c.dateOpened || c.dateBought;
+        if (!startStr) return;
+        const startD = new Date(startStr + 'T00:00:00');
+        const spanMonths = Math.max(1, Math.round(info.monthsUsed));
+        const perMonthShare = price / spanMonths;
+
+        for (let mOffset = 0; mOffset < spanMonths; mOffset++) {
+          const d = new Date(startD.getFullYear(), startD.getMonth() + mOffset, 1);
+          if (isAllYears || d.getFullYear() === targetYearNum) {
+            monthlyTotals[d.getMonth()] += perMonthShare;
+          }
+        }
+      });
+
+      const activeMonthCount = monthlyTotals.filter(v => v > 0).length || 1;
+      const avgMonthlyCost = monthlyTotals.reduce((a, b) => a + b, 0) / activeMonthCount;
+
+      document.getElementById('careYearTotalLabel').innerText = isAllYears ? 'All-Time Total' : `${selectedCareYear} Total Spent`;
+      document.getElementById('careSkincareTotalVal').innerText = `฿${Math.round(yearPurchaseTotal).toLocaleString()}`;
+      document.getElementById('careMonthlyAvgLabel').innerText = isAllYears ? 'Avg Monthly Burn' : `${selectedCareYear} Avg / Mo`;
+      document.getElementById('careAllTotalVal').innerText = `฿${Math.round(avgMonthlyCost).toLocaleString()}/mo`;
+
+      const monthlyGridEl = document.getElementById('monthlyCostBreakdownGrid');
+      if (monthlyGridEl) {
+        monthlyGridEl.innerHTML = shortMonths.map((mName, idx) => {
+          const val = Math.round(monthlyTotals[idx]);
+          return `
+            <div class="monthly-cost-cell ${val > 0 ? 'has-cost' : ''}">
+              <div class="monthly-cost-m">${mName}</div>
+              <div class="monthly-cost-v">${val > 0 ? `฿${val.toLocaleString()}` : '—'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const careContainer = document.getElementById('careListContainer');
+      const lowItems = careItems.filter(c => c.needRestock && !c.dateFinished);
+      const alertBox = document.getElementById('careRestockAlertBox');
+      const alertList = document.getElementById('careRestockList');
+      if (alertBox && alertList) {
+        alertBox.style.display = lowItems.length > 0 ? 'block' : 'none';
+        alertList.innerHTML = lowItems.map(item => `<strong>• ${item.name}</strong> (${item.category})`).join('<br>');
+      }
+
+      const filteredCare = careItems.filter(c => {
+        if (search && !(c.name || '').toLowerCase().includes(search) && !(c.category || '').toLowerCase().includes(search)) return false;
+        if (currentCareFilter === 'InUse') return !!c.dateOpened && !c.dateFinished;
+        if (currentCareFilter === 'Stock') return !c.dateOpened && !c.dateFinished;
+        if (currentCareFilter === 'Emptied') return !!c.dateFinished;
+        return true;
+      });
+
+      careContainer.innerHTML = filteredCare.length === 0 ? `<div class="empty-state">No care products in this view.</div>` : filteredCare.map(c => {
+        const mInfo = getCareItemMonthlyInfo(c);
+        const monthlyBadge = (c.price && mInfo.monthlyRate > 0)
+          ? `<span class="badge badge-sage">฿${Math.round(mInfo.monthlyRate).toLocaleString()}/mo (${mInfo.monthsUsed}m${mInfo.isEstimate ? ' est.' : ''})</span>`
+          : '';
+        return `
+        <div class="item-card">
+          <div class="item-header">
             <div>
-              <div class="item-title ${t.completed ? 'task-completed' : ''}">${t.title}</div>
-              <div style="font-size:0.74rem; color:var(--text-muted); margin-top:3px; display:flex; gap:6px;">
-                <span class="badge badge-gray">${t.horizon}</span>
-                ${t.tag ? `<span class="badge badge-lavender">#${t.tag}</span>` : ''}
-                ${t.dueDate ? `<span>Due: ${t.dueDate}</span>` : ''}
+              <div class="item-title ${c.dateFinished ? 'task-completed' : ''}">${c.name}</div>
+              <div style="margin-top:4px; display:flex; gap:4px; flex-wrap:wrap;">
+                <span class="badge badge-lavender">${c.category}</span>
+                ${c.price ? `<span class="badge badge-rose">฿${Number(c.price).toLocaleString()}</span>` : ''}
+                ${monthlyBadge}
+                ${c.paoMonths ? `<span class="badge badge-gray">PAO: ${c.paoMonths}M</span>` : ''}
+                ${c.dateBought ? `<span class="badge badge-gray">Bought ${c.dateBought}</span>` : ''}
+                ${c.dateFinished ? `<span class="badge badge-sage">✓ Emptied ${c.dateFinished}</span>` : (c.dateOpened ? `<span class="badge badge-blue">🧴 Opened ${c.dateOpened}</span>` : `<span class="badge badge-butter">⏳ Unopened Stock</span>`)}
               </div>
-              ${t.notes ? `<div class="item-notes">${t.notes}</div>` : ''}
             </div>
           </div>
-          <div class="card-actions" style="margin-top:0;">
-            <button class="btn-action" onclick="openEditModal('task', '${t.id}')">✏️</button>
-            <button class="btn-action btn-delete" onclick="deleteTask('${t.id}')">✕</button>
+          <div class="card-actions">
+            ${!c.dateOpened && !c.dateFinished ? `<button class="btn-action btn-edit" onclick="markCareOpened('${c.id}')">🧴 Open</button>` : ''}
+            ${!c.dateFinished ? `<button class="btn-action ${c.needRestock ? 'btn-orange' : ''}" onclick="toggleCareRestock('${c.id}')">${c.needRestock ? '🚨 Low Stock' : '⚠️ Mark Low'}</button>` : ''}
+            ${!c.dateFinished ? `<button class="btn-action btn-own" onclick="markCareFinished('${c.id}')">✓ Empty</button>` : ''}
+            <button class="btn-action btn-edit" onclick="openEditModal('care', '${c.id}')">✏️</button>
+            <button class="btn-action btn-delete" onclick="deleteCare('${c.id}')">✕</button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
 
-      // 2. Self-Care: Haircut & Skincare Habits
+      // 2. Haircut Tracker
       const hairContainer = document.getElementById('haircutStatusContainer');
       const lastDate = haircutLog.lastCutDate;
       let daysAgoText = 'No haircut logged yet.';
@@ -882,190 +839,15 @@
       hairContainer.innerHTML = `
         <div class="item-card" style="text-align: center; padding: 20px 16px;">
           <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase;">Haircut Cadence Status</div>
-          <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: ${daysDiff > 45 ? '#a34848' : '#35302a'};">${daysAgoText}</div>
+          <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; color: ${daysDiff > 45 ? 'var(--mac-coral)' : 'var(--text-main)'};">${daysAgoText}</div>
           <div style="display: flex; gap: 8px; justify-content: center;">
             <button class="btn-action btn-own" style="padding: 8px 16px;" onclick="cutHairToday()">✂️ Cut Hair Today</button>
-            <button class="btn-action" style="padding: 8px 14px;" onclick="openEditModal('haircut', null)">✏️ Edit Date</button>
+            <button class="btn-action btn-edit" style="padding: 8px 14px;" onclick="openEditModal('haircut', null)">✏️ Edit Date</button>
           </div>
         </div>`;
-
-      const skinContainer = document.getElementById('skinListContainer');
-      const weekDays = getWeekDates();
-      const todayDateStr = new Date().toISOString().split('T')[0];
-
-      skinContainer.innerHTML = skinActives.length === 0 ? `<div class="empty-state">No skincare actives added to routine yet.</div>` : skinActives.map(item => {
-        const hist = item.history || {};
-        const isDoneToday = !!hist[todayDateStr];
-        return `
-          <div class="item-card">
-            <div class="item-header">
-              <div>
-                <div class="item-title">${item.name}</div>
-                <div style="margin-top: 4px; display: flex; gap: 5px; flex-wrap: wrap; align-items: center;">
-                  <span class="badge badge-lavender">${item.category}</span>
-                  ${item.strength ? `<span class="badge badge-blue">${item.strength}</span>` : ''}
-                  ${item.frequency ? `<span class="badge badge-butter">🗓️ ${item.frequency}</span>` : ''}
-                </div>
-              </div>
-              <div class="card-actions" style="margin-top:0;">
-                <button class="btn-action" onclick="openEditModal('skin', '${item.id}')">✏️</button>
-                <button class="btn-action btn-delete" onclick="deleteSkinActive('${item.id}')">✕</button>
-              </div>
-            </div>
-
-            ${item.notes ? `<div class="item-notes">${item.notes}</div>` : ''}
-
-            <!-- 7-Day Rolling Progress Bar -->
-            <div class="habit-week-row">
-              ${weekDays.map(day => {
-                const isDone = !!hist[day.dateStr];
-                return `
-                  <div class="habit-day-box" onclick="toggleHabitDate('${item.id}', '${day.dateStr}')" title="Tap to toggle ${day.dateStr}">
-                    <span class="habit-day-label">${day.dayLabel}</span>
-                    <div class="habit-dot ${isDone ? 'done' : ''}">${isDone ? '✓' : day.dayNum}</div>
-                  </div>`;
-              }).join('')}
-            </div>
-
-            <div class="card-actions" style="margin-top: 10px;">
-              <button class="btn-action ${isDoneToday ? 'btn-action' : 'btn-own'}" style="width: 100%; padding: 8px; text-align: center;" onclick="markSkinDoneToday('${item.id}')">
-                ${isDoneToday ? '✓ Done Today (Tap to undo)' : '🧴 Done Today'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // 3. Grocery
-      const groceryContainer = document.getElementById('groceryListContainer');
-      const filteredGrocery = groceryItems.filter(g => (currentGroceryCategory === 'All' || g.category === currentGroceryCategory) && (!search || g.name.toLowerCase().includes(search)));
-      groceryContainer.innerHTML = filteredGrocery.length === 0 ? `<div class="empty-state">No grocery items.</div>` : filteredGrocery.map(g => `
-        <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <input type="checkbox" style="width:18px; height:18px;" ${g.purchased ? 'checked' : ''} onchange="toggleGroceryItem('${g.id}')" />
-            <div>
-              <div class="item-title ${g.purchased ? 'task-completed' : ''}">${g.name} ${g.qty ? `(${g.qty})` : ''}</div>
-              <span class="badge badge-sage">${g.category}</span>
-            </div>
-          </div>
-          <div class="card-actions" style="margin-top:0;">
-            <button class="btn-action" onclick="openEditModal('grocery', '${g.id}')">✏️</button>
-            <button class="btn-action btn-delete" onclick="deleteGroceryItem('${g.id}')">✕</button>
-          </div>
-        </div>`).join('');
-
-      // 4. Chores
-      const choreContainer = document.getElementById('choreListContainer');
-      const filteredChores = chores.filter(c => !search || c.name.toLowerCase().includes(search));
-      choreContainer.innerHTML = filteredChores.length === 0 ? `<div class="empty-state">No chores logged.</div>` : filteredChores.map(c => `
-        <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div class="item-title">${c.name}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">Last: ${c.lastDone || 'Never'} (Every ${c.frequency}d)</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-action btn-own" onclick="markChoreDone('${c.id}')">✓ Done</button>
-            <button class="btn-action" onclick="openEditModal('chore', '${c.id}')">✏️</button>
-            <button class="btn-action btn-delete" onclick="deleteChore('${c.id}')">✕</button>
-          </div>
-        </div>`).join('');
-
-      // 5. Personal Care
-      const careContainer = document.getElementById('careListContainer');
-      const lowItems = careItems.filter(c => c.needRestock && !c.dateFinished);
-      const alertBox = document.getElementById('careRestockAlertBox');
-      const alertList = document.getElementById('careRestockList');
-      if (alertBox && alertList) {
-        alertBox.style.display = lowItems.length > 0 ? 'block' : 'none';
-        alertList.innerHTML = lowItems.map(item => `<strong>• ${item.name}</strong> (${item.category})`).join('<br>');
-      }
-
-      const filteredCare = careItems.filter(c => !search || c.name.toLowerCase().includes(search));
-      careContainer.innerHTML = filteredCare.length === 0 ? `<div class="empty-state">No care items.</div>` : filteredCare.map(c => `
-        <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div class="item-title">${c.name}</div>
-            <div style="margin-top:4px; display:flex; gap:4px; flex-wrap:wrap;">
-              <span class="badge badge-lavender">${c.category}</span>
-              ${c.price ? `<span class="badge badge-rose">฿${c.price}</span>` : ''}
-              ${c.paoMonths ? `<span class="badge badge-gray">PAO: ${c.paoMonths}M</span>` : ''}
-            </div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-action" onclick="openEditModal('care', '${c.id}')">✏️</button>
-            <button class="btn-action btn-delete" onclick="deleteCare('${c.id}')">✕</button>
-          </div>
-        </div>`).join('');
-
-      // 6. Subscriptions
-      const subsContainer = document.getElementById('subsListContainer');
-      const filteredSubs = subscriptions.filter(s => !search || s.name.toLowerCase().includes(search));
-      subsContainer.innerHTML = filteredSubs.length === 0 ? `<div class="empty-state">No subscriptions.</div>` : filteredSubs.map(s => `
-        <div class="item-card" style="${s.status === 'Cancelled' ? 'opacity: 0.6;' : ''}">
-          <div class="item-header">
-            <div>
-              <div class="item-title ${s.status === 'Cancelled' ? 'task-completed' : ''}">${s.name}</div>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                <span class="badge ${s.status === 'Cancelled' ? 'badge-gray' : 'badge-sage'}">${s.status || 'Active'}</span>
-                <span class="badge badge-blue">${s.frequency || 'Monthly'}</span>
-                ${s.renewalDate ? `<span>📅 ${s.renewalDate}</span>` : ''}
-              </div>
-              ${s.note ? `<div class="item-notes" style="margin-top:4px;">${s.note}</div>` : ''}
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              ${s.cost ? `<span class="badge badge-rose">฿${s.cost}</span>` : ''}
-            </div>
-          </div>
-          <div class="card-actions">
-            <button class="btn-action" onclick="openEditModal('sub', '${s.id}')">✏️ Edit</button>
-            <button class="btn-action btn-delete" onclick="deleteSub('${s.id}')">Delete</button>
-          </div>
-        </div>`).join('');
-
-      // 7. Finance / Entertainment Spend
-      const spendContainer = document.getElementById('spendListContainer');
-      const currentMonthPrefix = new Date().toISOString().substring(0, 7);
-      let mTotal = 0, aTotal = 0;
-      spendRecords.forEach(s => {
-        const amt = parseFloat(s.amount) || 0; aTotal += amt;
-        if (s.date && s.date.startsWith(currentMonthPrefix)) mTotal += amt;
-      });
-      document.getElementById('spendMonthVal').innerText = `฿${mTotal.toLocaleString()}`;
-      document.getElementById('spendAllVal').innerText = `฿${aTotal.toLocaleString()}`;
-
-      spendContainer.innerHTML = spendRecords.length === 0 ? `<div class="empty-state">No purchases logged.</div>` : spendRecords.map(s => `
-        <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div class="item-title">${s.title}</div>
-            <span class="badge badge-gray">${s.platform}</span> <span style="font-size:0.75rem; color:var(--text-muted);">${s.date}</span>
-          </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <span class="badge badge-rose">฿${s.amount.toLocaleString()}</span>
-            <button class="btn-action" onclick="openEditModal('spend', '${s.id}')">✏️</button>
-            <button class="btn-action btn-delete" onclick="deleteSpendRecord('${s.id}')">✕</button>
-          </div>
-        </div>`).join('');
-
-      // 8. Health
-      const healthContainer = document.getElementById('healthListContainer');
-      const filteredHealth = healthRecords.filter(h => (currentHealthType === 'All' || h.type === currentHealthType) && (!search || h.title.toLowerCase().includes(search)));
-      healthContainer.innerHTML = filteredHealth.length === 0 ? `<div class="empty-state">No health records.</div>` : filteredHealth.map(h => `
-        <div class="item-card" style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div style="display:flex; gap:10px; flex:1;">
-            <input type="checkbox" style="width:18px; height:18px; margin-top:3px;" ${h.completed ? 'checked' : ''} onchange="toggleHealthComplete('${h.id}')" />
-            <div>
-              <div class="item-title ${h.completed ? 'task-completed' : ''}">${h.title}</div>
-              <div style="margin-top:4px; display:flex; gap:6px;"><span class="badge ${h.type === 'Vaccination' ? 'badge-lavender' : 'badge-blue'}">${h.type}</span> ${h.date ? `<span>📅 ${h.date}</span>` : ''}</div>
-              ${h.location ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">📍 ${h.location}</div>` : ''}
-            </div>
-          </div>
-          <div class="card-actions" style="margin-top:0;">
-            <button class="btn-action" onclick="openEditModal('health', '${h.id}')">✏️</button>
-            <button class="btn-action btn-delete" onclick="deleteHealthItem('${h.id}')">✕</button>
-          </div>
-        </div>`).join('');
     }
 
+    updateBackupStatusBadge();
     render();
   </script>
 </body>
