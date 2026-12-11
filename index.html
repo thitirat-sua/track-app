@@ -1023,6 +1023,8 @@
     let currentDetailBookId = null;
     let lastUndoSnapshot = null;
     let undoToastTimeout = null;
+    let autoSyncDebounceTimer = null;
+    let isSyncInProgress = false;
     const checkingOffIds = new Set();
 
     function persistAllLocalData(triggerAutoSync = true) {
@@ -1030,7 +1032,10 @@
       localStorage.setItem('track_serials', JSON.stringify(serials));
       localStorage.setItem('track_sales', JSON.stringify(sales));
       if (triggerAutoSync && localStorage.getItem('track_sync_url') && localStorage.getItem('track_sync_auto') !== 'off') {
-        pushToGoogleSheet(true);
+        if (autoSyncDebounceTimer) clearTimeout(autoSyncDebounceTimer);
+        autoSyncDebounceTimer = setTimeout(() => {
+          pushToGoogleSheet(true);
+        }, 2500);
       }
     }
 
@@ -1083,11 +1088,16 @@
         return;
       }
       const statusEl = document.getElementById('syncModalStatus');
+      if (isSyncInProgress) {
+        if (!silent && statusEl) statusEl.innerText = 'Sync already in progress...';
+        return;
+      }
+      isSyncInProgress = true;
       if (!silent && statusEl) statusEl.innerText = 'Preparing sync...';
 
       try {
         const payloadStr = JSON.stringify({ books, serials, sales, syncedAt: new Date().toISOString() });
-        const chunkSize = 1000;
+        const chunkSize = 4500;
         const chunks = [];
         for (let i = 0; i < payloadStr.length; i += chunkSize) {
           chunks.push(payloadStr.slice(i, i + chunkSize));
@@ -1126,6 +1136,8 @@
         if (!silent && statusEl) statusEl.innerText = `✓ Synced to Sheet (${new Date(nowIso).toLocaleTimeString()})!`;
       } catch (err) {
         if (!silent && statusEl) statusEl.innerText = `⚠️ Sync error (${err.message})`;
+      } finally {
+        isSyncInProgress = false;
       }
     }
 
