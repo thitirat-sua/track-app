@@ -1072,10 +1072,13 @@
       try {
         const res = await fetch(url, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ pin, books, serials, sales, syncedAt: new Date().toISOString() })
         });
-        const result = await res.json();
+        const text = await res.text();
+        let result = { status: 'ok' };
+        try { result = JSON.parse(text); } catch (_) {}
         if (result.status === 'unauthorized') {
           if (!silent && statusEl) statusEl.innerText = '❌ Wrong PIN — check your Secret Sync PIN.';
           return;
@@ -1085,27 +1088,43 @@
         updateBackupStatusBadge();
         if (!silent && statusEl) statusEl.innerText = `✓ Pushed to Sheet (${new Date(nowIso).toLocaleTimeString()})`;
       } catch (err) {
-        if (!silent && statusEl) statusEl.innerText = '⚠️ Sync failed — check URL or internet connection.';
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ pin, books, serials, sales, syncedAt: new Date().toISOString() })
+          });
+          const nowIso = new Date().toISOString();
+          localStorage.setItem('track_last_cloud_sync', nowIso);
+          updateBackupStatusBadge();
+          if (!silent && statusEl) statusEl.innerText = `✓ Sent to Sheet (${new Date(nowIso).toLocaleTimeString()}) — check Sheet tabs`;
+        } catch (err2) {
+          if (!silent && statusEl) statusEl.innerText = '⚠️ Sync failed — check URL or internet connection.';
+        }
       }
     }
 
     async function pullFromGoogleSheet() {
       const url = localStorage.getItem('track_sync_url');
       const pin = localStorage.getItem('track_sync_pin') || '';
-      if (!url) return alert('Please paste your Google Web App URL first.');
+      if (!url) {
+        alert('Please paste your Google Web App URL first.');
+        return;
+      }
       const statusEl = document.getElementById('syncModalStatus');
-      if (statusEl) statusEl.innerText = 'Pulling data from Google Sheets...';
+      if (statusEl) statusEl.innerText = 'Pulling from Google Sheets...';
 
       try {
         const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}pin=${encodeURIComponent(pin)}`);
+        const res = await fetch(`${url}${sep}pin=${encodeURIComponent(pin)}`, { method: 'GET', redirect: 'follow' });
         const parsed = await res.json();
         if (parsed.status === 'unauthorized') {
           if (statusEl) statusEl.innerText = '❌ Wrong PIN — check your Secret Sync PIN.';
           return;
         }
         if (parsed.status === 'empty' || (!parsed.books && !parsed.serials && !parsed.sales)) {
-          if (statusEl) statusEl.innerText = 'Sheet is empty — try Push to Sheet first.';
+          if (statusEl) statusEl.innerText = 'Sheet has no backup data yet — push first.';
           return;
         }
 
@@ -1128,61 +1147,40 @@
         render();
         if (statusEl) statusEl.innerText = `✓ Pulled & merged (${new Date(nowIso).toLocaleTimeString()})`;
       } catch (err) {
-        if (statusEl) statusEl.innerText = '⚠️ Pull failed — verify deployment access is "Anyone".';
+        if (statusEl) statusEl.innerText = '⚠️ Pull failed — check URL, PIN, or access ("Anyone").';
       }
-    }
-
-    function toggleCollapsibleForm(cardId, badgeId) {
-      const card = document.getElementById(cardId);
-      const badge = document.getElementById(badgeId);
-      if (!card) return;
-      const isCollapsed = card.classList.toggle('collapsed');
-      if (badge) {
-        badge.innerText = isCollapsed ? '+ Open Form' : '− Collapse';
-      }
-    }
-
-    function handleBookFormHeaderClick() {
-      // Wishlist form stays always open for immediate entry; Owned Shelf form is collapsible
-      if (currentBookSubTab === 'buy') return;
-      toggleCollapsibleForm('bookFormCard', 'bookFormToggleBadge');
     }
 
     function updateBackupStatusBadge() {
-      const el = document.getElementById('backupStatusText');
-      if (!el) return;
-      const lastCloud = localStorage.getItem('track_last_cloud_sync');
-      if (lastCloud) {
-        el.innerText = '☁️ Synced';
-        return;
-      }
+      const badgeEl = document.getElementById('backupStatusText');
+      if (!badgeEl) return;
+      const lastSync = localStorage.getItem('track_last_cloud_sync');
       const lastBackup = localStorage.getItem('track_last_backup');
-      if (!lastBackup) {
-        el.innerText = 'Not backed up';
+      const latestIso = (lastSync && lastBackup)
+        ? (lastSync > lastBackup ? lastSync : lastBackup)
+        : (lastSync || lastBackup);
+
+      if (!latestIso) {
+        badgeEl.innerText = localStorage.getItem('track_sync_url') ? '☁️ Ready' : '';
         return;
       }
-      const diffMs = Date.now() - new Date(lastBackup).getTime();
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      el.innerText = days <= 0 ? 'Backed up today' : `Backup ${days}d ago`;
+      const diffDays = Math.floor((Date.now() - new Date(latestIso).getTime()) / (1000 * 60 * 60 * 24));
+      const label = lastSync && (!lastBackup || lastSync >= lastBackup) ? 'Synced' : 'Backed up';
+      badgeEl.innerText = diffDays === 0 ? `${label} today` : `${label} ${diffDays}d ago`;
     }
 
     const milkyPastelBars = [
       { fill: "#00BF9C", border: "#009c80" },
-      { fill: "#FA4E93", border: "#d63676" },
-      { fill: "#3B46A4", border: "#28317d" },
+      { fill: "#FA4E93", border: "#d43575" },
+      { fill: "#3B46A4", border: "#2a3380" },
       { fill: "#00BF9C", border: "#009c80" },
-      { fill: "#FA4E93", border: "#d63676" },
-      { fill: "#3B46A4", border: "#28317d" },
-      { fill: "#00BF9C", border: "#009c80" },
-      { fill: "#FA4E93", border: "#d63676" },
-      { fill: "#3B46A4", border: "#28317d" },
-      { fill: "#00BF9C", border: "#009c80" },
-      { fill: "#FA4E93", border: "#d63676" },
-      { fill: "#3B46A4", border: "#28317d" }
+      { fill: "#FA4E93", border: "#d43575" },
+      { fill: "#3B46A4", border: "#2a3380" }
     ];
 
     const btnScrollTop = document.getElementById('btnScrollTop');
     window.addEventListener('scroll', () => {
+      if (!btnScrollTop) return;
       if (window.scrollY > 280) {
         btnScrollTop.classList.add('visible');
       } else {
@@ -1192,6 +1190,19 @@
 
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCollapsibleForm(cardId, badgeId) {
+      const card = document.getElementById(cardId);
+      const badge = document.getElementById(badgeId);
+      if (!card) return;
+      const isCollapsed = card.classList.toggle('collapsed');
+      if (badge) badge.innerText = isCollapsed ? '+ Open Form' : '− Close';
+    }
+
+    function handleBookFormHeaderClick() {
+      if (currentBookSubTab === 'buy') return;
+      toggleCollapsibleForm('bookFormCard', 'bookFormToggleBadge');
     }
 
     function togglePriceInputLabel() {
@@ -1213,16 +1224,15 @@
       if (!dateStr) return;
       const parts = dateStr.split('-');
       if (parts.length >= 2) {
-        const yr = parts[0];
         const yearSel = document.getElementById('saleYearSelect');
-        if (yearSel && yr && yr.length === 4) {
-          if (!Array.from(yearSel.options).some(opt => opt.value === yr)) {
+        if (yearSel) {
+          if (!Array.from(yearSel.options).some(opt => opt.value === parts[0])) {
             const opt = document.createElement('option');
-            opt.value = yr;
-            opt.textContent = yr;
+            opt.value = parts[0];
+            opt.textContent = parts[0];
             yearSel.insertBefore(opt, yearSel.firstChild);
           }
-          yearSel.value = yr;
+          yearSel.value = parts[0];
         }
         const mIdx = parseInt(parts[1], 10) - 1;
         if (mIdx >= 0 && mIdx < 12) {
